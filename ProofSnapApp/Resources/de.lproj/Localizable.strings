@@ -1,0 +1,253 @@
+"tab.jobs" = "Aufträge";
+"tab.clients" = "Kunden";
+"tab.settings" = "Einstell.";
+
+"common.add" = "Hinzufügen";
+"common.cancel" = "Abbrechen";
+"common.clear" = "Löschen";
+"common.delete" = "Entfernen";
+"common.done" = "Fertig";
+"common.error" = "Fehler";
+"common.ok" = "OK";
+"common.save" = "Speichern";
+
+"badge.before" = "VORHER";
+"badge.after" = "NACHHER";
+
+"trade.cleaning" = "Reinigung";
+"trade.detailing" = "Autoaufbereitung";
+"trade.landscaping" = "Gartenbau";
+"trade.handyman" = "Handwerker";
+"trade.painting" = "Malerarbeiten";
+"trade.hvac" = "SHK / Klima";
+"trade.other" = "Sonstiges";
+
+"status.inProgress" = "Aktiv";
+"status.completed" = "Fertig";
+"status.invoiced" = "Abger.";
+"status.paid" = "Bezahlt";
+
+"jobs.title" = "Aufträge";
+"jobs.newJob" = "Neuer Auftrag";
+"jobs.searchPlaceholder" = "Kunde, Adresse oder Nr. suchen";
+"jobs.filterAll" = "Alle";
+"jobs.freeQuotaFormat" = "Noch %d von %d Gratis-Berichten";
+"jobs.upgrade" = "Pro";
+"jobs.emptyTitle" = "Bereit für den ersten Auftrag";
+"jobs.emptySubtitle" = "Vorher/Nachher-Fotos sichern, saubere PDF-Berichte erstellen und Social-Media-Bilder offline teilen.";
+"jobs.trySample" = "Beispiel testen";
+"jobs.areasCountFormat" = "%d Bereich(e)";
+
+"clients.title" = "Kunden";
+"clients.searchPlaceholder" = "Kunden suchen";
+"clients.emptyTitle" = "Noch keine Kunden gespeichert";
+"clients.emptySubtitle" = "Kunden werden beim Anlegen eines Auftrags automatisch gespeichert.";
+"clients.jobCountFormat" = "%d Auftrag/Aufträge";
+
+"newJob.title" = "Neuer Auftrag";
+"newJob.recentClients" = "Stammkunden";
+"newJob.clientSection" = "Kundendaten";
+"newJob.clientName" = "Kundenname";
+"newJob.phone" = "Telefon (optional)";
+"newJob.address" = "Einsatzadresse (optional)";
+"newJob.emailOptional" = "E-Mail (optional)";
+"newJob.tradeSection" = "Gewerk";
+"newJob.firstAreaSection" = "Erster Fotobereich";
+"newJob.firstAreaPlaceholder" = "z. B. Küche, Fahrersitz, Terrasse";
+"newJob.defaultArea" = "Hauptbereich";
+"newJob.notesPlaceholder" = "Notizen / Leistungsumfang (optional)";
+"newJob.create" = "Erstellen";
+
+"capture.status" = "Status";
+"capture.jobNotes" = "Auftragsnotizen";
+"capture.notesPlaceholder" = "Leistung beschreiben oder Spracheingabe tippen...";
+"capture.beforeAfterAreas" = "Vorher- & Nachher-Bereiche";
+"capture.addArea" = "Bereich +";
+"capture.areaPlaceholder" = "z. B. Bad, Flur, Motorhaube";
+"capture.addFirstArea" = "Ersten Fotobereich hinzufügen";
+"capture.tapBefore" = "Tippen für\nVORHER";
+"capture.tapAfter" = "Ausrichten für\nNACHHER";
+"capture.markup" = "Markieren";
+"capture.retake" = "Neu";
+"capture.exportButton" = "PDF / Social exportieren";
+
+"camera.ghostOverlay" = "Überlager.";
+"camera.noHardware" = "Keine Kamera erkannt.\nFoto importieren oder Testaufnahme machen.";
+"camera.importLibrary" = "Aus Fotos wählen";
+
+"markup.title" = "Foto markieren";
+"markup.circle" = "Kreis";
+"markup.arrow" = "Pfeil";
+
+"voice.title" = "Sprache zu Notiz & Rechnung";
+"voice.button" = "Sprache";
+"voice.promptExample" = "Beispiel: \"Küche gründlich gereinigt, 2 Stunden, 180 Euro\"";
+"voice.tapToSpeak" = "Mikrofon tippen zum Diktieren";
+"voice.listening" = "Hört zu... tippen zum Stoppen";
+"voice.detectedItems" = "Erkannte Positionen";
+"voice.applyButton" = "Übernehmen";
+"voice.permissionDenied" = "Spracherkennung bitte in den Einstellungen erlauben.";
+"voice.micDenied" = "Mikrofonzugriff bitte in den Einstellungen erlauben.";
+"voice.unavailable" = "Spracherkennung ist auf diesem Gerät derzeit nicht verfügbar.";
+
+"export.title" = "Export & Teilen";
+"export.tabPDF" = "PDF & Rechnung";
+"export.tabSocial" = "Social Post";
+"export.noAdsBadge" = "Werbefrei";
+"export.pdfSummaryFormat" = "%d Bereich(e) • %d vollständig";
+"export.includeInvoice" = "Rechnung & Zahlungsdaten einfügen";
+"export.signatureTitle" = "Kundenunterschrift";
+"export.signed" = "Unterschrieben";
+"export.captureSignature" = "Unterschrift erfassen";
+"export.replaceSignature" = "Unterschrift ersetzen";
+"export.sharePDFButton" = "PDF erstellen & teilen";
+
+"invoice.item" = "Position";
+"invoice.qty" = "Menge";
+"invoice.rate" = "Preis";
+"invoice.amount" = "Betrag";
+"invoice.subtotal" = "Zwischensumme";
+"invoice.tax" = "MwSt.";
+"invoice.taxPercent" = "Steuersatz (%)";
+"invoice.total" = "Gesamt";
+"invoice.itemPlaceholder" = "Leistungsbeschreibung";
+
+"signature.title" = "Kundenunterschrift";
+"signature.signerPlaceholder" = "Name des Kunden (optional)";
+"signature.hint" = "Hier mit dem Finger unterschreiben";
+
+"social.aspectLabel" = "Format";
+"social.layoutLabel" = "Layout";
+"social.aspect.4x5" = "4:5 Post";
+"social.aspect.9x16" = "9:16 Story";
+"social.layout.sideBySide" = "Nebeneinander";
+"social.layout.topBottom" = "Übereinander";
+"social.shareCollage" = "Bild speichern / teilen";
+"social.exportVideo" = "5s Vorher-Nachher-Video";
+"social.renderingFormat" = "Video wird erstellt %d%%...";
+"social.needPhotos" = "Bitte mindestens einen Fotobereich anlegen.";
+"social.needBothPhotos" = "Für ein Video werden Vorher- und Nachher-Foto benötigt.";
+
+"pdf.defaultTitle" = "Fotodokumentation";
+"pdf.client" = "Kunde";
+"pdf.photoProof" = "Vorher- / Nachher-Fotodokumentation";
+"pdf.invoiceSummary" = "Rechnungsübersicht";
+"pdf.paymentDetails" = "Zahlungsinformationen";
+"pdf.clientSignature" = "Kundenabnahme / Unterschrift";
+"pdf.pageFormat" = "Seite %d";
+
+"settings.title" = "Einstellungen";
+"settings.proActive" = "ProofSnap Pro aktiv";
+"settings.proActiveSub" = "Alle Tools frei • Unbegrenzte Aufträge";
+"settings.upgradeTitle" = "Auf ProofSnap Pro upgraden";
+"settings.upgradeSubtitle" = "Unbegrenzte Aufträge, Logo-PDFs, Rechnungen & Videos";
+"settings.brandSection" = "Ihr Firmenprofil";
+"settings.chooseLogo" = "Firmenlogo auswählen";
+"settings.companyName" = "Firmenname";
+"settings.phone" = "Telefonnummer";
+"settings.email" = "E-Mail-Adresse";
+"settings.socialHandle" = "@instagram oder Website";
+"settings.paymentInstructions" = "Zahlungsdaten (IBAN, PayPal usw.)";
+"settings.currency" = "Standardwährung";
+"settings.watermarkSection" = "Foto-Wasserzeichen";
+"settings.showTimestamp" = "Datum & Uhrzeit einbrennen";
+"settings.showLocation" = "GPS / Adresse einbrennen";
+"settings.showBadges" = "VORHER / NACHHER anzeigen";
+"settings.use24Hour" = "24-Stunden-Format";
+"settings.privacySection" = "Datenschutz & Offline";
+"settings.offlineGuarantee" = "100 % offline. Alle Aufträge, Kundendaten und Fotos bleiben lokal auf Ihrem iPhone – keine Cloud-Pflicht.";
+
+"paywall.headline" = "Professionell auftreten. Schneller bezahlt werden.";
+"paywall.comparison" = "10× günstiger als CompanyCam • 100 % offline";
+"paywall.feature.unlimitedJobs" = "Unbegrenzte Aufträge & Kundenhistorie";
+"paywall.feature.customBrandLogo" = "Eigenes Firmenlogo auf PDFs & Posts";
+"paywall.feature.invoiceAndSignature" = "Rechnung & digitale Kundenunterschrift";
+"paywall.feature.animatedSliderVideo" = "5-Sekunden Vorher-Nachher-Videos (MP4)";
+"paywall.feature.voiceToInvoice" = "Spracheingabe direkt in Rechnungspositionen";
+"paywall.planAnnual" = "Jahresabo";
+"paywall.planAnnualSub" = "7 Tage gratis testen • Beste Wahl";
+"paywall.planMonthly" = "Monatsabo";
+"paywall.planMonthlySub" = "Flexibel, jederzeit kündbar";
+"paywall.planLifetime" = "Einmalkauf (Dauerhaft)";
+"paywall.planLifetimeSub" = "Einmal zahlen, dauerhaft nutzen";
+"paywall.perYear" = "/Jahr";
+"paywall.perMonth" = "/Monat";
+"paywall.oneTime" = "einmalig";
+"paywall.bestValue" = "52 % SPAREN";
+"paywall.noSubscription" = "KEIN ABO";
+"paywall.ctaTrial" = "7 Tage gratis starten";
+"paywall.ctaContinue" = "ProofSnap Pro freischalten";
+"paywall.restore" = "Käufe wiederherstellen";
+"paywall.cancelAnytime" = "Jederzeit im App Store kündbar";
+"paywall.storeUnavailable" = "App Store-Produkte aktuell nicht erreichbar. Bitte Verbindung prüfen.";
+"paywall.purchasePending" = "Kauf wartet auf Bestätigung.";
+"paywall.restoredSuccess" = "ProofSnap Pro wiederhergestellt!";
+"paywall.restoredNone" = "Kein früherer Kauf gefunden.";
+"paywall.terms" = "Nutzungsbedingungen";
+"paywall.privacy" = "Datenschutz";
+"paywall.legalDisclosure" = "Die Zahlung erfolgt über Ihre Apple-ID bei Kaufbestätigung (bzw. nach Ende der 7-tägigen Testphase). Abos verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ablauf gekündigt werden. Verwaltung jederzeit in den App Store-Kontoeinstellungen.";
+
+"settings.legalSection" = "Support & Rechtliches";
+"settings.support" = "Support & FAQ";
+"settings.privacyPolicy" = "Datenschutzerklärung";
+"settings.termsOfUse" = "Nutzungsbedingungen (EULA)";
+"settings.rateApp" = "ProofSnap bewerten";
+"settings.version" = "Version";
+"settings.googleReviewURL" = "Google-Bewertungslink (optional)";
+"settings.defaultTrade" = "Standard-Gewerk";
+"settings.presetsSection" = "Schnellpreise (Leistungen)";
+"settings.replayOnboarding" = "Einführung erneut ansehen";
+
+"onboarding.skip" = "Überspr.";
+"onboarding.continue" = "Weiter";
+"onboarding.startFree" = "Mit 3 Gratis-Aufträgen starten";
+"onboarding.dragHint" = "Nach links oder rechts ziehen zum Vergleichen";
+"onboarding.sampleBusiness" = "Ihr Firmenname";
+"onboarding.previewClean" = "✓ Ohne Fremdwerbung • Sauberes PDF";
+"onboarding.s1Title" = "In welchem Bereich arbeiten Sie?";
+"onboarding.s1Sub" = "Wir richten passende Bereiche & Schnellpreise automatisch für Sie ein.";
+"onboarding.s2Title" = "Jedes Mal der perfekte Winkel";
+"onboarding.s2Sub" = "Nachher-Foto über dem halbtransparenten Vorher-Bild ausrichten – auch offline.";
+"onboarding.s3Title" = "Professionell auftreten beim Kunden";
+"onboarding.s3Sub" = "Optional: Firmenname & Telefon für Ihre Live-PDF-Vorschau eingeben.";
+"onboarding.s4Title" = "ProofSnap Pro 7 Tage gratis testen";
+
+"paywall.roiLine" = "1 vermiedener Streitfall bezahlt 5 Jahre Pro";
+"paywall.planAnnualEquiv" = "Nur 3,33 $/Monat • 7 Tage gratis";
+"paywall.tlToday" = "Heute — Alles freischalten";
+"paywall.tlTodaySub" = "Unbegrenzte Aufträge, Logo-PDFs, Rechnungen, Unterschrift & Videos.";
+"paywall.tlDay5" = "Tag 5 — Erinnerung";
+"paywall.tlDay5Sub" = "Jederzeit vor der ersten Abrechnung im App Store kündbar.";
+"paywall.tlDay7" = "Tag 7 — Jahresabo startet";
+"paywall.tlDay7Sub" = "39,99 $/Jahr (10× günstiger als Team-Tools). Jederzeit kündbar.";
+
+"dashboard.collected" = "Kassiert (Monat)";
+"dashboard.pending" = "Offen";
+"dashboard.protected" = "Gesichert";
+
+"capture.compare" = "Vergleich";
+"capture.quickPick" = "Bereich schnell wählen";
+
+"review.askTitle" = "Als bezahlt & Google-Bewertung anfragen";
+"review.askSub" = "1-Tipp Dankesnachricht mit Ihrem Bewertungslink senden";
+"review.askNoLink" = "Google-Link in den Einstellungen hinterlegen";
+
+"export.previewTitle" = "PDF-Vorschau";
+"export.previewShort" = "Vorschau";
+"export.shareShort" = "PDF teilen";
+
+"pdf.paidStamp" = "BEZAHLT";
+"capture.areaNotePlaceholder" = "Notiz zum Bereich (erscheint im PDF)";
+"invoice.qtyPlaceholder" = "Anz.";
+
+"clients.call" = "Anrufen";
+"clients.text" = "SMS";
+"clients.directions" = "Route";
+"clients.lifetimeTotal" = "Gesamtumsatz Kunde";
+"clients.pastJobs" = "Auftragshistorie";
+
+"settings.brandColor" = "Markenfarbe";
+"settings.backupSection" = "Offline-Backup & Wiederherstellung";
+"settings.exportBackup" = "Backup exportieren (.json)";
+"settings.importBackup" = "Backup importieren (.json)";
+"settings.backupImported" = "Backup erfolgreich wiederhergestellt!";

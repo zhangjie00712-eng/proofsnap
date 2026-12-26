@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "ProofSnap nutzt die Kamera, um Vorher- und Nachher-Fotos mit Überlagerungshilfe exakt auszurichten.";
+"NSPhotoLibraryUsageDescription" = "ProofSnap greift auf Ihre Fotomediathek zu, um Auftragsfotos oder Ihr Firmenlogo auszuwählen.";
+"NSPhotoLibraryAddUsageDescription" = "ProofSnap speichert exportierte Vergleichsbilder und Vorher-Nachher-Videos in Ihrer Mediathek.";
+"NSLocationWhenInUseUsageDescription" = "ProofSnap brennt optional GPS-Koordinaten und Adresse als Arbeitsnachweis in Ihre Fotos.";
+"NSMicrophoneUsageDescription" = "ProofSnap nutzt das Mikrofon, um Auftragsnotizen und Rechnungspositionen freihändig zu diktieren.";
+"NSSpeechRecognitionUsageDescription" = "ProofSnap wandelt Ihre Spracheingabe lokal in Notizen und Rechnungspositionen um.";

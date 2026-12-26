@@ -1,0 +1,138 @@
+{
+  "identifier" : "F1D8E9A0-4B2C-4F1E-9A3D-5C7E8B1D2F01",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "69.99",
+      "familyShareable" : false,
+      "internalID" : "LFT00001",
+      "localizations" : [
+        {
+          "description" : "One-time purchase. Unlimited jobs, branded PDFs, invoices, signatures, and videos forever.",
+          "displayName" : "ProofSnap Pro Lifetime",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Einmalkauf. Unbegrenzte Aufträge, Logo-PDFs, Rechnungen, Unterschriften & Videos dauerhaft.",
+          "displayName" : "ProofSnap Pro Dauerhaft",
+          "locale" : "de_DE"
+        },
+        {
+          "description" : "Pago único. Trabajos ilimitados, PDF con logo, facturas, firmas y videos para siempre.",
+          "displayName" : "ProofSnap Pro De por vida",
+          "locale" : "es_MX"
+        },
+        {
+          "description" : "Achat unique. Chantiers illimités, PDF avec logo, factures, signatures et vidéos à vie.",
+          "displayName" : "ProofSnap Pro À vie",
+          "locale" : "fr_FR"
+        }
+      ],
+      "productID" : "com.proofsnap.pro.lifetime",
+      "referenceName" : "ProofSnap Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : []
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "GRP00001",
+      "localizations" : [
+        {
+          "description" : "Unlock unlimited job photo reports, invoicing, signatures, and marketing videos.",
+          "displayName" : "ProofSnap Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "name" : "ProofSnap Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "39.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "ANN00001",
+          "introductoryOffer" : {
+            "internalID" : "TRL00001",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Unlimited job reports, brand logo, invoicing, signatures, and slider videos.",
+              "displayName" : "ProofSnap Pro Annual",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Unbegrenzte Berichte, Firmenlogo, Rechnungen, Unterschriften & Vorher-Nachher-Videos.",
+              "displayName" : "ProofSnap Pro Jahr",
+              "locale" : "de_DE"
+            },
+            {
+              "description" : "Reportes ilimitados, logotipo, facturas, firmas y videos antes/después.",
+              "displayName" : "ProofSnap Pro Anual",
+              "locale" : "es_MX"
+            },
+            {
+              "description" : "Rapports illimités, logo, factures, signatures et vidéos avant/après.",
+              "displayName" : "ProofSnap Pro Annuel",
+              "locale" : "fr_FR"
+            }
+          ],
+          "productID" : "com.proofsnap.pro.annual",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "ProofSnap Pro Annual",
+          "subscriptionGroupID" : "GRP00001",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "6.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "MON00001",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Flexible monthly access to all ProofSnap Pro tools.",
+              "displayName" : "ProofSnap Pro Monthly",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Flexibler monatlicher Zugriff auf alle ProofSnap Pro-Funktionen.",
+              "displayName" : "ProofSnap Pro Monat",
+              "locale" : "de_DE"
+            },
+            {
+              "description" : "Acceso mensual flexible a todas las funciones de ProofSnap Pro.",
+              "displayName" : "ProofSnap Pro Mensual",
+              "locale" : "es_MX"
+            },
+            {
+              "description" : "Accès mensuel flexible à tous les outils ProofSnap Pro.",
+              "displayName" : "ProofSnap Pro Mensuel",
+              "locale" : "fr_FR"
+            }
+          ],
+          "productID" : "com.proofsnap.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "ProofSnap Pro Monthly",
+          "subscriptionGroupID" : "GRP00001",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

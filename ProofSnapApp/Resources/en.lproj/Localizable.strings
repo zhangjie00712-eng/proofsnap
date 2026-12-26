@@ -1,0 +1,253 @@
+"tab.jobs" = "Jobs";
+"tab.clients" = "Clients";
+"tab.settings" = "Settings";
+
+"common.add" = "Add";
+"common.cancel" = "Cancel";
+"common.clear" = "Clear";
+"common.delete" = "Delete";
+"common.done" = "Done";
+"common.error" = "Error";
+"common.ok" = "OK";
+"common.save" = "Save";
+
+"badge.before" = "BEFORE";
+"badge.after" = "AFTER";
+
+"trade.cleaning" = "Cleaning";
+"trade.detailing" = "Auto Detailing";
+"trade.landscaping" = "Landscaping";
+"trade.handyman" = "Handyman";
+"trade.painting" = "Painting";
+"trade.hvac" = "HVAC";
+"trade.other" = "Other";
+
+"status.inProgress" = "Active";
+"status.completed" = "Done";
+"status.invoiced" = "Billed";
+"status.paid" = "Paid";
+
+"jobs.title" = "Jobs";
+"jobs.newJob" = "New Job";
+"jobs.searchPlaceholder" = "Search client, address, or #";
+"jobs.filterAll" = "All";
+"jobs.freeQuotaFormat" = "%d of %d free reports left";
+"jobs.upgrade" = "Upgrade";
+"jobs.emptyTitle" = "Ready for your first job";
+"jobs.emptySubtitle" = "Snap Before & After proof, send clean PDF reports or invoices, and create marketing cards offline.";
+"jobs.trySample" = "Try Sample Job";
+"jobs.areasCountFormat" = "%d area(s)";
+
+"clients.title" = "Clients";
+"clients.searchPlaceholder" = "Search clients";
+"clients.emptyTitle" = "No saved clients yet";
+"clients.emptySubtitle" = "Clients are saved automatically when you create a job so repeat visits take one tap.";
+"clients.jobCountFormat" = "%d job(s)";
+
+"newJob.title" = "New Job";
+"newJob.recentClients" = "Repeat Clients";
+"newJob.clientSection" = "Client Details";
+"newJob.clientName" = "Client name";
+"newJob.phone" = "Phone (optional)";
+"newJob.address" = "Job address (optional)";
+"newJob.emailOptional" = "Email (optional)";
+"newJob.tradeSection" = "Trade";
+"newJob.firstAreaSection" = "First Photo Area";
+"newJob.firstAreaPlaceholder" = "e.g. Kitchen, Driver Seat, Front Yard";
+"newJob.defaultArea" = "Main Area";
+"newJob.notesPlaceholder" = "Notes or scope of work (optional)";
+"newJob.create" = "Create";
+
+"capture.status" = "Status";
+"capture.jobNotes" = "Job Notes";
+"capture.notesPlaceholder" = "Describe work completed or tap Voice to dictate...";
+"capture.beforeAfterAreas" = "Before & After Areas";
+"capture.addArea" = "Add Area";
+"capture.areaPlaceholder" = "e.g. Master Bath, Patio, Hood";
+"capture.addFirstArea" = "Add your first photo area";
+"capture.tapBefore" = "Tap to snap\nBEFORE";
+"capture.tapAfter" = "Tap to align\nAFTER";
+"capture.markup" = "Mark up";
+"capture.retake" = "Retake";
+"capture.exportButton" = "Export Report / Social";
+
+"camera.ghostOverlay" = "Ghost";
+"camera.noHardware" = "No camera detected in this environment.\nImport a photo or press shutter for a test shot.";
+"camera.importLibrary" = "Choose from Photos";
+
+"markup.title" = "Mark Up Photo";
+"markup.circle" = "Circle";
+"markup.arrow" = "Arrow";
+
+"voice.title" = "Voice to Notes & Invoice";
+"voice.button" = "Voice";
+"voice.promptExample" = "Example: \"Deep cleaned kitchen and oven, 2.5 hours, $180\"";
+"voice.tapToSpeak" = "Tap mic to dictate";
+"voice.listening" = "Listening... tap to stop";
+"voice.detectedItems" = "Detected invoice items";
+"voice.applyButton" = "Add to Job";
+"voice.permissionDenied" = "Speech recognition permission is required. Enable it in Settings.";
+"voice.micDenied" = "Microphone access is required. Enable it in Settings.";
+"voice.unavailable" = "Speech recognition is currently unavailable on this device.";
+
+"export.title" = "Export & Share";
+"export.tabPDF" = "PDF & Invoice";
+"export.tabSocial" = "Social Post";
+"export.noAdsBadge" = "Clean PDF";
+"export.pdfSummaryFormat" = "%d area(s) • %d complete pair(s)";
+"export.includeInvoice" = "Include Invoice & Payment Details";
+"export.signatureTitle" = "Client Sign-Off Signature";
+"export.signed" = "Signed";
+"export.captureSignature" = "Capture Client Signature";
+"export.replaceSignature" = "Replace Signature";
+"export.sharePDFButton" = "Generate & Share PDF";
+
+"invoice.item" = "Item";
+"invoice.qty" = "Qty";
+"invoice.rate" = "Rate";
+"invoice.amount" = "Amount";
+"invoice.subtotal" = "Subtotal";
+"invoice.tax" = "Tax";
+"invoice.taxPercent" = "Tax rate (%)";
+"invoice.total" = "Total";
+"invoice.itemPlaceholder" = "Service description";
+
+"signature.title" = "Client Signature";
+"signature.signerPlaceholder" = "Client full name (optional)";
+"signature.hint" = "Sign with finger here";
+
+"social.aspectLabel" = "Aspect";
+"social.layoutLabel" = "Layout";
+"social.aspect.4x5" = "4:5 Post";
+"social.aspect.9x16" = "9:16 Story";
+"social.layout.sideBySide" = "Side by Side";
+"social.layout.topBottom" = "Top / Bottom";
+"social.shareCollage" = "Save / Share Image";
+"social.exportVideo" = "Export 5s Slider Video";
+"social.renderingFormat" = "Rendering video %d%%...";
+"social.needPhotos" = "Add at least one photo area to generate marketing posts.";
+"social.needBothPhotos" = "Add both a Before and After photo to export a slider video.";
+
+"pdf.defaultTitle" = "Job Proof Report";
+"pdf.client" = "Client";
+"pdf.photoProof" = "Before & After Photo Proof";
+"pdf.invoiceSummary" = "Invoice Summary";
+"pdf.paymentDetails" = "Payment Instructions";
+"pdf.clientSignature" = "Client Acceptance Signature";
+"pdf.pageFormat" = "Page %d";
+
+"settings.title" = "Settings";
+"settings.proActive" = "ProofSnap Pro Active";
+"settings.proActiveSub" = "All tools unlocked • Unlimited jobs";
+"settings.upgradeTitle" = "Upgrade to ProofSnap Pro";
+"settings.upgradeSubtitle" = "Unlimited jobs, logo PDFs, invoices & videos";
+"settings.brandSection" = "Your Business Brand";
+"settings.chooseLogo" = "Choose Business Logo";
+"settings.companyName" = "Business name";
+"settings.phone" = "Business phone";
+"settings.email" = "Business email";
+"settings.socialHandle" = "@instagram or website";
+"settings.paymentInstructions" = "Payment info (Zelle, Venmo, PayPal, IBAN)";
+"settings.currency" = "Default currency";
+"settings.watermarkSection" = "Photo Watermark";
+"settings.showTimestamp" = "Stamp date & time";
+"settings.showLocation" = "Stamp GPS / address";
+"settings.showBadges" = "Show BEFORE / AFTER badge";
+"settings.use24Hour" = "Use 24-hour clock";
+"settings.privacySection" = "Privacy & Offline Mode";
+"settings.offlineGuarantee" = "100% offline-first. Your jobs, client contacts, and photos stay on your iPhone — never uploaded to third-party servers.";
+
+"paywall.headline" = "Look Pro. Get Paid Faster. Stop Disputes.";
+"paywall.comparison" = "10× cheaper than CompanyCam • Works 100% offline";
+"paywall.feature.unlimitedJobs" = "Unlimited jobs & client history";
+"paywall.feature.customBrandLogo" = "Your business logo on PDFs & posts";
+"paywall.feature.invoiceAndSignature" = "Built-in invoices & client sign-off signature";
+"paywall.feature.animatedSliderVideo" = "5-second Before/After slider videos (MP4)";
+"paywall.feature.voiceToInvoice" = "Hands-free voice dictation to invoice items";
+"paywall.planAnnual" = "Annual Plan";
+"paywall.planAnnualSub" = "7-day free trial • Best value for busy pros";
+"paywall.planMonthly" = "Monthly Plan";
+"paywall.planMonthlySub" = "Flexible billing, cancel anytime";
+"paywall.planLifetime" = "Lifetime Unlock";
+"paywall.planLifetimeSub" = "Pay once, own ProofSnap Pro forever";
+"paywall.perYear" = "/year";
+"paywall.perMonth" = "/month";
+"paywall.oneTime" = "one-time";
+"paywall.bestValue" = "SAVE 52%";
+"paywall.noSubscription" = "NO SUB";
+"paywall.ctaTrial" = "Start 7-Day Free Trial";
+"paywall.ctaContinue" = "Unlock ProofSnap Pro";
+"paywall.restore" = "Restore Purchases";
+"paywall.cancelAnytime" = "Cancel anytime in App Store";
+"paywall.storeUnavailable" = "App Store products are unavailable right now. Check your connection and try again.";
+"paywall.purchasePending" = "Purchase is pending approval.";
+"paywall.restoredSuccess" = "ProofSnap Pro restored!";
+"paywall.restoredNone" = "No previous ProofSnap Pro purchase found.";
+"paywall.terms" = "Terms of Use";
+"paywall.privacy" = "Privacy Policy";
+"paywall.legalDisclosure" = "Payment is charged to your Apple ID account at confirmation of purchase (or after your 7-day free trial ends). Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your App Store Account Settings.";
+
+"settings.legalSection" = "Support & Legal";
+"settings.support" = "Support & FAQ";
+"settings.privacyPolicy" = "Privacy Policy";
+"settings.termsOfUse" = "Terms of Use (EULA)";
+"settings.rateApp" = "Rate ProofSnap";
+"settings.version" = "Version";
+"settings.googleReviewURL" = "Google review link (optional)";
+"settings.defaultTrade" = "Default trade";
+"settings.presetsSection" = "Quick Service Prices";
+"settings.replayOnboarding" = "Replay Welcome Guide";
+
+"onboarding.skip" = "Skip";
+"onboarding.continue" = "Continue";
+"onboarding.startFree" = "Continue with 3 Free Jobs";
+"onboarding.dragHint" = "Drag left or right to compare";
+"onboarding.sampleBusiness" = "Your Business Name";
+"onboarding.previewClean" = "✓ Zero App Ads • Clean PDF";
+"onboarding.s1Title" = "What type of work do you do?";
+"onboarding.s1Sub" = "We'll set up your area templates & quick invoice prices automatically.";
+"onboarding.s2Title" = "Perfect angles, every single time";
+"onboarding.s2Sub" = "Line up your After shot over a semi-transparent Before guide — even offline.";
+"onboarding.s3Title" = "Make every report look like a $500 pro";
+"onboarding.s3Sub" = "Optional: add your name & phone to preview your branded PDF right now.";
+"onboarding.s4Title" = "Try ProofSnap Pro free for 7 days";
+
+"paywall.roiLine" = "1 avoided dispute or extra booking pays for 5 years";
+"paywall.planAnnualEquiv" = "Just $3.33/mo • 7-day free trial";
+"paywall.tlToday" = "Today — Unlock Full Pro";
+"paywall.tlTodaySub" = "Unlimited jobs, logo PDFs, invoices, signatures & 5s videos.";
+"paywall.tlDay5" = "Day 5 — Reminder";
+"paywall.tlDay5Sub" = "Apple lets you review or cancel anytime before billing starts.";
+"paywall.tlDay7" = "Day 7 — Annual Plan Starts";
+"paywall.tlDay7Sub" = "$39.99/yr (10× cheaper than CompanyCam). Cancel anytime.";
+
+"dashboard.collected" = "Collected (Mo)";
+"dashboard.pending" = "Pending";
+"dashboard.protected" = "Protected";
+
+"capture.compare" = "Compare";
+"capture.quickPick" = "Quick-pick area";
+
+"review.askTitle" = "Mark Paid & Ask for Google Review";
+"review.askSub" = "Send a 1-tap thank-you text with your review link";
+"review.askNoLink" = "Add your Google review link in Settings for 1-tap invites";
+
+"export.previewTitle" = "PDF Preview";
+"export.previewShort" = "Preview PDF";
+"export.shareShort" = "Share PDF";
+
+"pdf.paidStamp" = "PAID";
+"capture.areaNotePlaceholder" = "Area note (optional, prints below photos)";
+"invoice.qtyPlaceholder" = "Qty";
+
+"clients.call" = "Call";
+"clients.text" = "Text";
+"clients.directions" = "Directions";
+"clients.lifetimeTotal" = "Total Client Revenue";
+"clients.pastJobs" = "Job History";
+
+"settings.brandColor" = "Brand color";
+"settings.backupSection" = "Offline Backup & Restore";
+"settings.exportBackup" = "Export Backup (.json)";
+"settings.importBackup" = "Import Backup (.json)";
+"settings.backupImported" = "Backup restored successfully!";

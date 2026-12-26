@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "ProofSnap uses the camera to capture Before and After job photos with ghost-overlay alignment.";
+"NSPhotoLibraryUsageDescription" = "ProofSnap accesses your photo library so you can import job photos or select your business logo.";
+"NSPhotoLibraryAddUsageDescription" = "ProofSnap saves exported comparison collages and slider videos to your photo library.";
+"NSLocationWhenInUseUsageDescription" = "ProofSnap stamps the optional GPS location and street address onto your job photos for proof of work.";
+"NSMicrophoneUsageDescription" = "ProofSnap uses the microphone to dictate job notes and invoice items hands-free.";
+"NSSpeechRecognitionUsageDescription" = "ProofSnap transcribes your spoken job notes on-device into structured report notes and invoice items.";

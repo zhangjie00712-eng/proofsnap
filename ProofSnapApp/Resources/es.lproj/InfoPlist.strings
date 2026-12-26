@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "ProofSnap usa la cámara para tomar fotos Antes y Después alineadas con la guía semitransparente.";
+"NSPhotoLibraryUsageDescription" = "ProofSnap accede a tus fotos para importar evidencia de trabajo o elegir tu logotipo.";
+"NSPhotoLibraryAddUsageDescription" = "ProofSnap guarda collages y videos deslizantes en tu galería de fotos.";
+"NSLocationWhenInUseUsageDescription" = "ProofSnap agrega opcionalmente la ubicación GPS y dirección a tus fotos como comprobante.";
+"NSMicrophoneUsageDescription" = "ProofSnap usa el micrófono para dictar notas y conceptos de factura sin usar las manos.";
+"NSSpeechRecognitionUsageDescription" = "ProofSnap transcribe tus notas de voz en el dispositivo a texto y conceptos de factura.";
