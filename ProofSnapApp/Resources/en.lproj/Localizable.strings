@@ -251,3 +251,20 @@
 "settings.exportBackup" = "Export Backup (.json)";
 "settings.importBackup" = "Import Backup (.json)";
 "settings.backupImported" = "Backup restored successfully!";
+
+"paywall.feature.csvTaxExport" = "Tax & bookkeeping CSV revenue export";
+"paywall.headline.unlimitedJobs" = "Grow Past 3 Free Jobs — Keep Every Client Protected";
+"paywall.headline.customBrandLogo" = "Put Your Own Brand & Colors on Every PDF";
+"paywall.headline.invoiceAndSignature" = "Get Paid Faster With Invoices & Client Sign-Off";
+"paywall.headline.animatedSliderVideo" = "Turn Every Job Into a 5s Before/After Reel";
+"paywall.headline.voiceToInvoice" = "Dictate Notes & Prices Hands-Free Offline";
+"paywall.headline.csvTaxExport" = "Export Tax-Ready Revenue Reports in 1 Tap";
+"paywall.planAnnualEquivFormat" = "Just %@/mo • 7-day free trial";
+"paywall.planAnnualEquivNoTrialFormat" = "Just %@/mo • Billed annually";
+"paywall.tlDay7SubFormat" = "%@/yr (10× cheaper than CompanyCam). Cancel anytime.";
+"camera.permissionDenied" = "Camera access is turned off. Enable it in Settings or import from Photos.";
+"camera.openSettings" = "Open Settings";
+"jobs.rebookVisit" = "Re-book Repeat Visit";
+"capture.paymentReminderTitle" = "Send Friendly Payment Reminder";
+"capture.paymentReminderSub" = "1-tap text with report #, total due & payment info";
+"settings.exportCSV" = "Export Revenue CSV (Tax)";

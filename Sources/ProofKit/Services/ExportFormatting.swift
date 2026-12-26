@@ -207,4 +207,109 @@ public enum ExportFormatting {
         }
         return lines.joined(separator: "\n")
     }
+
+    public static func buildPaymentReminderMessage(
+        job: Job,
+        brand: BrandProfile,
+        locale: Locale = .current
+    ) -> String {
+        let lang = locale.language.languageCode?.identifier ?? "en"
+        let company = brand.companyName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let payment = brand.paymentInstructions.trimmingCharacters(in: .whitespacesAndNewlines)
+        let invoice = calculateInvoice(items: job.lineItems, taxRatePercent: job.taxRatePercent)
+        let totalString = formatMoney(invoice.total, currencyCode: job.currencyCode, locale: locale)
+        let signoff = company.isEmpty ? "" : " – \(company)"
+
+        var lines: [String] = []
+        switch lang {
+        case "de":
+            lines.append("Hallo \(job.clientName),")
+            lines.append("kurze freundliche Erinnerung zu Ihrer offenen Rechnung (\(job.reportNumber)) über \(totalString).")
+            if !payment.isEmpty { lines.append("Zahlung: \(payment)") }
+            lines.append("Vielen Dank im Voraus!\(signoff)")
+        case "es":
+            lines.append("Hola \(job.clientName),")
+            lines.append("te envío un recordatorio amable sobre tu factura pendiente (\(job.reportNumber)) por \(totalString).")
+            if !payment.isEmpty { lines.append("Pago: \(payment)") }
+            lines.append("¡Muchas gracias!\(signoff)")
+        case "fr":
+            lines.append("Bonjour \(job.clientName),")
+            lines.append("petit rappel cordial concernant votre facture en attente (\(job.reportNumber)) d'un montant de \(totalString).")
+            if !payment.isEmpty { lines.append("Paiement : \(payment)") }
+            lines.append("Merci beaucoup !\(signoff)")
+        default:
+            lines.append("Hi \(job.clientName),")
+            lines.append("just a friendly reminder about invoice \(job.reportNumber) for \(totalString).")
+            if !payment.isEmpty { lines.append("Payment: \(payment)") }
+            lines.append("Thank you so much!\(signoff)")
+        }
+        return lines.joined(separator: "\n")
+    }
+
+    public static func generateJobsCSV(
+        jobs: [Job],
+        locale: Locale = Locale(identifier: "en_US_POSIX")
+    ) -> Data {
+        let dateFormatter = DateFormatter()
+        dateFormatter.locale = Locale(identifier: "en_US_POSIX")
+        dateFormatter.calendar = Calendar(identifier: .gregorian)
+        dateFormatter.dateFormat = "yyyy-MM-dd"
+
+        let numFormatter = NumberFormatter()
+        numFormatter.locale = locale
+        numFormatter.numberStyle = .decimal
+        numFormatter.usesGroupingSeparator = false
+        numFormatter.minimumFractionDigits = 2
+        numFormatter.maximumFractionDigits = 2
+
+        func formatNumber(_ value: Decimal) -> String {
+            let rounded = roundedCurrency(value)
+            return numFormatter.string(from: NSDecimalNumber(decimal: rounded)) ?? "\(rounded)"
+        }
+
+        func escapeCSV(_ raw: String) -> String {
+            let normalized = raw.replacingOccurrences(of: "\r\n", with: " ")
+                .replacingOccurrences(of: "\n", with: " ")
+                .replacingOccurrences(of: "\r", with: " ")
+            let trimmed = normalized.trimmingCharacters(in: .whitespaces)
+            var safe = normalized
+            if let first = trimmed.first, ["=", "+", "-", "@", "\t", "\r"].contains(first) {
+                safe = "'" + safe
+            }
+            if safe.contains(",") || safe.contains("\"") || safe.contains("\n") {
+                return "\"" + safe.replacingOccurrences(of: "\"", with: "\"\"") + "\""
+            }
+            return safe
+        }
+
+        let header = "Report #,Date,Client,Trade,Status,Currency,Subtotal,Tax %,Tax Amount,Total,Signed By,Address,Notes"
+        var rows: [String] = [header]
+
+        let exportable = jobs
+            .filter { !$0.isSample }
+            .sorted { $0.createdAt > $1.createdAt }
+
+        for job in exportable {
+            let inv = calculateInvoice(items: job.lineItems, taxRatePercent: job.taxRatePercent)
+            let cols = [
+                job.reportNumber,
+                dateFormatter.string(from: job.createdAt),
+                job.clientName,
+                job.trade.rawValue,
+                job.status.rawValue,
+                job.currencyCode,
+                formatNumber(inv.subtotal),
+                formatNumber(max(Decimal(0), job.taxRatePercent)),
+                formatNumber(inv.taxAmount),
+                formatNumber(inv.total),
+                job.signedByName ?? "",
+                job.clientAddress,
+                job.notes
+            ]
+            rows.append(cols.map(escapeCSV).joined(separator: ","))
+        }
+
+        let csvString = "\u{FEFF}" + rows.joined(separator: "\r\n") + "\r\n"
+        return Data(csvString.utf8)
+    }
 }

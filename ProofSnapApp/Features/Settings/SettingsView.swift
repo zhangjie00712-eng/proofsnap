@@ -228,6 +228,23 @@ struct SettingsView: View {
                         Label(L10n.tr("settings.importBackup"), systemImage: "square.and.arrow.down")
                     }
 
+                    Button {
+                        if env.requestProFeature(.csvTaxExport) {
+                            do {
+                                backupShareURL = try env.exportRevenueCSVFileURL()
+                                showingBackupShare = true
+                            } catch {
+                                env.lastErrorMessage = error.localizedDescription
+                            }
+                        }
+                    } label: {
+                        HStack {
+                            Label(L10n.tr("settings.exportCSV"), systemImage: "tablecells")
+                            Spacer()
+                            if !env.isPro { ProBadge() }
+                        }
+                    }
+
                     if let notice = backupNotice {
                         Text(notice)
                             .font(.system(size: 12, weight: .semibold))

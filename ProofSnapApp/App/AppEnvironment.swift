@@ -106,6 +106,23 @@ final class AppEnvironment: ObservableObject {
         return url
     }
 
+    func exportRevenueCSVFileURL() throws -> URL {
+        let data = ExportFormatting.generateJobsCSV(jobs: jobs)
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent("ProofSnap-Revenue-\(formatter.string(from: Date())).csv")
+        try data.write(to: url, options: [.atomic])
+        return url
+    }
+
+    @discardableResult
+    func duplicateJobForRepeatVisit(_ source: Job) -> Job {
+        let created = store.duplicateJobForRepeatVisit(from: source)
+        persist()
+        return created
+    }
+
     func importBackup(from url: URL) throws {
         let accessed = url.startAccessingSecurityScopedResource()
         defer {
@@ -242,40 +259,13 @@ final class AppEnvironment: ObservableObject {
             )
         }
 
-        if let patioBefore = UIImage(named: "SamplePatioBefore"),
-           let patioAfter = UIImage(named: "SamplePatioAfter") {
-            let patioBeforeFile = (try? imageStore.saveJPEG(patioBefore)) ?? "demo_patio_before.jpg"
-            let patioAfterFile = (try? imageStore.saveJPEG(patioAfter)) ?? "demo_patio_after.jpg"
-            pairs.append(
-                PhotoPair(
-                    areaTitle: "Backyard Stone Patio",
-                    note: "Pressure washed moss and mildew buildup across walkway.",
-                    before: CapturedPhotoMeta(
-                        filename: patioBeforeFile,
-                        capturedAt: now.addingTimeInterval(-3600),
-                        latitude: 30.26715,
-                        longitude: -97.74306,
-                        addressLabel: "Austin, TX"
-                    ),
-                    after: CapturedPhotoMeta(
-                        filename: patioAfterFile,
-                        capturedAt: now.addingTimeInterval(-300),
-                        latitude: 30.26715,
-                        longitude: -97.74306,
-                        addressLabel: "Austin, TX"
-                    ),
-                    createdAt: now
-                )
-            )
-        }
-
         var sample = store.createJob(
             clientName: "Sarah Miller (Sample)",
             clientPhone: "(512) 555-0194",
             clientAddress: "1420 Congress Ave, Austin, TX",
             trade: brand.defaultTrade,
             initialAreaTitle: nil,
-            notes: "Sample job showcasing Kitchen Cleaning, SUV Detailing, and Patio Pressure Washing.",
+            notes: "Sample job showcasing Kitchen Cleaning and SUV Interior Detailing.",
             isSample: true,
             createdAt: now
         )

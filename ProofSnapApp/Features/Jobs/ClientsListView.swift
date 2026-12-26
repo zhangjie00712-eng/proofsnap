@@ -7,12 +7,15 @@ struct ClientsListView: View {
     @State private var activeJob: Job? = nil
 
     private var filteredClients: [Client] {
-        let trimmed = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let trimmed = searchText
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
         guard !trimmed.isEmpty else { return env.clients }
         return env.clients.filter {
-            $0.name.lowercased().contains(trimmed)
-                || $0.phone.lowercased().contains(trimmed)
-                || $0.address.lowercased().contains(trimmed)
+            let n = $0.name.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+            let p = $0.phone.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+            let a = $0.address.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+            return n.contains(trimmed) || p.contains(trimmed) || a.contains(trimmed)
         }
     }
 
@@ -97,8 +100,13 @@ struct ClientsListView: View {
             .navigationDestination(for: Job.self) { job in
                 JobDetailView(jobID: job.id)
             }
-            .navigationDestination(item: $activeJob) { job in
-                JobDetailView(jobID: job.id)
+            .navigationDestination(isPresented: Binding(
+                get: { activeJob != nil },
+                set: { if !$0 { activeJob = nil } }
+            )) {
+                if let job = activeJob {
+                    JobDetailView(jobID: job.id)
+                }
             }
             .sheet(item: $newJobClient) { client in
                 NewJobSheet(preselectedClient: client) { created in
@@ -222,8 +230,13 @@ struct ClientDetailView: View {
         }
         .navigationTitle(client.name)
         .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(item: $createdJob) { job in
-            JobDetailView(jobID: job.id)
+        .navigationDestination(isPresented: Binding(
+            get: { createdJob != nil },
+            set: { if !$0 { createdJob = nil } }
+        )) {
+            if let job = createdJob {
+                JobDetailView(jobID: job.id)
+            }
         }
         .sheet(isPresented: $showingNewJob) {
             NewJobSheet(preselectedClient: client) { job in

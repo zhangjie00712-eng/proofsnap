@@ -178,4 +178,54 @@ final class LocalJobStoreTests: XCTestCase {
             XCTAssertEqual(restored.totalRevenue(forClientId: cid), Decimal(220))
         }
     }
+
+    func testDuplicateJobForRepeatVisit() {
+        let store = LocalJobStore(baseDirectory: tempDir)
+        let firstDate = ISO8601DateFormatter().date(from: "2026-06-15T10:00:00Z")!
+        let nextDate = ISO8601DateFormatter().date(from: "2026-07-15T10:00:00Z")!
+
+        var source = store.createJob(
+            clientName: "Sofía Morales",
+            clientPhone: "555-0101",
+            clientAddress: "400 Main St",
+            trade: .cleaning,
+            initialAreaTitle: "Kitchen & Oven",
+            notes: "Use eco spray",
+            createdAt: firstDate
+        )
+        source.status = .paid
+        source.photoPairs = [
+            PhotoPair(
+                areaTitle: "Kitchen & Oven",
+                note: "Old note",
+                before: CapturedPhotoMeta(filename: "old_b.jpg"),
+                after: CapturedPhotoMeta(filename: "old_a.jpg")
+            ),
+            PhotoPair(areaTitle: "Master Bath")
+        ]
+        source.lineItems = [InvoiceLineItem(title: "Bi-weekly Clean", quantity: 1, unitPrice: Decimal(160))]
+        source.clientSignatureFilename = "old_sig.png"
+        source.signedByName = "Sofía"
+        source.signedAt = firstDate
+        store.updateJob(source)
+
+        let repeatJob = store.duplicateJobForRepeatVisit(from: source, createdAt: nextDate)
+        XCTAssertNotEqual(repeatJob.id, source.id)
+        XCTAssertEqual(repeatJob.reportNumber, "PS-2026-0002")
+        XCTAssertEqual(repeatJob.clientId, source.clientId)
+        XCTAssertEqual(repeatJob.status, .inProgress)
+        XCTAssertFalse(repeatJob.isSample)
+        XCTAssertEqual(repeatJob.photoPairs.count, 2)
+        XCTAssertEqual(repeatJob.photoPairs[0].areaTitle, "Kitchen & Oven")
+        XCTAssertNil(repeatJob.photoPairs[0].before)
+        XCTAssertNil(repeatJob.photoPairs[0].after)
+        XCTAssertEqual(repeatJob.photoPairs[0].note, "")
+        XCTAssertEqual(repeatJob.lineItems.count, 1)
+        XCTAssertEqual(repeatJob.lineItems[0].unitPrice, Decimal(160))
+        XCTAssertNotEqual(repeatJob.lineItems[0].id, source.lineItems[0].id)
+        XCTAssertNil(repeatJob.clientSignatureFilename)
+        XCTAssertNil(repeatJob.signedByName)
+        XCTAssertNil(repeatJob.signedAt)
+        XCTAssertEqual(store.jobs.first?.id, repeatJob.id)
+    }
 }

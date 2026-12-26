@@ -385,7 +385,11 @@ struct OnboardingFlowView: View {
 
     // MARK: - Step 4: Honest Trial Timeline Paywall
     private var trialTimelineStep: some View {
-        VStack(spacing: 18) {
+        let annualPrice = env.storeKit.displayPrice(for: StoreKitManager.annualID, fallback: "$39.99")
+        let annualMonthlyEquiv = env.storeKit.monthlyEquivalentPrice(for: StoreKitManager.annualID, fallback: "$3.33")
+        let showTrial = selectedProductID == StoreKitManager.annualID && env.storeKit.isEligibleForAnnualTrial
+
+        return VStack(spacing: 18) {
             VStack(spacing: 8) {
                 Text(L10n.tr("onboarding.s4Title"))
                     .font(.system(size: 26, weight: .heavy))
@@ -401,14 +405,18 @@ struct OnboardingFlowView: View {
             }
             .padding(.top, 4)
 
-            TrialTimelineCard()
+            if env.storeKit.isEligibleForAnnualTrial {
+                TrialTimelineCard(annualPrice: annualPrice)
+            }
 
             VStack(spacing: 10) {
                 compactPlanButton(
                     id: StoreKitManager.annualID,
                     title: L10n.tr("paywall.planAnnual"),
-                    sub: L10n.tr("paywall.planAnnualEquiv"),
-                    price: env.storeKit.displayPrice(for: StoreKitManager.annualID, fallback: "$39.99"),
+                    sub: env.storeKit.isEligibleForAnnualTrial
+                        ? L10n.format("paywall.planAnnualEquivFormat", annualMonthlyEquiv)
+                        : L10n.format("paywall.planAnnualEquivNoTrialFormat", annualMonthlyEquiv),
+                    price: annualPrice,
                     period: L10n.tr("paywall.perYear"),
                     badge: L10n.tr("paywall.bestValue")
                 )
@@ -433,7 +441,7 @@ struct OnboardingFlowView: View {
                 if env.storeKit.isPurchasing {
                     ProgressView().tint(.white)
                 } else {
-                    Text(selectedProductID == StoreKitManager.annualID
+                    Text(showTrial
                          ? L10n.tr("paywall.ctaTrial")
                          : L10n.tr("paywall.ctaContinue"))
                 }
@@ -531,6 +539,8 @@ struct OnboardingFlowView: View {
 }
 
 struct TrialTimelineCard: View {
+    var annualPrice: String = "$39.99"
+
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             timelineRow(
@@ -549,7 +559,7 @@ struct TrialTimelineCard: View {
                 icon: "star.circle.fill",
                 tint: AppColors.accent,
                 title: L10n.tr("paywall.tlDay7"),
-                detail: L10n.tr("paywall.tlDay7Sub")
+                detail: L10n.format("paywall.tlDay7SubFormat", annualPrice)
             )
         }
         .fieldCard(padding: 16)

@@ -251,3 +251,20 @@
 "settings.exportBackup" = "Exportar respaldo (.json)";
 "settings.importBackup" = "Importar respaldo (.json)";
 "settings.backupImported" = "¡Respaldo restaurado con éxito!";
+
+"paywall.feature.csvTaxExport" = "Exportación CSV para impuestos y contabilidad";
+"paywall.headline.unlimitedJobs" = "Crece más allá de 3 trabajos gratis sin límites";
+"paywall.headline.customBrandLogo" = "Pon tu logo y colores en cada reporte PDF";
+"paywall.headline.invoiceAndSignature" = "Cobra más rápido con facturas y firma del cliente";
+"paywall.headline.animatedSliderVideo" = "Convierte cada trabajo en un video de 5s";
+"paywall.headline.voiceToInvoice" = "Dicta notas y precios sin usar las manos";
+"paywall.headline.csvTaxExport" = "Exporta tus ingresos en CSV para impuestos";
+"paywall.planAnnualEquivFormat" = "Solo %@/mes • 7 días gratis";
+"paywall.planAnnualEquivNoTrialFormat" = "Solo %@/mes • Cobro anual";
+"paywall.tlDay7SubFormat" = "%@/año (10× más barato que CompanyCam). Cancela cuando quieras.";
+"camera.permissionDenied" = "El acceso a la cámara está desactivado. Actívalo en Ajustes o importa fotos.";
+"camera.openSettings" = "Abrir Ajustes";
+"jobs.rebookVisit" = "Repetir visita";
+"capture.paymentReminderTitle" = "Enviar recordatorio de pago";
+"capture.paymentReminderSub" = "Mensaje rápido con # de reporte, total y datos de pago";
+"settings.exportCSV" = "Exportar ingresos CSV (Impuestos)";

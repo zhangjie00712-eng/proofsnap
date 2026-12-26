@@ -70,4 +70,50 @@ final class ExportFormattingTests: XCTestCase {
         let fr = ExportFormatting.buildGoogleReviewRequestMessage(job: job, brand: brand, locale: Locale(identifier: "fr_FR"))
         XCTAssertTrue(fr.contains("avis Google"))
     }
+
+    func testPaymentReminderMessageAllLocales() {
+        var job = Job(reportNumber: "PS-2026-0042", clientName: "Elena")
+        job.lineItems = [InvoiceLineItem(title: "Deep Clean", quantity: 1, unitPrice: Decimal(185))]
+        job.currencyCode = "USD"
+        let brand = BrandProfile(companyName: "Shine Co", paymentInstructions: "Zelle: 555-0199")
+
+        let en = ExportFormatting.buildPaymentReminderMessage(job: job, brand: brand, locale: Locale(identifier: "en_US"))
+        XCTAssertTrue(en.contains("PS-2026-0042") && en.contains("185.00") && en.contains("Zelle: 555-0199") && en.contains("Shine Co"))
+        let de = ExportFormatting.buildPaymentReminderMessage(job: job, brand: brand, locale: Locale(identifier: "de_DE"))
+        XCTAssertTrue(de.contains("Erinnerung") && de.contains("PS-2026-0042"))
+        let es = ExportFormatting.buildPaymentReminderMessage(job: job, brand: brand, locale: Locale(identifier: "es_MX"))
+        XCTAssertTrue(es.contains("recordatorio") && es.contains("PS-2026-0042"))
+        let fr = ExportFormatting.buildPaymentReminderMessage(job: job, brand: brand, locale: Locale(identifier: "fr_FR"))
+        XCTAssertTrue(fr.contains("rappel") && fr.contains("PS-2026-0042"))
+    }
+
+    func testGenerateJobsCSVWithBOMQuotingAndFormulaGuard() {
+        let fixedDate = ISO8601DateFormatter().date(from: "2026-08-20T12:00:00Z")!
+        var realJob = Job(
+            reportNumber: "PS-2026-0050",
+            clientName: "=SUM(A1), \"Quoted\"",
+            clientAddress: "123 Oak St, Austin",
+            trade: .cleaning,
+            status: .paid,
+            createdAt: fixedDate,
+            notes: "Line 1\nLine 2"
+        )
+        realJob.lineItems = [InvoiceLineItem(title: "Kitchen", quantity: 1, unitPrice: Decimal(200))]
+        realJob.taxRatePercent = Decimal(10)
+        realJob.currencyCode = "USD"
+        realJob.signedByName = "Sofía"
+
+        var sampleJob = Job(reportNumber: "PS-DEMO-0001", clientName: "Sample", isSample: true, createdAt: fixedDate)
+        sampleJob.lineItems = [InvoiceLineItem(title: "Demo", quantity: 1, unitPrice: Decimal(999))]
+
+        let data = ExportFormatting.generateJobsCSV(jobs: [sampleJob, realJob])
+        XCTAssertEqual(Array(data.prefix(3)), [0xEF, 0xBB, 0xBF])
+        let csv = String(data: data, encoding: .utf8)!
+        XCTAssertTrue(csv.contains("Report #,Date,Client"))
+        XCTAssertFalse(csv.contains("PS-DEMO-0001"))
+        XCTAssertTrue(csv.contains("2026-08-20"))
+        XCTAssertTrue(csv.contains("\"'=SUM(A1), \"\"Quoted\"\"\""))
+        XCTAssertTrue(csv.contains("200.00,10.00,20.00,220.00"))
+        XCTAssertTrue(csv.contains("Sofía"))
+    }
 }

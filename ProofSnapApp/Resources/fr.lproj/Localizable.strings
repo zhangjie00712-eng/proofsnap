@@ -251,3 +251,20 @@
 "settings.exportBackup" = "Exporter sauvegarde (.json)";
 "settings.importBackup" = "Importer sauvegarde (.json)";
 "settings.backupImported" = "Sauvegarde restaurée avec succès !";
+
+"paywall.feature.csvTaxExport" = "Export CSV des revenus pour la comptabilité";
+"paywall.headline.unlimitedJobs" = "Dépassez les 3 chantiers gratuits sans limites";
+"paywall.headline.customBrandLogo" = "Ajoutez votre logo et vos couleurs sur chaque PDF";
+"paywall.headline.invoiceAndSignature" = "Encaissez plus vite avec factures et signature";
+"paywall.headline.animatedSliderVideo" = "Transformez chaque chantier en vidéo slider 5s";
+"paywall.headline.voiceToInvoice" = "Dictez notes et tarifs mains libres hors ligne";
+"paywall.headline.csvTaxExport" = "Exportez vos revenus en CSV en 1 geste";
+"paywall.planAnnualEquivFormat" = "Seulement %@/mois • 7 jours gratuits";
+"paywall.planAnnualEquivNoTrialFormat" = "Seulement %@/mois • Facturé à l'année";
+"paywall.tlDay7SubFormat" = "%@/an (10× moins cher que CompanyCam). Résiliable à tout moment.";
+"camera.permissionDenied" = "L'accès à la caméra est désactivé. Activez-le dans Réglages ou importez une photo.";
+"camera.openSettings" = "Ouvrir Réglages";
+"jobs.rebookVisit" = "Reprogrammer une visite";
+"capture.paymentReminderTitle" = "Envoyer un rappel de paiement";
+"capture.paymentReminderSub" = "Message rapide avec n° de rapport, total et IBAN";
+"settings.exportCSV" = "Exporter revenus CSV (Compta)";

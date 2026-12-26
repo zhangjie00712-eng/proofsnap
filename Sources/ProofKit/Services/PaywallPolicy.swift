@@ -6,11 +6,16 @@ public enum ProFeature: String, CaseIterable, Identifiable, Sendable {
     case invoiceAndSignature
     case animatedSliderVideo
     case voiceToInvoice
+    case csvTaxExport
 
     public var id: String { rawValue }
 
     public var localizationKey: String {
         "paywall.feature.\(rawValue)"
+    }
+
+    public var headlineKey: String {
+        "paywall.headline.\(rawValue)"
     }
 }
 
@@ -42,7 +47,8 @@ public enum PaywallPolicy {
              .customBrandLogo,
              .invoiceAndSignature,
              .animatedSliderVideo,
-             .voiceToInvoice:
+             .voiceToInvoice,
+             .csvTaxExport:
             return false
         }
     }

@@ -24,16 +24,30 @@ struct GhostCameraView: View {
                 CameraPreviewRepresentable(session: controller.session)
                     .ignoresSafeArea()
             } else {
-                // Clean Simulator / No-Camera Fallback
+                // Clean Simulator / No-Camera / Permission-Denied Fallback
                 VStack(spacing: 16) {
-                    Image(systemName: "camera.metering.unknown")
+                    Image(systemName: controller.permissionDenied ? "camera.fill.badge.ellipsis" : "camera.metering.unknown")
                         .font(.system(size: 52))
                         .foregroundColor(.white.opacity(0.65))
-                    Text(L10n.tr("camera.noHardware"))
+                    Text(controller.permissionDenied ? L10n.tr("camera.permissionDenied") : L10n.tr("camera.noHardware"))
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(.white)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 36)
+                    if controller.permissionDenied {
+                        Button {
+                            if let url = URL(string: UIApplication.openSettingsURLString) {
+                                UIApplication.shared.open(url)
+                            }
+                        } label: {
+                            Label(L10n.tr("camera.openSettings"), systemImage: "gearshape.fill")
+                                .font(.system(size: 16, weight: .bold))
+                                .foregroundColor(AppColors.ink)
+                                .padding(.horizontal, 22)
+                                .padding(.vertical, 12)
+                                .background(Capsule().fill(Color.white))
+                        }
+                    }
                     PhotosPicker(selection: $selectedPhotoItem, matching: .images) {
                         Label(L10n.tr("camera.importLibrary"), systemImage: "photo.on.rectangle")
                             .font(.system(size: 16, weight: .bold))
@@ -204,6 +218,7 @@ struct GhostCameraView: View {
 final class CameraSessionController: NSObject, ObservableObject, AVCapturePhotoCaptureDelegate {
     let session = AVCaptureSession()
     @Published var hasCameraHardware: Bool = false
+    @Published var permissionDenied: Bool = false
 
     private let photoOutput = AVCapturePhotoOutput()
     private var captureCompletion: ((UIImage) -> Void)?
@@ -211,7 +226,40 @@ final class CameraSessionController: NSObject, ObservableObject, AVCapturePhotoC
 
     override init() {
         super.init()
-        configureIfPossible()
+        configureWithPermission()
+    }
+
+    private func configureWithPermission() {
+        let status = AVCaptureDevice.authorizationStatus(for: .video)
+        switch status {
+        case .authorized:
+            permissionDenied = false
+            configureIfPossible()
+        case .notDetermined:
+            guard AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) != nil else {
+                hasCameraHardware = false
+                return
+            }
+            AVCaptureDevice.requestAccess(for: .video) { [weak self] granted in
+                DispatchQueue.main.async {
+                    guard let self = self else { return }
+                    if granted {
+                        self.permissionDenied = false
+                        self.configureIfPossible()
+                        self.start()
+                    } else {
+                        self.permissionDenied = true
+                        self.hasCameraHardware = false
+                    }
+                }
+            }
+        case .denied, .restricted:
+            permissionDenied = true
+            hasCameraHardware = false
+        @unknown default:
+            permissionDenied = true
+            hasCameraHardware = false
+        }
     }
 
     private func configureIfPossible() {

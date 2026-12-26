@@ -333,6 +333,54 @@ public final class LocalJobStore {
         }
     }
 
+    @discardableResult
+    public func duplicateJobForRepeatVisit(
+        from source: Job,
+        createdAt: Date = Date()
+    ) -> Job {
+        let clonedPairs = source.photoPairs.map { pair in
+            PhotoPair(
+                id: UUID(),
+                areaTitle: pair.areaTitle,
+                note: "",
+                before: nil,
+                after: nil,
+                createdAt: createdAt
+            )
+        }
+        let clonedItems = source.lineItems.map { item in
+            InvoiceLineItem(
+                id: UUID(),
+                title: item.title,
+                quantity: item.quantity,
+                unitPrice: item.unitPrice
+            )
+        }
+        let duplicate = Job(
+            id: UUID(),
+            reportNumber: nextReportNumber(for: createdAt, advance: true),
+            clientId: source.clientId,
+            clientName: source.clientName,
+            clientPhone: source.clientPhone,
+            clientAddress: source.clientAddress,
+            trade: source.trade,
+            status: .inProgress,
+            createdAt: createdAt,
+            updatedAt: createdAt,
+            notes: source.notes,
+            photoPairs: clonedPairs,
+            lineItems: clonedItems,
+            taxRatePercent: source.taxRatePercent,
+            currencyCode: source.currencyCode,
+            clientSignatureFilename: nil,
+            signedByName: nil,
+            signedAt: nil,
+            isSample: false
+        )
+        jobs.insert(duplicate, at: 0)
+        return duplicate
+    }
+
     public func updateJob(_ job: Job) {
         var mutable = job
         mutable.updatedAt = Date()

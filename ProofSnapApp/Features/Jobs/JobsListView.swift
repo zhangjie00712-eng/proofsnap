@@ -8,17 +8,7 @@ struct JobsListView: View {
     @State private var activeJob: Job? = nil
 
     private var filteredJobs: [Job] {
-        let trimmed = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        return env.jobs.filter { job in
-            if let status = selectedStatus, job.status != status {
-                return false
-            }
-            guard !trimmed.isEmpty else { return true }
-            return job.clientName.lowercased().contains(trimmed)
-                || job.clientAddress.lowercased().contains(trimmed)
-                || job.reportNumber.lowercased().contains(trimmed)
-                || job.photoPairs.contains { $0.areaTitle.lowercased().contains(trimmed) }
-        }
+        env.store.searchJobs(query: searchText, status: selectedStatus)
     }
 
     var body: some View {
@@ -48,6 +38,13 @@ struct JobsListView: View {
                                 }
                                 .buttonStyle(.plain)
                                 .contextMenu {
+                                    Button {
+                                        if env.canCreateNewJobOrShowPaywall() {
+                                            activeJob = env.duplicateJobForRepeatVisit(job)
+                                        }
+                                    } label: {
+                                        Label(L10n.tr("jobs.rebookVisit"), systemImage: "arrow.clockwise.circle")
+                                    }
                                     Button(role: .destructive) {
                                         env.deleteJob(id: job.id)
                                     } label: {
@@ -82,8 +79,13 @@ struct JobsListView: View {
             .navigationDestination(for: Job.self) { job in
                 JobDetailView(jobID: job.id)
             }
-            .navigationDestination(item: $activeJob) { job in
-                JobDetailView(jobID: job.id)
+            .navigationDestination(isPresented: Binding(
+                get: { activeJob != nil },
+                set: { if !$0 { activeJob = nil } }
+            )) {
+                if let job = activeJob {
+                    JobDetailView(jobID: job.id)
+                }
             }
             .sheet(isPresented: $showingNewJob) {
                 NewJobSheet { created in
@@ -113,18 +115,23 @@ struct JobsListView: View {
     private func revenueStrip(summary: RevenueDashboardSummary) -> some View {
         let code = env.brand.defaultCurrencyCode
         return HStack(spacing: 10) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(L10n.tr("dashboard.collected"))
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundColor(AppColors.inkSecondary)
-                Text(ExportFormatting.formatMoney(summary.collectedThisMonth, currencyCode: code))
-                    .font(.system(size: 16, weight: .heavy).monospacedDigit())
-                    .foregroundColor(AppColors.verified)
-                    .minimumScaleFactor(0.7)
-                    .lineLimit(1)
+            Button {
+                selectedStatus = .paid
+            } label: {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(L10n.tr("dashboard.collected"))
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundColor(AppColors.inkSecondary)
+                    Text(ExportFormatting.formatMoney(summary.collectedThisMonth, currencyCode: code))
+                        .font(.system(size: 16, weight: .heavy).monospacedDigit())
+                        .foregroundColor(AppColors.verified)
+                        .minimumScaleFactor(0.7)
+                        .lineLimit(1)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fieldCard(padding: 11)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .fieldCard(padding: 11)
+            .buttonStyle(.plain)
 
             Button {
                 selectedStatus = .invoiced

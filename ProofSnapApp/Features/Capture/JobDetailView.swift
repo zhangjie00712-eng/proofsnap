@@ -13,6 +13,9 @@ struct JobDetailView: View {
     @State private var showingVoiceSheet = false
     @State private var shareReviewItems: [Any] = []
     @State private var showingReviewShare = false
+    @State private var shareReminderItems: [Any] = []
+    @State private var showingReminderShare = false
+    @State private var rebookedJob: Job? = nil
 
     struct SliderTarget: Identifiable {
         let id = UUID()
@@ -62,6 +65,35 @@ struct JobDetailView: View {
         }
         .sheet(isPresented: $showingReviewShare) {
             ShareSheet(activityItems: shareReviewItems)
+        }
+        .sheet(isPresented: $showingReminderShare) {
+            ShareSheet(activityItems: shareReminderItems)
+        }
+        .navigationDestination(isPresented: Binding(
+            get: { rebookedJob != nil },
+            set: { if !$0 { rebookedJob = nil } }
+        )) {
+            if let next = rebookedJob {
+                JobDetailView(jobID: next.id)
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                if let currentJob = job {
+                    Menu {
+                        Button {
+                            if env.canCreateNewJobOrShowPaywall() {
+                                rebookedJob = env.duplicateJobForRepeatVisit(currentJob)
+                            }
+                        } label: {
+                            Label(L10n.tr("jobs.rebookVisit"), systemImage: "arrow.clockwise.circle")
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis.circle")
+                            .font(.system(size: 17, weight: .semibold))
+                    }
+                }
+            }
         }
         .fullScreenCover(item: $cameraTarget) { target in
             GhostCameraView(
@@ -248,6 +280,34 @@ struct JobDetailView: View {
                                 }
                             )
                         }
+                    }
+
+                    // 1-Tap Payment Reminder Card (Invoiced w/ line items)
+                    if currentJob.status == .invoiced && !currentJob.lineItems.isEmpty {
+                        Button {
+                            let msg = ExportFormatting.buildPaymentReminderMessage(job: currentJob, brand: env.brand)
+                            shareReminderItems = [msg]
+                            showingReminderShare = true
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "bell.and.waves.left.and.right.fill")
+                                    .font(.system(size: 20))
+                                    .foregroundColor(Color(hex: "#2563EB"))
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(L10n.tr("capture.paymentReminderTitle"))
+                                        .font(.system(size: 14, weight: .bold))
+                                        .foregroundColor(AppColors.ink)
+                                    Text(L10n.tr("capture.paymentReminderSub"))
+                                        .font(.system(size: 12))
+                                        .foregroundColor(AppColors.inkSecondary)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .foregroundColor(AppColors.inkSecondary)
+                            }
+                            .fieldCard(padding: 13)
+                        }
+                        .buttonStyle(.plain)
                     }
 
                     // 1-Tap Google Review Growth Card
@@ -674,67 +734,6 @@ struct VoiceNoteSheet: View {
                         speech.stopRecording()
                         dismiss()
                     }
-                }
-            }
-        }
-    }
-}
-
-struct AddAreaSheet: View {
-    @Environment(\.dismiss) private var dismiss
-    let trade: TradeCategory
-    let onAdd: (String) -> Void
-
-    @State private var areaName: String = ""
-
-    var body: some View {
-        NavigationStack {
-            VStack(alignment: .leading, spacing: 16) {
-                TextField(L10n.tr("capture.areaPlaceholder"), text: $areaName)
-                    .padding(14)
-                    .background(RoundedRectangle(cornerRadius: 12).fill(Color.white))
-                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(AppColors.border, lineWidth: 1))
-
-                Text(L10n.tr("capture.quickPick"))
-                    .font(.system(size: 13, weight: .bold))
-                    .foregroundColor(AppColors.inkSecondary)
-
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-                    ForEach(trade.defaultAreaTitles, id: \.self) { preset in
-                        Button {
-                            onAdd(preset)
-                            dismiss()
-                        } label: {
-                            Text(preset)
-                                .font(.system(size: 14, weight: .semibold))
-                                .foregroundColor(AppColors.ink)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 12)
-                                .background(RoundedRectangle(cornerRadius: 12).fill(Color.white))
-                                .overlay(RoundedRectangle(cornerRadius: 12).stroke(AppColors.border, lineWidth: 1))
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-
-                Spacer()
-
-                Button {
-                    onAdd(areaName)
-                    dismiss()
-                } label: {
-                    Text(L10n.tr("capture.addArea"))
-                }
-                .buttonStyle(FieldPrimaryButtonStyle())
-                .disabled(areaName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            }
-            .padding(20)
-            .background(AppColors.canvas.ignoresSafeArea())
-            .navigationTitle(L10n.tr("capture.addArea"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(L10n.tr("common.cancel")) { dismiss() }
                 }
             }
         }

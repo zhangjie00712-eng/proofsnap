@@ -12,6 +12,7 @@ final class StoreKitManager: ObservableObject {
     @Published var isPurchasing: Bool = false
     @Published var statusMessage: String? = nil
     @Published var isProEntitled: Bool = false
+    @Published var isEligibleForAnnualTrial: Bool = true
 
     private var updatesTask: Task<Void, Never>? = nil
     private var onEntitlementChanged: ((Bool) -> Void)? = nil
@@ -33,6 +34,13 @@ final class StoreKitManager: ObservableObject {
             self.products = loaded.sorted { a, b in
                 Self.sortOrder(a.id) < Self.sortOrder(b.id)
             }
+            if let annual = product(for: Self.annualID) {
+                if let sub = annual.subscription {
+                    self.isEligibleForAnnualTrial = await sub.isEligibleForIntroOffer
+                } else {
+                    self.isEligibleForAnnualTrial = false
+                }
+            }
         } catch {
             // Products can still show fallback localized copy when offline.
             self.statusMessage = nil
@@ -45,6 +53,12 @@ final class StoreKitManager: ObservableObject {
 
     func displayPrice(for id: String, fallback: String) -> String {
         product(for: id)?.displayPrice ?? fallback
+    }
+
+    func monthlyEquivalentPrice(for id: String, fallback: String) -> String {
+        guard let prod = product(for: id) else { return fallback }
+        let perMonth = ExportFormatting.roundedCurrency(prod.price / Decimal(12))
+        return perMonth.formatted(prod.priceFormatStyle)
     }
 
     func purchase(productID: String) async -> Bool {

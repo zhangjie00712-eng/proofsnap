@@ -8,6 +8,18 @@ struct PaywallView: View {
 
     @State private var selectedProductID: String = StoreKitManager.annualID
 
+    private var annualPrice: String {
+        env.storeKit.displayPrice(for: StoreKitManager.annualID, fallback: "$39.99")
+    }
+
+    private var annualMonthlyEquiv: String {
+        env.storeKit.monthlyEquivalentPrice(for: StoreKitManager.annualID, fallback: "$3.33")
+    }
+
+    private var showAnnualTrial: Bool {
+        selectedProductID == StoreKitManager.annualID && env.storeKit.isEligibleForAnnualTrial
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -22,7 +34,7 @@ struct PaywallView: View {
                                 .font(.system(size: 36))
                                 .foregroundColor(AppColors.accent)
                         }
-                        Text(L10n.tr("paywall.headline"))
+                        Text(L10n.tr(trigger.headlineKey))
                             .font(.system(size: 26, weight: .heavy))
                             .foregroundColor(AppColors.ink)
                             .multilineTextAlignment(.center)
@@ -36,8 +48,8 @@ struct PaywallView: View {
                     }
                     .padding(.top, 8)
 
-                    if selectedProductID == StoreKitManager.annualID {
-                        TrialTimelineCard()
+                    if showAnnualTrial {
+                        TrialTimelineCard(annualPrice: annualPrice)
                     }
 
                     // Benefit List
@@ -61,8 +73,10 @@ struct PaywallView: View {
                         planCard(
                             id: StoreKitManager.annualID,
                             title: L10n.tr("paywall.planAnnual"),
-                            subtitle: L10n.tr("paywall.planAnnualEquiv"),
-                            price: env.storeKit.displayPrice(for: StoreKitManager.annualID, fallback: "$39.99"),
+                            subtitle: env.storeKit.isEligibleForAnnualTrial
+                                ? L10n.format("paywall.planAnnualEquivFormat", annualMonthlyEquiv)
+                                : L10n.format("paywall.planAnnualEquivNoTrialFormat", annualMonthlyEquiv),
+                            price: annualPrice,
                             period: L10n.tr("paywall.perYear"),
                             badge: L10n.tr("paywall.bestValue")
                         )
@@ -103,7 +117,7 @@ struct PaywallView: View {
                         if env.storeKit.isPurchasing {
                             ProgressView().tint(.white)
                         } else {
-                            Text(selectedProductID == StoreKitManager.annualID
+                            Text(showAnnualTrial
                                  ? L10n.tr("paywall.ctaTrial")
                                  : L10n.tr("paywall.ctaContinue"))
                         }

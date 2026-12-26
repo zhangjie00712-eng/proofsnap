@@ -251,3 +251,20 @@
 "settings.exportBackup" = "Backup exportieren (.json)";
 "settings.importBackup" = "Backup importieren (.json)";
 "settings.backupImported" = "Backup erfolgreich wiederhergestellt!";
+
+"paywall.feature.csvTaxExport" = "Steuer- & Buchhaltungs-CSV-Export";
+"paywall.headline.unlimitedJobs" = "Unbegrenzte Aufträge — Jeden Kunden sauber sichern";
+"paywall.headline.customBrandLogo" = "Ihr eigenes Logo & Farbe in jedem PDF";
+"paywall.headline.invoiceAndSignature" = "Schneller bezahlt mit Rechnung & Unterschrift";
+"paywall.headline.animatedSliderVideo" = "Jeden Auftrag als 5s Vorher/Nachher-Video teilen";
+"paywall.headline.voiceToInvoice" = "Notizen & Beträge freihändig offline diktieren";
+"paywall.headline.csvTaxExport" = "Umsatz-CSV für die Steuer in 1 Tipp exportieren";
+"paywall.planAnnualEquivFormat" = "Nur %@/Monat • 7 Tage gratis testen";
+"paywall.planAnnualEquivNoTrialFormat" = "Nur %@/Monat • Jährliche Abrechnung";
+"paywall.tlDay7SubFormat" = "%@/Jahr (10× günstiger als CompanyCam). Jederzeit kündbar.";
+"camera.permissionDenied" = "Kamerazugriff ist deaktiviert. In den Einstellungen erlauben oder Foto wählen.";
+"camera.openSettings" = "Einstellungen öffnen";
+"jobs.rebookVisit" = "Folgeauftrag anlegen";
+"capture.paymentReminderTitle" = "Freundliche Zahlungserinnerung senden";
+"capture.paymentReminderSub" = "1-Tipp-Nachricht mit Berichts-Nr., Betrag & IBAN";
+"settings.exportCSV" = "Umsatz-CSV exportieren (Steuer)";

@@ -110,6 +110,36 @@ if let cid = dPaid.clientId {
     expect(restored.totalRevenue(forClientId: cid) == Decimal(220), "client lifetime revenue")
 }
 
+// Payment reminder, CSV export (BOM + formula guard + sample exclusion) & repeat-visit duplicate
+let remBrand = BrandProfile(companyName: "Shine Co", paymentInstructions: "Zelle: 555-0199")
+let remEN = ExportFormatting.buildPaymentReminderMessage(job: dUnpaid, brand: remBrand, locale: Locale(identifier: "en_US"))
+let remDE = ExportFormatting.buildPaymentReminderMessage(job: dUnpaid, brand: remBrand, locale: Locale(identifier: "de_DE"))
+let remES = ExportFormatting.buildPaymentReminderMessage(job: dUnpaid, brand: remBrand, locale: Locale(identifier: "es_MX"))
+let remFR = ExportFormatting.buildPaymentReminderMessage(job: dUnpaid, brand: remBrand, locale: Locale(identifier: "fr_FR"))
+expect(remEN.contains("95.00") && remEN.contains("Zelle: 555-0199"), "EN payment reminder")
+expect(remDE.contains("Erinnerung"), "DE payment reminder")
+expect(remES.contains("recordatorio"), "ES payment reminder")
+expect(remFR.contains("rappel"), "FR payment reminder")
+
+var csvSource = dStore.createJob(clientName: "=SUM(A1), \"VIP\"", clientAddress: "123 Oak, TX", trade: .cleaning, createdAt: fixedDate)
+csvSource.lineItems = [InvoiceLineItem(title: "Clean", quantity: 1, unitPrice: Decimal(200))]
+csvSource.taxRatePercent = Decimal(10)
+csvSource.status = .paid
+csvSource.signedByName = "Sofía"
+csvSource.photoPairs = [PhotoPair(areaTitle: "Kitchen", note: "Old", before: CapturedPhotoMeta(filename: "b.jpg"), after: CapturedPhotoMeta(filename: "a.jpg"))]
+dStore.updateJob(csvSource)
+let csvData = ExportFormatting.generateJobsCSV(jobs: dStore.jobs)
+let csvText = String(data: csvData, encoding: .utf8)!
+expect(Array(csvData.prefix(3)) == [0xEF, 0xBB, 0xBF] && csvText.contains("Report #,Date,Client"), "CSV BOM header")
+expect(!csvText.contains("PS-DEMO-0001"), "CSV excludes sample")
+expect(csvText.contains("\"'=SUM(A1), \"\"VIP\"\"\"") && csvText.contains("200.00,10.00,20.00,220.00"), "CSV formula guard & math")
+
+let rebooked = dStore.duplicateJobForRepeatVisit(from: csvSource, createdAt: Date())
+expect(rebooked.id != csvSource.id && rebooked.clientId == csvSource.clientId, "rebook identity")
+expect(rebooked.status == .inProgress && rebooked.clientSignatureFilename == nil, "rebook reset status/sig")
+expect(rebooked.photoPairs.count == 1 && rebooked.photoPairs[0].areaTitle == "Kitchen" && rebooked.photoPairs[0].before == nil && rebooked.photoPairs[0].note.isEmpty, "rebook resets photos")
+expect(rebooked.lineItems.count == 1 && rebooked.lineItems[0].id != csvSource.lineItems[0].id && rebooked.lineItems[0].unitPrice == Decimal(200), "rebook clones items")
+
 print("OK: ProofKit runtime assertions passed")
 EOF
 swiftc -sdk "$SDK" $(find Sources/ProofKit -name '*.swift') /tmp/main.swift -o /tmp/proofsnap_verify_runner
@@ -168,14 +198,26 @@ for name in ["Localizable.strings", "InfoPlist.strings"]:
         missing_keys = sorted(code_keys - en_keys)
         assert not missing_keys, f"Missing L10n keys: {missing_keys}"
         print(f"OK: All {len(code_keys)} L10n references exist")
+
+from collections import defaultdict
+decls = defaultdict(list)
+for f in swift_files:
+    for idx, line in enumerate(f.read_text().splitlines(), 1):
+        m = re.match(r'^(?:public |private |internal |fileprivate )?(?:final )?(?:struct|class|enum|protocol|actor)\s+([A-Za-z_]\w*)', line)
+        if m:
+            decls[m.group(1)].append(f"{f.as_posix()}:{idx}")
+dups = {k: v for k, v in decls.items() if len(v) > 1}
+assert not dups, f"Duplicate top-level Swift types found: {dups}"
+print("OK: Zero duplicate top-level Swift types")
 PY
 
 if grep -rn "import ProofKit" ProofSnapApp/ >/dev/null; then
   echo "FAIL: Found 'import ProofKit' inside ProofSnapApp/"
   exit 1
 fi
-if grep -rnE "@Observable|#Preview|#Predicate|ContentUnavailableView|\.contentMargins|\.scrollBounceBehavior" ProofSnapApp/ Sources/ >/dev/null; then
+if grep -rnE "@Observable|#Preview|#Predicate|ContentUnavailableView|\.contentMargins|\.scrollBounceBehavior|navigationDestination\(item:" ProofSnapApp/ Sources/ >/dev/null; then
   echo "FAIL: Found iOS 17+/Swift 5.9+ incompatible API"
+  grep -rnE "@Observable|#Preview|#Predicate|ContentUnavailableView|\.contentMargins|\.scrollBounceBehavior|navigationDestination\(item:" ProofSnapApp/ Sources/
   exit 1
 fi
 echo "OK: Module boundaries & iOS 16 compatibility clean"
@@ -209,7 +251,7 @@ if grep -rn '\.\./' docs/*.html >/dev/null; then
 fi
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 if [ -x "$CHROME" ]; then
-  for page in "docs/index.html" "docs/companycam-alternative.html" "docs/cleaning-photo-app.html" "docs/detailing-photo-app.html" "docs/demo.html?screen=onboarding&step=1" "docs/demo.html?screen=jobs" "docs/demo.html?screen=camera" "docs/demo.html?screen=export" "docs/demo.html?screen=social"; do
+  for page in "docs/index.html" "docs/companycam-alternative.html" "docs/cleaning-photo-app.html" "docs/detailing-photo-app.html" "docs/vorher-nachher-app-handwerker.html" "docs/app-fotos-antes-despues-limpieza.html" "docs/demo.html?screen=onboarding&step=1" "docs/demo.html?screen=jobs" "docs/demo.html?screen=camera" "docs/demo.html?screen=export" "docs/demo.html?screen=social"; do
     dom="$("$CHROME" --headless=new --disable-gpu --no-sandbox --virtual-time-budget=3000 --dump-dom "file://$ROOT/$page" 2>/dev/null)"
     python3 - "$page" "$dom" "$ROOT/docs" << 'PY'
 import pathlib, re, sys
@@ -229,9 +271,11 @@ PY
 fi
 
 if [ -d "/Applications/Xcode.app" ]; then
-  echo "=== 9. Xcode detected — running xcodebuild simulator check ==="
+  echo "=== 9. Xcode detected — running swift test + xcodebuild simulator check ==="
+  export DEVELOPER_DIR="/Applications/Xcode.app/Contents/Developer"
+  swift test
   xcodebuild -project ProofSnap.xcodeproj -scheme ProofSnap -destination 'generic/platform=iOS Simulator' CODE_SIGN_ALLOWED=NO build
-  echo "OK: xcodebuild succeeded"
+  echo "OK: swift test & xcodebuild succeeded"
 else
   echo "INFO: Xcode.app not installed yet — skipping xcodebuild (all offline checks passed)"
 fi
