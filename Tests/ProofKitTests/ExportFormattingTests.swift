@@ -103,7 +103,7 @@ final class ExportFormattingTests: XCTestCase {
         realJob.currencyCode = "USD"
         realJob.signedByName = "Sofía"
 
-        var sampleJob = Job(reportNumber: "PS-DEMO-0001", clientName: "Sample", isSample: true, createdAt: fixedDate)
+        var sampleJob = Job(reportNumber: "PS-DEMO-0001", clientName: "Sample", createdAt: fixedDate, isSample: true)
         sampleJob.lineItems = [InvoiceLineItem(title: "Demo", quantity: 1, unitPrice: Decimal(999))]
 
         let data = ExportFormatting.generateJobsCSV(jobs: [sampleJob, realJob])

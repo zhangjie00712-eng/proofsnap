@@ -195,7 +195,7 @@ struct ExportHubView: View {
                             }
                         }
                         HStack(spacing: 8) {
-                            Text("\(item.quantity) × \(ExportFormatting.formatMoney(item.unitPrice, currencyCode: currentJob.currencyCode))")
+                            Text(verbatim: "\(NSDecimalNumber(decimal: item.quantity).stringValue) × \(ExportFormatting.formatMoney(item.unitPrice, currencyCode: currentJob.currencyCode))")
                                 .font(.system(size: 11.5).monospacedDigit())
                                 .foregroundColor(AppColors.inkSecondary)
                             Spacer()

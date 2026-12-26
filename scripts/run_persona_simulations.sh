@@ -4,9 +4,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-SDK="/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
-if [ ! -d "$SDK" ]; then
-  SDK="$(xcrun --show-sdk-path)"
+SDK="$(xcrun --show-sdk-path 2>/dev/null || true)"
+if [ -z "$SDK" ] || [ ! -d "$SDK" ]; then
+  SDK="/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
 fi
 
 echo "=== Running 8-User Persona Simulations (Native Swift ProofKit) ==="
