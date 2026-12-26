@@ -9,17 +9,20 @@
 - [x] **真实高清对比示例图 + App 图标**（1024×1024 `AppIcon.png` + 厨房油污/汽车精洗两组同角度真实感 Before/After 演示图）
 - [x] **20 张可直接上传 App Store 的高清截图**（`AppStore/Screenshots/{en,de,es,fr}/01.png`–`05.png`，全部 `1290×2796` 标准尺寸）
 - [x] **现成官网 + 法律支持页**（`docs/index.html` 带可拖动滑块演示与四国语言切换，`privacy.html` / `support.html` / `terms.html`）
-- [x] **全套上架与冷启动文案**：[ASO_METADATA.md](ASO_METADATA.md)、[REVIEW_NOTES.md](REVIEW_NOTES.md)、[MARKETING_KIT.md](MARKETING_KIT.md)（Reddit/西语/德语发帖模板 + 30 码换好评打法 + Search Ads 词表）
-- [x] **一键自检脚本**（`scripts/verify_all.sh`）与 Git 本地仓库初始化
+- [x] **全套上架与冷启动文案**：[ASO_METADATA.md](ASO_METADATA.md)、[REVIEW_NOTES.md](REVIEW_NOTES.md)、[MARKETING_KIT.md](MARKETING_KIT.md)、[ASC_SUBMISSION_GUIDE.md](ASC_SUBMISSION_GUIDE.md)（4 国语言 IAP 文案 + 税务/15% 抽成清单 + 3 条无出镜短视频脚本 + 首周发布日历）
+- [x] **IAP 审核截图 & 营销配图 & SEO**：[IAP_Review_Screenshot.png](IAP_Review_Screenshot.png)（1290×2796）、[reddit_comparison_card.png](MarketingAssets/reddit_comparison_card.png)、`docs/assets/og-image.png`、`sitemap.xml`、`robots.txt`、`og:` / `SoftwareApplication` JSON-LD
+- [x] **GitHub 公开仓库 & 免费 HTTPS 官网上线**：[zhangjie00712-eng/proofsnap](https://github.com/zhangjie00712-eng/proofsnap) 与 [GitHub Pages](https://zhangjie00712-eng.github.io/proofsnap/)（`privacy.html` / `support.html` / `terms.html` / `demo.html` 均已 HTTP 200 在线）
+- [x] **一键自检脚本**（`scripts/verify_all.sh`）与 Git 本地仓库同步
 
 ---
 
-### 👉 最后只需你亲自完成这 3 步（把苹果账号注册放在最后一步没问题！）
+### 👉 最后只需你亲自完成这 2 步（把苹果账号注册放在最后一步没问题！）
 
-#### 第 1 步：免费把 `docs/` 静态页上线（获得苹果必填的隐私政策 & 技术支持网址，耗时 3 分钟）
-1. 在 GitHub 建一个免费公开仓库（如 `proofsnap`），把 `/Users/zhangjie/Desktop/anti/ProofSnap` 推送上去。
-2. 仓库 `Settings → Pages → Source` 选 `main` 分支 `/docs` 目录，保存后会得到免费 HTTPS 网址：`https://<你的用户名>.github.io/proofsnap/`。
-3. 把 [DesignSystem.swift](../ProofSnapApp/App/DesignSystem.swift) 里的 `YOUR_GITHUB_USERNAME` 改成你的用户名，把 `docs/privacy.html` 与 `docs/support.html` 里的联系邮箱改成你的邮箱。
+#### ~~第 1 步：免费把 `docs/` 静态页上线~~（✅ 已完成！）
+- 官网：`https://zhangjie00712-eng.github.io/proofsnap/`
+- 隐私政策：`https://zhangjie00712-eng.github.io/proofsnap/privacy.html`
+- 技术支持：`https://zhangjie00712-eng.github.io/proofsnap/support.html`
+- `DesignSystem.swift`、`privacy.html`、`support.html`、`PRIVACY_POLICY.md` 已全部替换为你确认的 `zhangjie00712-eng` 与 `zhangjie00712@gmail.com`。
 
 #### 第 2 步：安装 Xcode 并真机免费跑通（不需要 \$99 开发者账号！）
 1. 从 Mac App Store 免费下载安装 **Xcode**（约 15GB 空间，你当前磁盘剩余充足）。
