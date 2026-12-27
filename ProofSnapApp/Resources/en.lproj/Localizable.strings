@@ -271,3 +271,15 @@
 "export.sampleProPreviewCta" = "Use Your Own Invoice & Logo — Try 7 Days Free";
 "export.sampleProPreviewHint" = "SAMPLE PREVIEW";
 "settings.roiSummaryFormat" = "%lld jobs protected • %@ tracked";
+"jobs.missingAfterFormat" = "%lld need After";
+"capture.missingAfterBannerFormat" = "%lld area(s) still need an After photo — tap to align";
+"notif.trialDay5Title" = "2 days left in your ProofSnap Pro trial";
+"notif.trialDay5BodyFormat" = "Your annual plan (%@) starts in 2 days. Review or cancel anytime in App Store Settings.";
+"notif.nextVisitTitleFormat" = "Time to re-book %@?";
+"notif.nextVisitBodyFormat" = "Tap to open %@ and duplicate the job checklist in 1 second.";
+"capture.remindNextVisit" = "Remind Next Visit";
+"capture.remindIn7Days" = "In 7 days (Weekly)";
+"capture.remindIn14Days" = "In 14 days (Bi-weekly)";
+"capture.remindIn30Days" = "In 30 days (Monthly)";
+"capture.reminderScheduledFormat" = "Follow-up reminder set for %lld days from now.";
+"settings.manageSubscription" = "Manage Subscription";

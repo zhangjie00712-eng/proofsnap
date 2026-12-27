@@ -300,6 +300,16 @@ struct JobRowCard: View {
                         .font(.system(size: 12, weight: .medium))
                         .foregroundColor(AppColors.inkSecondary)
 
+                    if job.missingAfterCount > 0 {
+                        Label(L10n.format("jobs.missingAfterFormat", job.missingAfterCount), systemImage: "camera.badge.ellipsis")
+                            .font(.system(size: 10.5, weight: .bold))
+                            .foregroundColor(Color(hex: "#B45309"))
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 2)
+                            .background(Capsule().fill(Color(hex: "#FEF3C7")))
+                            .lineLimit(1)
+                    }
+
                     Text("•")
                         .foregroundColor(AppColors.border)
 

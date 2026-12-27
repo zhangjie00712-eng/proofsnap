@@ -85,6 +85,12 @@ final class StoreKitManager: ObservableObject {
                 let transaction = try checkVerified(verification)
                 await transaction.finish()
                 await refreshEntitlements()
+                if isProEntitled && product.id == Self.annualID && isEligibleForAnnualTrial {
+                    let price = product.displayPrice
+                    Task {
+                        await ReminderNotificationService.scheduleTrialDay5Reminder(annualPrice: price)
+                    }
+                }
                 return isProEntitled
             case .pending:
                 statusMessage = L10n.tr("paywall.purchasePending")

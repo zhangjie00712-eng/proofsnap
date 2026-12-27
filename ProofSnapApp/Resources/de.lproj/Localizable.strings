@@ -271,3 +271,15 @@
 "export.sampleProPreviewCta" = "Eigene Rechnung & Logo nutzen — 7 Tage gratis";
 "export.sampleProPreviewHint" = "MUSTER-VORSCHAU";
 "settings.roiSummaryFormat" = "%lld Aufträge gesichert • %@ erfasst";
+"jobs.missingAfterFormat" = "%lld Nachher offen";
+"capture.missingAfterBannerFormat" = "%lld Bereich(e) ohne Nachher-Foto – tippen zum Ausrichten";
+"notif.trialDay5Title" = "Noch 2 Tage im ProofSnap Pro Test";
+"notif.trialDay5BodyFormat" = "Ihr Jahresabo (%@) startet in 2 Tagen. Jederzeit im App Store kündbar.";
+"notif.nextVisitTitleFormat" = "Folgeauftrag für %@ fällig?";
+"notif.nextVisitBodyFormat" = "Tippen Sie, um %@ zu öffnen und die Checkliste in 1 Sekunde zu duplizieren.";
+"capture.remindNextVisit" = "Folgebesuch erinnern";
+"capture.remindIn7Days" = "In 7 Tagen (wöchentlich)";
+"capture.remindIn14Days" = "In 14 Tagen (2-wöchentlich)";
+"capture.remindIn30Days" = "In 30 Tagen (monatlich)";
+"capture.reminderScheduledFormat" = "Erinnerung in %lld Tagen eingerichtet.";
+"settings.manageSubscription" = "Abo verwalten";

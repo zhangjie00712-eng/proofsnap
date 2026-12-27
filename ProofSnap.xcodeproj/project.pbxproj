@@ -291,6 +291,17 @@
 			isa = PBXBuildFile;
 			fileRef = CC4981E57A33A5E6D3F4C500;
 		};
+		55466BF6AE832C0213BE7015 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = "ReminderNotificationService.swift";
+			path = "ProofSnapApp/Services/ReminderNotificationService.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		07E75898FFA9581203FD9750 = {
+			isa = PBXBuildFile;
+			fileRef = 55466BF6AE832C0213BE7015;
+		};
 		DDAB226396C06D3584BF9BC4 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -517,6 +528,7 @@
 				2B5950845BB24642A7609409, /* ProofSnapApp/Services/ImageStorageService.swift */
 				2BC00410BADFDFF323E641E0, /* ProofSnapApp/Services/LocationService.swift */
 				CC4981E57A33A5E6D3F4C500, /* ProofSnapApp/Services/PDFReportRenderer.swift */
+				55466BF6AE832C0213BE7015, /* ProofSnapApp/Services/ReminderNotificationService.swift */
 				DDAB226396C06D3584BF9BC4, /* ProofSnapApp/Services/SocialExporter.swift */
 				B4A7447546B41121F2786D6E, /* ProofSnapApp/Services/SpeechCaptureService.swift */
 				D160353EB9CE46031024E32E, /* ProofSnapApp/Services/StoreKitManager.swift */
@@ -573,6 +585,7 @@
 				06BCBAA93116125DA0C7AC98, /* ProofSnapApp/Services/ImageStorageService.swift */
 				C2F0270B21A3E0DB69BA244F, /* ProofSnapApp/Services/LocationService.swift */
 				2E1C07C45531D8A13DE27F38, /* ProofSnapApp/Services/PDFReportRenderer.swift */
+				07E75898FFA9581203FD9750, /* ProofSnapApp/Services/ReminderNotificationService.swift */
 				2240161C9EA79CFF4F145B21, /* ProofSnapApp/Services/SocialExporter.swift */
 				800D8CCE4FE974B4CD62E42C, /* ProofSnapApp/Services/SpeechCaptureService.swift */
 				43F323A372C2364D7BE6B23E, /* ProofSnapApp/Services/StoreKitManager.swift */

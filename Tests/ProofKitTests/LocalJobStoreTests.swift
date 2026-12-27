@@ -228,4 +228,16 @@ final class LocalJobStoreTests: XCTestCase {
         XCTAssertNil(repeatJob.signedAt)
         XCTAssertEqual(store.jobs.first?.id, repeatJob.id)
     }
+
+    func testMissingAfterCount() {
+        var job = Job(reportNumber: "PS-2026-0088", clientName: "Alex")
+        job.photoPairs = [
+            PhotoPair(areaTitle: "Kitchen", before: CapturedPhotoMeta(filename: "b1.jpg"), after: nil),
+            PhotoPair(areaTitle: "Bath", before: CapturedPhotoMeta(filename: "b2.jpg"), after: CapturedPhotoMeta(filename: "a2.jpg")),
+            PhotoPair(areaTitle: "Patio", before: nil, after: nil),
+            PhotoPair(areaTitle: "Oven", before: CapturedPhotoMeta(filename: "b3.jpg"), after: nil)
+        ]
+        XCTAssertEqual(job.missingAfterCount, 2)
+        XCTAssertEqual(job.completedPairCount, 1)
+    }
 }

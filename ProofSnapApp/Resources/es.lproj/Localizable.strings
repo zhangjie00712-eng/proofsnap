@@ -271,3 +271,15 @@
 "export.sampleProPreviewCta" = "Usa tu propia factura y logo — 7 días gratis";
 "export.sampleProPreviewHint" = "VISTA DE MUESTRA";
 "settings.roiSummaryFormat" = "%lld trabajos protegidos • %@ registrados";
+"jobs.missingAfterFormat" = "%lld falta Después";
+"capture.missingAfterBannerFormat" = "%lld área(s) sin foto de Después — toca para alinear";
+"notif.trialDay5Title" = "Quedan 2 días de tu prueba de ProofSnap Pro";
+"notif.trialDay5BodyFormat" = "Tu plan anual (%@) inicia en 2 días. Revisa o cancela cuando quieras en el App Store.";
+"notif.nextVisitTitleFormat" = "¿Hora de volver con %@?";
+"notif.nextVisitBodyFormat" = "Toca para abrir %@ y duplicar el trabajo en 1 segundo.";
+"capture.remindNextVisit" = "Recordar próxima visita";
+"capture.remindIn7Days" = "En 7 días (semanal)";
+"capture.remindIn14Days" = "En 14 días (quincenal)";
+"capture.remindIn30Days" = "En 30 días (mensual)";
+"capture.reminderScheduledFormat" = "Recordatorio programado para dentro de %lld días.";
+"settings.manageSubscription" = "Gestionar suscripción";

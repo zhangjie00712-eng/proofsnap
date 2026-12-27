@@ -412,6 +412,11 @@ public struct Job: Codable, Identifiable, Hashable, Sendable {
         photoPairs.filter(\.isComplete).count
     }
 
+    /// Count of photo areas that already have a Before photo but still need a matching After shot.
+    public var missingAfterCount: Int {
+        photoPairs.filter { $0.before != nil && $0.after == nil }.count
+    }
+
     public var allMediaFilenames: [String] {
         var files: [String] = []
         for pair in photoPairs {

@@ -124,3 +124,16 @@
 | Day 5 | 西语清洁/汽美社群（US Hispanic / MX） | `AppStore/Screenshots/es/` | [MARKETING_KIT.md](MARKETING_KIT.md) 西语帖 |
 | Day 6 | 德语 Handwerker / Gebäudereinigung 社群 | `AppStore/Screenshots/de/` | [MARKETING_KIT.md](MARKETING_KIT.md) 德语帖 |
 | Day 7 | Google Search Console 提交 `sitemap.xml` | — | 提交 `https://zhangjie00712-eng.github.io/proofsnap/sitemap.xml` 收录 3 个 SEO 专题页 |
+
+---
+
+## 6. 持续变现进阶：2026 Apple Retention Messaging & Win-Back Offers 配置
+
+ProofSnap 已在设置页内置原生 StoreKit 2 `.manageSubscriptionsSheet(...)`，并实现本地 **Day-5 免费试用提醒**。上线后可在 **App Store Connect** 零代码发版开启以下两项官方留存工具：
+
+1. **Retention Messaging（取消拦截消息，App Store Connect → Subscriptions → ProofSnap Pro Annual → Retention Messaging）**
+   - 当老订户准备在系统设置里取消订阅时，直接展示你的挽留文案 + 优惠（例如：`Keep protecting your jobs — renew at $27.99/yr (30% off)`）。
+2. **Win-Back Offers（流失召回报价，App Store Connect → Subscriptions → ProofSnap Pro Annual → Win-Back Offers）**
+   - 针对已退订超过 30 天的个体户自动在 App Store / 订阅管理页展示 **首年 30% OFF（`$27.99/yr`）** 回归优惠，无需改代码即可回收沉默订阅收入。
+3. **Custom Product Pages（CPP，免费，建议上线 30 天后配置）**
+   - 创建 3 个定制产品页（保洁版厨房图置顶 / 汽美版 SUV 划痕留证置顶 / 德语 A4 发票置顶），分别绑定对应长尾 Apple Search Ads 广告组，提升安装转化率。

@@ -13,6 +13,7 @@ struct SettingsView: View {
     @State private var showingBackupShare: Bool = false
     @State private var showingBackupImporter: Bool = false
     @State private var backupNotice: String? = nil
+    @State private var showingManageSubscriptions: Bool = false
 
     private let currencies = ["USD", "EUR", "GBP", "CAD", "AUD"]
 
@@ -60,6 +61,14 @@ struct SettingsView: View {
                         .padding(.vertical, 4)
                     }
                     .buttonStyle(.plain)
+
+                    if env.isPro {
+                        Button {
+                            showingManageSubscriptions = true
+                        } label: {
+                            Text(L10n.tr("settings.manageSubscription"))
+                        }
+                    }
 
                     Button {
                         Task { await env.storeKit.restorePurchases() }
@@ -328,6 +337,7 @@ struct SettingsView: View {
                     ShareSheet(activityItems: [url])
                 }
             }
+            .manageSubscriptionsSheet(isPresented: $showingManageSubscriptions)
             .fileImporter(
                 isPresented: $showingBackupImporter,
                 allowedContentTypes: [.json],

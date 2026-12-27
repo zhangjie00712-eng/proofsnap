@@ -271,3 +271,15 @@
 "export.sampleProPreviewCta" = "Ajoutez votre facture et logo — 7 jours gratuits";
 "export.sampleProPreviewHint" = "APERÇU EXEMPLE";
 "settings.roiSummaryFormat" = "%lld chantiers protégés • %@ suivis";
+"jobs.missingAfterFormat" = "%lld Après manquant";
+"capture.missingAfterBannerFormat" = "%lld zone(s) sans photo Après — touchez pour aligner";
+"notif.trialDay5Title" = "Plus que 2 jours d'essai ProofSnap Pro";
+"notif.trialDay5BodyFormat" = "Votre forfait annuel (%@) démarre dans 2 jours. Résiliable à tout moment dans l'App Store.";
+"notif.nextVisitTitleFormat" = "Temps de recontacter %@ ?";
+"notif.nextVisitBodyFormat" = "Touchez pour ouvrir %@ et dupliquer le chantier en 1 seconde.";
+"capture.remindNextVisit" = "Rappeler la prochaine visite";
+"capture.remindIn7Days" = "Dans 7 jours (hebdo)";
+"capture.remindIn14Days" = "Dans 14 jours (bimensuel)";
+"capture.remindIn30Days" = "Dans 30 jours (mensuel)";
+"capture.reminderScheduledFormat" = "Rappel programmé dans %lld jours.";
+"settings.manageSubscription" = "Gérer l'abonnement";

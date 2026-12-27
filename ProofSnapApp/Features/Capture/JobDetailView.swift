@@ -16,6 +16,7 @@ struct JobDetailView: View {
     @State private var shareReminderItems: [Any] = []
     @State private var showingReminderShare = false
     @State private var rebookedJob: Job? = nil
+    @State private var reminderConfirmation: String? = nil
 
     struct SliderTarget: Identifiable {
         let id = UUID()
@@ -90,6 +91,13 @@ struct JobDetailView: View {
                             }
                         } label: {
                             Label(L10n.tr("jobs.rebookVisit"), systemImage: "arrow.clockwise.circle")
+                        }
+                        Menu {
+                            Button(L10n.tr("capture.remindIn7Days")) { scheduleRevisit(for: currentJob, days: 7) }
+                            Button(L10n.tr("capture.remindIn14Days")) { scheduleRevisit(for: currentJob, days: 14) }
+                            Button(L10n.tr("capture.remindIn30Days")) { scheduleRevisit(for: currentJob, days: 30) }
+                        } label: {
+                            Label(L10n.tr("capture.remindNextVisit"), systemImage: "bell.badge")
                         }
                     } label: {
                         Image(systemName: "ellipsis.circle")
@@ -227,6 +235,56 @@ struct JobDetailView: View {
                         .lineLimit(2...5)
                     }
                     .fieldCard()
+
+                    // Missing-After Action Banner (1-tap jump into Ghost Overlay After Camera)
+                    if currentJob.missingAfterCount > 0,
+                       let pendingPair = currentJob.photoPairs.first(where: { $0.before != nil && $0.after == nil }) {
+                        Button {
+                            Haptics.impact(.light)
+                            let ghost = env.imageStore.loadImage(filename: pendingPair.before?.filename)
+                            cameraTarget = CameraTarget(pairID: pendingPair.id, side: .after, ghostImage: ghost)
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: "camera.badge.ellipsis")
+                                    .font(.system(size: 18, weight: .bold))
+                                    .foregroundColor(Color(hex: "#B45309"))
+                                Text(L10n.format("capture.missingAfterBannerFormat", currentJob.missingAfterCount))
+                                    .font(.system(size: 13.5, weight: .bold))
+                                    .foregroundColor(Color(hex: "#92400E"))
+                                    .multilineTextAlignment(.leading)
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 12, weight: .bold))
+                                    .foregroundColor(Color(hex: "#B45309"))
+                            }
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 11)
+                            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color(hex: "#FEF3C7")))
+                            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Color(hex: "#FCD34D"), lineWidth: 1))
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    if let confirmText = reminderConfirmation {
+                        HStack(spacing: 8) {
+                            Image(systemName: "bell.badge.fill")
+                                .foregroundColor(AppColors.verified)
+                            Text(confirmText)
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundColor(AppColors.ink)
+                            Spacer()
+                            Button {
+                                reminderConfirmation = nil
+                            } label: {
+                                Image(systemName: "xmark")
+                                    .font(.system(size: 11, weight: .bold))
+                                    .foregroundColor(AppColors.inkSecondary)
+                            }
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 9)
+                        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AppColors.verified.opacity(0.12)))
+                    }
 
                     // Photo Pairs
                     HStack {
@@ -373,6 +431,16 @@ struct JobDetailView: View {
     private func save(_ updated: Job) {
         job = updated
         env.updateJob(updated)
+    }
+
+    private func scheduleRevisit(for currentJob: Job, days: Int) {
+        Task {
+            let ok = await ReminderNotificationService.scheduleNextVisitReminder(job: currentJob, daysFromNow: days)
+            if ok {
+                Haptics.success()
+                reminderConfirmation = L10n.format("capture.reminderScheduledFormat", days)
+            }
+        }
     }
 
     private func addArea(title: String) {

@@ -139,6 +139,13 @@ expect(rebooked.id != csvSource.id && rebooked.clientId == csvSource.clientId, "
 expect(rebooked.status == .inProgress && rebooked.clientSignatureFilename == nil, "rebook reset status/sig")
 expect(rebooked.photoPairs.count == 1 && rebooked.photoPairs[0].areaTitle == "Kitchen" && rebooked.photoPairs[0].before == nil && rebooked.photoPairs[0].note.isEmpty, "rebook resets photos")
 expect(rebooked.lineItems.count == 1 && rebooked.lineItems[0].id != csvSource.lineItems[0].id && rebooked.lineItems[0].unitPrice == Decimal(200), "rebook clones items")
+var missJob = Job(reportNumber: "PS-2026-0088", clientName: "MissCheck")
+missJob.photoPairs = [
+    PhotoPair(areaTitle: "A", before: CapturedPhotoMeta(filename: "b1.jpg"), after: nil),
+    PhotoPair(areaTitle: "B", before: CapturedPhotoMeta(filename: "b2.jpg"), after: CapturedPhotoMeta(filename: "a2.jpg")),
+    PhotoPair(areaTitle: "C", before: nil, after: nil)
+]
+expect(missJob.missingAfterCount == 1 && missJob.completedPairCount == 1, "missingAfterCount")
 
 print("OK: ProofKit runtime assertions passed")
 EOF
