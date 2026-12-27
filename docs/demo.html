@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProofSnap — Interactive iPhone Demo</title>
-  <meta name="description" content="Try ProofSnap live in your browser: Ghost Overlay Before & After camera, PDF proof reports, itemized invoices, signatures, and 5s social slider video preview." />
+  <title>SnapAfter — Interactive iPhone Demo</title>
+  <meta name="description" content="Try SnapAfter live in your browser: Ghost Overlay Before & After camera, PDF proof reports, itemized invoices, signatures, and 5s social slider video preview." />
   <link rel="canonical" href="https://zhangjie00712-eng.github.io/proofsnap/demo.html" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://zhangjie00712-eng.github.io/proofsnap/demo.html" />
-  <meta property="og:title" content="ProofSnap — Interactive iPhone Demo" />
-  <meta property="og:description" content="Test the full ProofSnap workflow in an interactive iPhone prototype — no download required." />
+  <meta property="og:title" content="SnapAfter — Interactive iPhone Demo" />
+  <meta property="og:description" content="Test the full SnapAfter workflow in an interactive iPhone prototype — no download required." />
   <meta property="og:image" content="https://zhangjie00712-eng.github.io/proofsnap/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ProofSnap — Interactive iPhone Demo" />
-  <meta name="twitter:description" content="Test ProofSnap's Before & After camera, PDF invoices, and 5s slider videos right in your browser." />
+  <meta name="twitter:title" content="SnapAfter — Interactive iPhone Demo" />
+  <meta name="twitter:description" content="Test SnapAfter's Before & After camera, PDF invoices, and 5s slider videos right in your browser." />
   <meta name="twitter:image" content="https://zhangjie00712-eng.github.io/proofsnap/assets/og-image.png" />
   <style>
     :root {
@@ -137,7 +137,7 @@
 </head>
 <body>
   <div class="topbar">
-    <a href="index.html">← Back to ProofSnap Website</a>
+    <a href="index.html">← Back to SnapAfter Website</a>
     <div class="topbar-title"><span class="dot-live"></span> Interactive iPhone 15 Pro Prototype</div>
     <div class="lang-row">
       <button class="lang-btn active" onclick="setLang('en',this)">EN</button>
@@ -227,7 +227,7 @@
     }
     function togglePro(){ state.isPro = !state.isPro; updateProUI(); render(); }
     function updateProUI(){
-      document.getElementById('proBadgeText').textContent = state.isPro ? 'Tier: ProofSnap PRO ✓' : 'Tier: Free (3 Jobs)';
+      document.getElementById('proBadgeText').textContent = state.isPro ? 'Tier: SnapAfter PRO ✓' : 'Tier: Free (3 Jobs)';
     }
 
     let videoTimer = null;
@@ -295,7 +295,7 @@
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
               <div style="width:36px;height:36px;border-radius:9px;background:#0F172A;color:#fff;display:grid;place-items:center;font-weight:900;">${(state.company||'P')[0].toUpperCase()}</div>
               <div style="flex:1;"><div style="font-weight:800;font-size:14px;">${state.company||'Your Business'}</div><div style="font-size:11px;color:#64748B;">${state.phone}</div></div>
-              <span style="font-size:10px;font-weight:800;color:#EA580C;">PS-2026-0001</span>
+              <span style="font-size:10px;font-weight:800;color:#EA580C;">SA-2026-0001</span>
             </div>
             <div style="height:3px;background:#EA580C;margin-bottom:8px;"></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
@@ -339,9 +339,9 @@
 
     function renderJobs(body){
       const jobs = [
-        {name:'Sarah Miller', addr:'1420 Congress Ave', st:'done', total:'$185.00', img:DEMO_IMGS.kitchen.a, num:'PS-2026-0042'},
-        {name:'Mark Vance', addr:'880 Oakwood Dr', st:'billed', total:'$235.00', img:DEMO_IMGS.car.a, num:'PS-2026-0041'},
-        {name:'Lisa Park', addr:'215 Pine St', st:'paid', total:'$140.00', img:DEMO_IMGS.kitchen.b, num:'PS-2026-0040'}
+        {name:'Sarah Miller', addr:'1420 Congress Ave', st:'done', total:'$185.00', img:DEMO_IMGS.kitchen.a, num:'SA-2026-0042'},
+        {name:'Mark Vance', addr:'880 Oakwood Dr', st:'billed', total:'$235.00', img:DEMO_IMGS.car.a, num:'SA-2026-0041'},
+        {name:'Lisa Park', addr:'215 Pine St', st:'paid', total:'$140.00', img:DEMO_IMGS.kitchen.b, num:'SA-2026-0040'}
       ].filter(j=>state.filter==='all'||j.st===state.filter);
       body.innerHTML = `
         <h1 style="font-size:24px;font-weight:900;margin-bottom:10px;">${t('tabJobs')}</h1>
@@ -404,7 +404,7 @@
         <h1 style="font-size:21px;font-weight:900;margin-bottom:8px;">PDF & Invoice</h1>
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <div><strong style="font-size:15px;">${state.company||'Sparkle Pros'}</strong><div style="font-size:11px;color:#64748B;">PS-2026-0042 • Sarah Miller</div></div>
+            <div><strong style="font-size:15px;">${state.company||'Sparkle Pros'}</strong><div style="font-size:11px;color:#64748B;">SA-2026-0042 • Sarah Miller</div></div>
             <span class="badge" style="background:#DCFCE7;color:#15803D;">Clean PDF</span>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">

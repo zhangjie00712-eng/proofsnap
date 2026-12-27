@@ -64,7 +64,7 @@ enum SocialExporter {
         guard let beforeRaw = imageStore.loadImage(filename: pair.before?.filename),
               let afterRaw = imageStore.loadImage(filename: pair.after?.filename) else {
             throw NSError(
-                domain: "ProofSnap.SocialExporter",
+                domain: "SnapAfter.SocialExporter",
                 code: 1,
                 userInfo: [NSLocalizedDescriptionKey: L10n.tr("social.needBothPhotos")]
             )
@@ -80,7 +80,7 @@ enum SocialExporter {
         let afterFilled = afterRaw.normalizedUp().aspectFilled(into: mediaSize)
 
         let outputURL = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ProofSnap-\(UUID().uuidString.prefix(8)).mp4")
+            .appendingPathComponent("SnapAfter-\(UUID().uuidString.prefix(8)).mp4")
         try? FileManager.default.removeItem(at: outputURL)
 
         let writer = try AVAssetWriter(outputURL: outputURL, fileType: .mp4)
@@ -103,7 +103,7 @@ enum SocialExporter {
         )
 
         guard writer.canAdd(input) else {
-            throw NSError(domain: "ProofSnap.SocialExporter", code: 2, userInfo: [NSLocalizedDescriptionKey: "Cannot configure video encoder."])
+            throw NSError(domain: "SnapAfter.SocialExporter", code: 2, userInfo: [NSLocalizedDescriptionKey: "Cannot configure video encoder."])
         }
         writer.add(input)
         writer.startWriting()
@@ -266,7 +266,7 @@ enum SocialExporter {
 
         if !isPro {
             // Subtle peer word-of-mouth credit on FREE social marketing images only (never on PDFs)
-            let credit = "ProofSnap"
+            let credit = "SnapAfter"
             let cAttrs: [NSAttributedString.Key: Any] = [
                 .font: UIFont.systemFont(ofSize: 20, weight: .semibold),
                 .foregroundColor: UIColor.white.withAlphaComponent(0.55)

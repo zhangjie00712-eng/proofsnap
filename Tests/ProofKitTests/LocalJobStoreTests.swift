@@ -39,8 +39,8 @@ final class LocalJobStoreTests: XCTestCase {
         store.watermarkConfig.use24HourClock = false
         try store.save()
 
-        XCTAssertEqual(job1.reportNumber, "PS-2026-0001")
-        XCTAssertEqual(job2.reportNumber, "PS-2026-0002")
+        XCTAssertEqual(job1.reportNumber, "SA-2026-0001")
+        XCTAssertEqual(job2.reportNumber, "SA-2026-0002")
 
         let reloaded = LocalJobStore(baseDirectory: tempDir)
         try reloaded.load()
@@ -52,7 +52,7 @@ final class LocalJobStoreTests: XCTestCase {
         XCTAssertFalse(reloaded.watermarkConfig.use24HourClock)
 
         let nextJob = reloaded.createJob(clientName: "Lisa Park", createdAt: fixedDate)
-        XCTAssertEqual(nextJob.reportNumber, "PS-2026-0003")
+        XCTAssertEqual(nextJob.reportNumber, "SA-2026-0003")
     }
 
     func testClientDeduplicationAndJobsForClient() throws {
@@ -211,7 +211,7 @@ final class LocalJobStoreTests: XCTestCase {
 
         let repeatJob = store.duplicateJobForRepeatVisit(from: source, createdAt: nextDate)
         XCTAssertNotEqual(repeatJob.id, source.id)
-        XCTAssertEqual(repeatJob.reportNumber, "PS-2026-0002")
+        XCTAssertEqual(repeatJob.reportNumber, "SA-2026-0002")
         XCTAssertEqual(repeatJob.clientId, source.clientId)
         XCTAssertEqual(repeatJob.status, .inProgress)
         XCTAssertFalse(repeatJob.isSample)
@@ -230,7 +230,7 @@ final class LocalJobStoreTests: XCTestCase {
     }
 
     func testMissingAfterCount() {
-        var job = Job(reportNumber: "PS-2026-0088", clientName: "Alex")
+        var job = Job(reportNumber: "SA-2026-0088", clientName: "Alex")
         job.photoPairs = [
             PhotoPair(areaTitle: "Kitchen", before: CapturedPhotoMeta(filename: "b1.jpg"), after: nil),
             PhotoPair(areaTitle: "Bath", before: CapturedPhotoMeta(filename: "b2.jpg"), after: CapturedPhotoMeta(filename: "a2.jpg")),

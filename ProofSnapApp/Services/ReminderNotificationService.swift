@@ -2,7 +2,7 @@ import Foundation
 import UserNotifications
 
 enum ReminderNotificationService {
-    private static let trialReminderID = "proofsnap.trial.day5"
+    private static let trialReminderID = "snapafter.trial.day5"
 
     /// Schedules a 100% offline local reminder on Day 5 of the 7-day annual trial,
     /// fulfilling the exact transparency promise shown on TrialTimelineCard.
@@ -28,7 +28,7 @@ enum ReminderNotificationService {
         let center = UNUserNotificationCenter.current()
         guard await requestAuthorization(center: center) else { return false }
 
-        let identifier = "proofsnap.revisit.\(job.id.uuidString)"
+        let identifier = "snapafter.revisit.\(job.id.uuidString)"
         center.removePendingNotificationRequests(withIdentifiers: [identifier])
 
         let safeDays = max(1, daysFromNow)

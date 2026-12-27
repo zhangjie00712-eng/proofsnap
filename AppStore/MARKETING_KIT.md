@@ -1,4 +1,4 @@
-# ProofSnap — 零广告冷启动获客与首批好评作战包
+# SnapAfter — 零广告冷启动获客与首批好评作战包
 
 上架后直接按顺序复制发送，目标是 **0 买量成本拿到首批 20–30 个真实五星好评**，把 App Store 搜索词权重顶上去。
 
@@ -17,7 +17,7 @@ Hey everyone,
 
 I kept seeing solo mobile detailers complaining about CompanyCam requiring expensive monthly plans just to keep before/after cabin shots organized and send proof to customers.
 
-I spent the last few weeks building ProofSnap — a lightweight, 100% offline iOS app made specifically for solo operators:
+I spent the last few weeks building SnapAfter — a lightweight, 100% offline iOS app made specifically for solo operators:
 - Ghost overlay camera (faint outline of your "before" shot so the "after" matches the exact angle)
 - Optional date/time/GPS stamp + circle/arrow markup for pre-existing scratches & stains
 - 1-tap clean PDF report (plus optional invoice + payment info + client finger signature)
@@ -35,7 +35,7 @@ I'm looking for 20 honest testers to tell me what's annoying or missing. Drop a 
 ```text
 Most field-service photo apps are built for 20-person crews and priced like it ($63–$79/mo). For a solo operator who just wants to snap Before & After photos, avoid "you scratched my floor" disputes, and text a clean PDF or invoice — that's overkill.
 
-ProofSnap runs 100% locally on your iPhone (works in basements/rural yards with zero signal), auto-saves repeat clients, lets you dictate invoice notes hands-free, and exports both a clean PDF report and a branded 5-second Before/After slider video.
+SnapAfter runs 100% locally on your iPhone (works in basements/rural yards with zero signal), auto-saves repeat clients, lets you dictate invoice notes hands-free, and exports both a clean PDF report and a branded 5-second Before/After slider video.
 
 Happy to share free codes with the first 15 folks here in exchange for blunt feedback.
 ```
@@ -45,7 +45,7 @@ Happy to share free codes with the first 15 folks here in exchange for blunt fee
 
 **Body:**
 ```text
-Made a small iOS app called ProofSnap after hearing too many solo handymen, cleaners, and washers complain about bloated photo apps losing uploads when cell service drops.
+Made a small iOS app called SnapAfter after hearing too many solo handymen, cleaners, and washers complain about bloated photo apps losing uploads when cell service drops.
 
 It has a ghost-overlay camera to match angles, optional timestamp/GPS watermark, scratch/damage circles, clean PDF + invoice export with client signature, and social slider videos — all stored locally on your phone with zero login.
 
@@ -60,7 +60,7 @@ Comment below if you want a promo code to try Pro free and tell me what feature 
 ```text
 ¡Hola compañeros! Hice una app sencilla para iPhone pensada para los que trabajamos por nuestra cuenta en limpieza, jardinería, detallado o mantenimiento.
 
-Se llama ProofSnap y funciona 100% sin internet (ideal para sótanos o zonas sin señal):
+Se llama SnapAfter y funciona 100% sin internet (ideal para sótanos o zonas sin señal):
 ✅ Fotos Antes y Después con guía para el mismo ángulo
 ✅ Fecha, hora y GPS opcionales (para evitar reclamos)
 ✅ Reporte PDF limpio con tu logo, factura y firma del cliente
@@ -79,7 +79,7 @@ Hallo zusammen,
 
 viele Fotodoku-Apps sind für große Teams gemacht und kosten 30–80 € im Monat – für Einzelunternehmer völlig übertrieben.
 
-Ich habe deshalb ProofSnap entwickelt: eine schlanke, 100 % offline nutzbare iOS-App (DSGVO-freundlich, alle Fotos bleiben lokal auf dem iPhone):
+Ich habe deshalb SnapAfter entwickelt: eine schlanke, 100 % offline nutzbare iOS-App (DSGVO-freundlich, alle Fotos bleiben lokal auf dem iPhone):
 - Vorher/Nachher-Kamera mit halbtransparenter Überlagerung
 - Zeitstempel & GPS optional direkt im Foto
 - Sauberer PDF-Bericht mit Rechnung, IBAN/PayPal & Kundenunterschrift

@@ -3,7 +3,7 @@ import XCTest
 
 final class PaywallPolicyTests: XCTestCase {
     private func makeJob(isSample: Bool = false, index: Int) -> Job {
-        Job(reportNumber: "PS-2026-000\(index)", clientName: "Client \(index)", isSample: isSample)
+        Job(reportNumber: "SA-2026-000\(index)", clientName: "Client \(index)", isSample: isSample)
     }
 
     func testFreeJobLimitExcludesSampleJobs() {

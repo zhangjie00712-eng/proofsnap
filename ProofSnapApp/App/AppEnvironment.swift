@@ -101,7 +101,7 @@ final class AppEnvironment: ObservableObject {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ProofSnap-Backup-\(formatter.string(from: Date())).json")
+            .appendingPathComponent("SnapAfter-Backup-\(formatter.string(from: Date())).json")
         try data.write(to: url, options: [.atomic])
         return url
     }
@@ -111,7 +111,7 @@ final class AppEnvironment: ObservableObject {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ProofSnap-Revenue-\(formatter.string(from: Date())).csv")
+            .appendingPathComponent("SnapAfter-Revenue-\(formatter.string(from: Date())).csv")
         try data.write(to: url, options: [.atomic])
         return url
     }

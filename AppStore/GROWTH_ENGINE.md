@@ -1,4 +1,4 @@
-# ProofSnap — 12 个月持续变现增长引擎（诚实算账版）
+# SnapAfter — 12 个月持续变现增长引擎（诚实算账版）
 
 > **先说大实话**：没有任何 App 在上线前能 100% 保证赚钱。真正决定持续变现的不是“代码写得多花哨”，而是 **① 真实搜索热度；② 试用→付费转化率；③ 低成本持续获客飞轮；④ 留存续费率**。这份文档把这 4 本账彻底算清。
 
@@ -42,7 +42,7 @@
 
 ### 渠道 2：产品内置病毒裂变角标（零成本滚雪球）
 - 免费版导出的 **PDF 报告保持 100% 干净无广告**（绝不毁个体户的口碑！）；
-- 免费版导出的 **社媒对比图 / 滑块视频** 右下角保留一个极克制的 `"ProofSnap"` 小字角标（同行在 FB/IG 刷到会问 *"What app makes this?"*，升级 Pro 立刻去掉）。
+- 免费版导出的 **社媒对比图 / 滑块视频** 右下角保留一个极克制的 `"SnapAfter"` 小字角标（同行在 FB/IG 刷到会问 *"What app makes this?"*，升级 Pro 立刻去掉）。
 
 ### 渠道 3：高意向 Google SEO 长尾落地页（已为你建好 3 个）
 - [companycam-alternative.html](../docs/companycam-alternative.html) — 截流搜 *CompanyCam too expensive / alternative* 的个体户
@@ -50,7 +50,7 @@
 - [detailing-photo-app.html](../docs/detailing-photo-app.html) — 截流搜 *mobile car detailing photo & invoice app* 的洗车美容个体户
 
 ### 渠道 4：每周 3 条“不露脸”5 秒对比短视频（TikTok / Reels / YouTube Shorts）
-- 你不用出镜、不用口播英语！直接用 ProofSnap 导出 **5 秒左右滑块对比视频**，配 1 行大字标题：
+- 你不用出镜、不用口播英语！直接用 SnapAfter 导出 **5 秒左右滑块对比视频**，配 1 行大字标题：
   - *"Why pay \$79/mo for CompanyCam when you work solo?"*
   - *"POV: You took 3 seconds to send proof + invoice + get a signature before driving to the next house"*
 - 评论区统一回复置顶 App Store 链接。

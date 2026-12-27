@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a clean 1024x1024 AppIcon.png for ProofSnap using only Python stdlib."""
+"""Generate a clean 1024x1024 AppIcon.png for SnapAfter using only Python stdlib."""
 import math
 import pathlib
 import struct

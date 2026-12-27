@@ -34,8 +34,8 @@ let fixedDate = ISO8601DateFormatter().date(from: "2026-06-15T10:00:00Z")!
 let store = LocalJobStore(baseDirectory: tempDir)
 let j1 = store.createJob(clientName: "Sarah Miller", clientPhone: "(555) 123-4567", clientAddress: "123 Oak St", trade: .cleaning, initialAreaTitle: "Kitchen", createdAt: fixedDate)
 let j2 = store.createJob(clientName: " sarah miller ", clientPhone: "5551234567", clientEmail: "sarah@example.com", trade: .cleaning, createdAt: fixedDate)
-expect(j1.reportNumber == "PS-2026-0001", "reportNumber 1")
-expect(j2.reportNumber == "PS-2026-0002", "reportNumber 2")
+expect(j1.reportNumber == "SA-2026-0001", "reportNumber 1")
+expect(j2.reportNumber == "SA-2026-0002", "reportNumber 2")
 expect(store.clients.count == 1, "client dedupe")
 expect(j1.clientId == j2.clientId, "linked clientId")
 try! store.save()
@@ -44,9 +44,9 @@ let reloaded = LocalJobStore(baseDirectory: tempDir)
 try! reloaded.load()
 expect(reloaded.jobs.count == 2 && reloaded.nextReportSequence == 3, "reload")
 
-let sample = Job(reportNumber: "PS-DEMO-0001", clientName: "Sample", isSample: true)
+let sample = Job(reportNumber: "SA-DEMO-0001", clientName: "Sample", isSample: true)
 expect(PaywallPolicy.canCreateJob(existingJobs: [sample, j1, j2], isPro: false), "3rd free allowed")
-expect(!PaywallPolicy.canCreateJob(existingJobs: [sample, j1, j2, Job(reportNumber: "PS-2026-0003", clientName: "Third")], isPro: false), "4th blocked")
+expect(!PaywallPolicy.canCreateJob(existingJobs: [sample, j1, j2, Job(reportNumber: "SA-2026-0003", clientName: "Third")], isPro: false), "4th blocked")
 expect(!PaywallPolicy.stampsAppAdWatermarkOnFreePDF, "no spam watermark")
 
 let en = VoiceNoteParser.parse("Deep cleaned kitchen and oven for Sarah, 2.5 hours, total $180")
@@ -131,7 +131,7 @@ dStore.updateJob(csvSource)
 let csvData = ExportFormatting.generateJobsCSV(jobs: dStore.jobs)
 let csvText = String(data: csvData, encoding: .utf8)!
 expect(Array(csvData.prefix(3)) == [0xEF, 0xBB, 0xBF] && csvText.contains("Report #,Date,Client"), "CSV BOM header")
-expect(!csvText.contains("PS-DEMO-0001"), "CSV excludes sample")
+expect(!csvText.contains("SA-DEMO-0001"), "CSV excludes sample")
 expect(csvText.contains("\"'=SUM(A1), \"\"VIP\"\"\"") && csvText.contains("200.00,10.00,20.00,220.00"), "CSV formula guard & math")
 
 let rebooked = dStore.duplicateJobForRepeatVisit(from: csvSource, createdAt: Date())
@@ -139,7 +139,7 @@ expect(rebooked.id != csvSource.id && rebooked.clientId == csvSource.clientId, "
 expect(rebooked.status == .inProgress && rebooked.clientSignatureFilename == nil, "rebook reset status/sig")
 expect(rebooked.photoPairs.count == 1 && rebooked.photoPairs[0].areaTitle == "Kitchen" && rebooked.photoPairs[0].before == nil && rebooked.photoPairs[0].note.isEmpty, "rebook resets photos")
 expect(rebooked.lineItems.count == 1 && rebooked.lineItems[0].id != csvSource.lineItems[0].id && rebooked.lineItems[0].unitPrice == Decimal(200), "rebook clones items")
-var missJob = Job(reportNumber: "PS-2026-0088", clientName: "MissCheck")
+var missJob = Job(reportNumber: "SA-2026-0088", clientName: "MissCheck")
 missJob.photoPairs = [
     PhotoPair(areaTitle: "A", before: CapturedPhotoMeta(filename: "b1.jpg"), after: nil),
     PhotoPair(areaTitle: "B", before: CapturedPhotoMeta(filename: "b2.jpg"), after: CapturedPhotoMeta(filename: "a2.jpg")),

@@ -3,9 +3,9 @@ import StoreKit
 
 @MainActor
 final class StoreKitManager: ObservableObject {
-    static let monthlyID = "com.proofsnap.pro.monthly"
-    static let annualID = "com.proofsnap.pro.annual"
-    static let lifetimeID = "com.proofsnap.pro.lifetime"
+    static let monthlyID = "io.github.zhangjie00712.snapafter.pro.monthly"
+    static let annualID = "io.github.zhangjie00712.snapafter.pro.annual"
+    static let lifetimeID = "io.github.zhangjie00712.snapafter.pro.lifetime"
     static let allProductIDs = [monthlyID, annualID, lifetimeID]
 
     @Published var products: [Product] = []

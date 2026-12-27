@@ -107,7 +107,7 @@ public final class LocalJobStore {
         } else {
             let appSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
                 ?? URL(fileURLWithPath: NSTemporaryDirectory())
-            self.baseDirectory = appSupport.appendingPathComponent("ProofSnap", isDirectory: true)
+            self.baseDirectory = appSupport.appendingPathComponent("SnapAfter", isDirectory: true)
         }
         self.storeFileURL = self.baseDirectory.appendingPathComponent("store.json")
 
@@ -278,7 +278,7 @@ public final class LocalJobStore {
 
     public func nextReportNumber(for date: Date = Date(), advance: Bool = true) -> String {
         let year = Calendar(identifier: .gregorian).component(.year, from: date)
-        let number = String(format: "PS-%04d-%04d", year, nextReportSequence)
+        let number = String(format: "SA-%04d-%04d", year, nextReportSequence)
         if advance {
             nextReportSequence += 1
         }
@@ -317,7 +317,7 @@ public final class LocalJobStore {
         }
 
         let job = Job(
-            reportNumber: isSample ? "PS-DEMO-0001" : nextReportNumber(for: createdAt, advance: true),
+            reportNumber: isSample ? "SA-DEMO-0001" : nextReportNumber(for: createdAt, advance: true),
             clientId: linkedClientId,
             clientName: trimmedName.isEmpty ? "New Client" : trimmedName,
             clientPhone: clientPhone.trimmingCharacters(in: .whitespacesAndNewlines),

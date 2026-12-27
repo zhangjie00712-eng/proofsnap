@@ -232,7 +232,7 @@ def build_screen_html(idx: int, d: dict, imgs: dict) -> str:
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;">
               <div>
                 <div style="font-size:44px;font-weight:900;">{esc(d['s2_title'])}</div>
-                <div style="font-size:25px;font-weight:700;color:#EA580C;font-variant-numeric:tabular-nums;">PS-2026-0042 • 1420 Congress Ave</div>
+                <div style="font-size:25px;font-weight:700;color:#EA580C;font-variant-numeric:tabular-nums;">SA-2026-0042 • 1420 Congress Ave</div>
               </div>
               <div style="background:#DCFCE7;color:#15803D;padding:12px 24px;border-radius:999px;font-size:24px;font-weight:800;white-space:nowrap;">✓ 100% Offline</div>
             </div>
@@ -308,7 +308,7 @@ def build_screen_html(idx: int, d: dict, imgs: dict) -> str:
                   </div>
                 </div>
                 <div style="text-align:right;">
-                  <div style="font-size:28px;font-weight:900;color:#EA580C;font-variant-numeric:tabular-nums;">PS-2026-0042</div>
+                  <div style="font-size:28px;font-weight:900;color:#EA580C;font-variant-numeric:tabular-nums;">SA-2026-0042</div>
                   <div style="font-size:22px;color:#64748B;">2026-12-25</div>
                 </div>
               </div>

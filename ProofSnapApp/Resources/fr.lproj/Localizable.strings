@@ -137,9 +137,9 @@
 "pdf.pageFormat" = "Page %d";
 
 "settings.title" = "Réglages";
-"settings.proActive" = "ProofSnap Pro actif";
+"settings.proActive" = "SnapAfter Pro actif";
 "settings.proActiveSub" = "Tout débloqué • Chantiers illimités";
-"settings.upgradeTitle" = "Passer à ProofSnap Pro";
+"settings.upgradeTitle" = "Passer à SnapAfter Pro";
 "settings.upgradeSubtitle" = "Chantiers illimités, logo, factures et vidéos";
 "settings.brandSection" = "Votre entreprise";
 "settings.chooseLogo" = "Choisir un logo";
@@ -176,12 +176,12 @@
 "paywall.bestValue" = "-52 %";
 "paywall.noSubscription" = "SANS ABO";
 "paywall.ctaTrial" = "Essayer 7 jours gratuit";
-"paywall.ctaContinue" = "Débloquer ProofSnap Pro";
+"paywall.ctaContinue" = "Débloquer SnapAfter Pro";
 "paywall.restore" = "Restaurer les achats";
 "paywall.cancelAnytime" = "Annulable à tout moment sur l'App Store";
 "paywall.storeUnavailable" = "Produits App Store indisponibles pour le moment.";
 "paywall.purchasePending" = "Achat en attente de validation.";
-"paywall.restoredSuccess" = "ProofSnap Pro restauré !";
+"paywall.restoredSuccess" = "SnapAfter Pro restauré !";
 "paywall.restoredNone" = "Aucun achat précédent trouvé.";
 "paywall.terms" = "Conditions";
 "paywall.privacy" = "Confidentialité";
@@ -191,7 +191,7 @@
 "settings.support" = "Support et FAQ";
 "settings.privacyPolicy" = "Politique de confidentialité";
 "settings.termsOfUse" = "Conditions d'utilisation (EULA)";
-"settings.rateApp" = "Noter ProofSnap";
+"settings.rateApp" = "Noter SnapAfter";
 "settings.version" = "Version";
 "settings.googleReviewURL" = "Lien d'avis Google (optionnel)";
 "settings.defaultTrade" = "Métier principal";
@@ -210,7 +210,7 @@
 "onboarding.s2Sub" = "Alignez la photo Après sur le calque Avant — même hors ligne.";
 "onboarding.s3Title" = "Des rapports dignes d'un grand pro";
 "onboarding.s3Sub" = "Optionnel : ajoutez nom et téléphone pour voir votre PDF en direct.";
-"onboarding.s4Title" = "Essayez ProofSnap Pro 7 jours gratuit";
+"onboarding.s4Title" = "Essayez SnapAfter Pro 7 jours gratuit";
 
 "paywall.roiLine" = "1 litige évité ou 1 chantier gagné paye 5 ans";
 "paywall.planAnnualEquiv" = "3,33 $/mois • 7 jours gratuits";
@@ -273,7 +273,7 @@
 "settings.roiSummaryFormat" = "%lld chantiers protégés • %@ suivis";
 "jobs.missingAfterFormat" = "%lld Après manquant";
 "capture.missingAfterBannerFormat" = "%lld zone(s) sans photo Après — touchez pour aligner";
-"notif.trialDay5Title" = "Plus que 2 jours d'essai ProofSnap Pro";
+"notif.trialDay5Title" = "Plus que 2 jours d'essai SnapAfter Pro";
 "notif.trialDay5BodyFormat" = "Votre forfait annuel (%@) démarre dans 2 jours. Résiliable à tout moment dans l'App Store.";
 "notif.nextVisitTitleFormat" = "Temps de recontacter %@ ?";
 "notif.nextVisitBodyFormat" = "Touchez pour ouvrir %@ et dupliquer le chantier en 1 seconde.";

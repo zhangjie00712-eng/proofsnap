@@ -339,13 +339,13 @@ def main():
         "\t\t\t\t\t\"@executable_path/Frameworks\",\n"
         "\t\t\t\t);\n"
         "\t\t\t\tMARKETING_VERSION = 1.0.0;\n"
-        "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.proofsnap.app;\n"
+        "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = io.github.zhangjie00712.snapafter;\n"
         "\t\t\t\tPRODUCT_NAME = \"$(TARGET_NAME)\";\n"
         "\t\t\t\tSUPPORTED_PLATFORMS = \"iphoneos iphonesimulator\";\n"
         "\t\t\t\tSUPPORTS_MACCATALYST = NO;\n"
         "\t\t\t\tSWIFT_EMIT_LOC_STRINGS = YES;\n"
         "\t\t\t\tSWIFT_VERSION = 5.0;\n"
-        "\t\t\t\tTARGETED_DEVICE_FAMILY = \"1,2\";"
+        "\t\t\t\tTARGETED_DEVICE_FAMILY = \"1\";"
     )
     add_obj(id_tgt_debug, (
         "\t\t\tisa = XCBuildConfiguration;\n"

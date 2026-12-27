@@ -1,6 +1,6 @@
-"NSCameraUsageDescription" = "ProofSnap utilise l'appareil photo pour aligner vos photos Avant et Après avec le calque.";
-"NSPhotoLibraryUsageDescription" = "ProofSnap accède à votre photothèque pour importer des photos ou choisir votre logo.";
-"NSPhotoLibraryAddUsageDescription" = "ProofSnap enregistre vos montages photo et vidéos avant/après dans votre photothèque.";
-"NSLocationWhenInUseUsageDescription" = "ProofSnap ajoute en option la position GPS et l'adresse sur vos photos comme preuve.";
-"NSMicrophoneUsageDescription" = "ProofSnap utilise le micro pour dicter vos notes de chantier et lignes de facture.";
-"NSSpeechRecognitionUsageDescription" = "ProofSnap transcrit vos notes vocales sur l'appareil en texte et lignes de facture.";
+"NSCameraUsageDescription" = "SnapAfter utilise l'appareil photo pour aligner vos photos Avant et Après avec le calque.";
+"NSPhotoLibraryUsageDescription" = "SnapAfter accède à votre photothèque pour importer des photos ou choisir votre logo.";
+"NSPhotoLibraryAddUsageDescription" = "SnapAfter enregistre vos montages photo et vidéos avant/après dans votre photothèque.";
+"NSLocationWhenInUseUsageDescription" = "SnapAfter ajoute en option la position GPS et l'adresse sur vos photos comme preuve.";
+"NSMicrophoneUsageDescription" = "SnapAfter utilise le micro pour dicter vos notes de chantier et lignes de facture.";
+"NSSpeechRecognitionUsageDescription" = "SnapAfter transcrit vos notes vocales sur l'appareil en texte et lignes de facture.";

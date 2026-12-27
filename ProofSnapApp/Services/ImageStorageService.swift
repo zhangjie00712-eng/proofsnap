@@ -14,7 +14,7 @@ final class ImageStorageService {
         let appSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSTemporaryDirectory())
         self.mediaDirectory = appSupport
-            .appendingPathComponent("ProofSnap", isDirectory: true)
+            .appendingPathComponent("SnapAfter", isDirectory: true)
             .appendingPathComponent("Media", isDirectory: true)
         imageCache.countLimit = 80
         imageCache.totalCostLimit = 64 * 1024 * 1024
@@ -35,7 +35,7 @@ final class ImageStorageService {
         ensureDirectory()
         let normalized = image.normalizedUp().resized(maxDimension: maxDimension)
         guard let data = normalized.jpegData(compressionQuality: quality) else {
-            throw NSError(domain: "ProofSnap.ImageStorage", code: 1, userInfo: [NSLocalizedDescriptionKey: "Failed to encode JPEG image."])
+            throw NSError(domain: "SnapAfter.ImageStorage", code: 1, userInfo: [NSLocalizedDescriptionKey: "Failed to encode JPEG image."])
         }
         let filename = "\(UUID().uuidString).jpg"
         try data.write(to: url(for: filename), options: [.atomic])
@@ -47,7 +47,7 @@ final class ImageStorageService {
         ensureDirectory()
         let normalized = image.normalizedUp()
         guard let data = normalized.pngData() else {
-            throw NSError(domain: "ProofSnap.ImageStorage", code: 2, userInfo: [NSLocalizedDescriptionKey: "Failed to encode PNG image."])
+            throw NSError(domain: "SnapAfter.ImageStorage", code: 2, userInfo: [NSLocalizedDescriptionKey: "Failed to encode PNG image."])
         }
         let filename = "\(UUID().uuidString).png"
         try data.write(to: url(for: filename), options: [.atomic])

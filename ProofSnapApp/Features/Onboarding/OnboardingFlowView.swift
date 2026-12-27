@@ -311,7 +311,7 @@ struct OnboardingFlowView: View {
                             .foregroundColor(AppColors.inkSecondary)
                     }
                     Spacer()
-                    Text("PS-2026-0001")
+                    Text("SA-2026-0001")
                         .font(.system(size: 11, weight: .bold).monospacedDigit())
                         .foregroundColor(AppColors.accent)
                 }
