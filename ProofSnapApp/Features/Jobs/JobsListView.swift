@@ -61,7 +61,7 @@ struct JobsListView: View {
                 }
 
                 // Sticky bottom New Job button
-                VStack {
+                StickyBottomDock {
                     Button {
                         if env.canCreateNewJobOrShowPaywall() {
                             showingNewJob = true
@@ -70,8 +70,6 @@ struct JobsListView: View {
                         Label(L10n.tr("jobs.newJob"), systemImage: "plus.circle.fill")
                     }
                     .buttonStyle(FieldPrimaryButtonStyle())
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 12)
                 }
             }
             .navigationTitle(L10n.tr("jobs.title"))
@@ -295,20 +293,11 @@ struct JobRowCard: View {
                         .lineLimit(1)
                 }
 
-                HStack(spacing: 10) {
+                HStack(spacing: 6) {
                     Label(L10n.format("jobs.areasCountFormat", job.photoPairs.count), systemImage: "photo.on.rectangle.angled")
                         .font(.system(size: 12, weight: .medium))
                         .foregroundColor(AppColors.inkSecondary)
-
-                    if job.missingAfterCount > 0 {
-                        Label(L10n.format("jobs.missingAfterFormat", job.missingAfterCount), systemImage: "camera.badge.ellipsis")
-                            .font(.system(size: 10.5, weight: .bold))
-                            .foregroundColor(Color(hex: "#B45309"))
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 2)
-                            .background(Capsule().fill(Color(hex: "#FEF3C7")))
-                            .lineLimit(1)
-                    }
+                        .lineLimit(1)
 
                     Text("•")
                         .foregroundColor(AppColors.border)
@@ -316,15 +305,30 @@ struct JobRowCard: View {
                     Text(job.reportNumber)
                         .font(.system(size: 12, weight: .medium).monospacedDigit())
                         .foregroundColor(AppColors.inkSecondary)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
 
-                    Spacer()
+                    Spacer(minLength: 4)
 
                     if !job.lineItems.isEmpty {
                         let summary = ExportFormatting.calculateInvoice(items: job.lineItems, taxRatePercent: job.taxRatePercent)
                         Text(ExportFormatting.formatMoney(summary.total, currencyCode: job.currencyCode))
                             .font(.system(size: 14, weight: .bold).monospacedDigit())
                             .foregroundColor(AppColors.ink)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.85)
+                            .layoutPriority(1)
                     }
+                }
+
+                if job.missingAfterCount > 0 {
+                    Label(L10n.format("jobs.missingAfterFormat", job.missingAfterCount), systemImage: "camera.badge.ellipsis")
+                        .font(.system(size: 10.5, weight: .bold))
+                        .foregroundColor(Color(hex: "#B45309"))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 2.5)
+                        .background(Capsule().fill(Color(hex: "#FEF3C7")))
+                        .lineLimit(1)
                 }
             }
         }

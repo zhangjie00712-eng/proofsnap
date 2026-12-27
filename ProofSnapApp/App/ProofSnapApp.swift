@@ -25,6 +25,7 @@ struct ProofSnapApp: App {
                     }
             }
             .tint(AppColors.accent)
+            .preferredColorScheme(.light)
             .environmentObject(env)
             .fullScreenCover(isPresented: Binding(
                 get: { !env.hasCompletedOnboarding },
@@ -35,10 +36,12 @@ struct ProofSnapApp: App {
                 }
             )) {
                 OnboardingFlowView()
+                    .preferredColorScheme(.light)
                     .environmentObject(env)
             }
             .sheet(item: $env.activePaywallTrigger) { trigger in
                 PaywallView(trigger: trigger)
+                    .preferredColorScheme(.light)
                     .environmentObject(env)
             }
             .onChange(of: env.shouldRequestReview) { shouldAsk in

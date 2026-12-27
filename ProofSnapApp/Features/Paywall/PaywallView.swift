@@ -23,52 +23,28 @@ struct PaywallView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 20) {
-                    // Header
-                    VStack(spacing: 10) {
-                        ZStack {
-                            Circle()
-                                .fill(AppColors.accent.opacity(0.14))
-                                .frame(width: 72, height: 72)
-                            Image(systemName: "checkmark.seal.fill")
-                                .font(.system(size: 36))
-                                .foregroundColor(AppColors.accent)
-                        }
+                VStack(spacing: 16) {
+                    // Compact Header
+                    VStack(spacing: 8) {
+                        BrandMarkBadge(compact: true)
+
                         Text(L10n.tr(trigger.headlineKey))
-                            .font(.system(size: 26, weight: .heavy))
+                            .font(.system(size: 23, weight: .heavy))
                             .foregroundColor(AppColors.ink)
                             .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+
                         Text(L10n.tr("paywall.roiLine"))
-                            .font(.system(size: 13.5, weight: .semibold))
+                            .font(.system(size: 13, weight: .semibold))
                             .foregroundColor(AppColors.verified)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
+                            .padding(.vertical, 5)
                             .background(Capsule().fill(AppColors.verified.opacity(0.12)))
                     }
-                    .padding(.top, 8)
+                    .padding(.top, 4)
 
-                    if showAnnualTrial {
-                        TrialTimelineCard(annualPrice: annualPrice)
-                    }
-
-                    // Benefit List
-                    VStack(alignment: .leading, spacing: 12) {
-                        ForEach(ProFeature.allCases) { feature in
-                            HStack(spacing: 12) {
-                                Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(feature == trigger ? AppColors.accent : AppColors.verified)
-                                    .font(.system(size: 18))
-                                Text(L10n.tr(feature.localizationKey))
-                                    .font(.system(size: 15, weight: feature == trigger ? .bold : .medium))
-                                    .foregroundColor(AppColors.ink)
-                                Spacer()
-                            }
-                        }
-                    }
-                    .fieldCard()
-
-                    // Pricing Plans
+                    // Pricing Plans right near the top for instant clarity
                     VStack(spacing: 10) {
                         planCard(
                             id: StoreKitManager.annualID,
@@ -100,6 +76,26 @@ struct PaywallView: View {
                         )
                     }
 
+                    if showAnnualTrial {
+                        TrialTimelineCard(annualPrice: annualPrice)
+                    }
+
+                    // Benefit List
+                    VStack(alignment: .leading, spacing: 11) {
+                        ForEach(ProFeature.allCases) { feature in
+                            HStack(spacing: 12) {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundColor(feature == trigger ? AppColors.accent : AppColors.verified)
+                                    .font(.system(size: 17))
+                                Text(L10n.tr(feature.localizationKey))
+                                    .font(.system(size: 14.5, weight: feature == trigger ? .bold : .medium))
+                                    .foregroundColor(AppColors.ink)
+                                Spacer()
+                            }
+                        }
+                    }
+                    .fieldCard()
+
                     if let status = env.storeKit.statusMessage {
                         Text(status)
                             .font(.system(size: 13))
@@ -107,54 +103,20 @@ struct PaywallView: View {
                             .multilineTextAlignment(.center)
                     }
 
-                    // Primary CTA
-                    Button {
-                        Task {
-                            let success = await env.storeKit.purchase(productID: selectedProductID)
-                            if success {
-                                Haptics.success()
-                                dismiss()
-                            }
-                        }
-                    } label: {
-                        if env.storeKit.isPurchasing {
-                            ProgressView().tint(.white)
-                        } else {
-                            Text(showAnnualTrial
-                                 ? L10n.tr("paywall.ctaTrial")
-                                 : L10n.tr("paywall.ctaContinue"))
-                        }
-                    }
-                    .buttonStyle(FieldPrimaryButtonStyle())
-                    .disabled(env.storeKit.isPurchasing)
-
-                    HStack(spacing: 14) {
-                        Button(L10n.tr("paywall.restore")) {
-                            Task {
-                                await env.storeKit.restorePurchases()
-                                if env.isPro {
-                                    Haptics.success()
-                                    dismiss()
-                                }
-                            }
-                        }
-                        Text("•").foregroundColor(AppColors.border)
-                        Link(L10n.tr("paywall.terms"), destination: AppLinks.termsOfUseURL)
-                        Text("•").foregroundColor(AppColors.border)
-                        Link(L10n.tr("paywall.privacy"), destination: AppLinks.privacyPolicyURL)
-                    }
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundColor(AppColors.inkSecondary)
-
                     Text(L10n.tr("paywall.legalDisclosure"))
                         .font(.system(size: 10.5))
                         .foregroundColor(AppColors.inkSecondary.opacity(0.85))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 6)
+                        .padding(.bottom, 8)
                 }
-                .padding(20)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 12)
             }
             .background(AppColors.canvas.ignoresSafeArea())
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                stickyFooter
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
@@ -167,6 +129,68 @@ struct PaywallView: View {
                 }
             }
         }
+        .preferredColorScheme(.light)
+    }
+
+    private var stickyFooter: some View {
+        VStack(spacing: 8) {
+            Button {
+                Task {
+                    let success = await env.storeKit.purchase(productID: selectedProductID)
+                    if success {
+                        Haptics.success()
+                        dismiss()
+                    }
+                }
+            } label: {
+                if env.storeKit.isPurchasing {
+                    ProgressView().tint(.white)
+                } else {
+                    Text(showAnnualTrial
+                         ? L10n.tr("paywall.ctaTrial")
+                         : L10n.tr("paywall.ctaContinue"))
+                }
+            }
+            .buttonStyle(FieldPrimaryButtonStyle())
+            .disabled(env.storeKit.isPurchasing)
+
+            HStack(spacing: 5) {
+                Image(systemName: "checkmark.shield.fill")
+                    .font(.system(size: 11.5))
+                    .foregroundColor(AppColors.verified)
+                Text(L10n.tr("paywall.cancelAnytime"))
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundColor(AppColors.inkSecondary)
+            }
+
+            HStack(spacing: 14) {
+                Button(L10n.tr("paywall.restore")) {
+                    Task {
+                        await env.storeKit.restorePurchases()
+                        if env.isPro {
+                            Haptics.success()
+                            dismiss()
+                        }
+                    }
+                }
+                Text("•").foregroundColor(AppColors.border)
+                Link(L10n.tr("paywall.terms"), destination: AppLinks.termsOfUseURL)
+                Text("•").foregroundColor(AppColors.border)
+                Link(L10n.tr("paywall.privacy"), destination: AppLinks.privacyPolicyURL)
+            }
+            .font(.system(size: 11.5, weight: .medium))
+            .foregroundColor(AppColors.inkSecondary)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 10)
+        .background(Color.white)
+        .overlay(alignment: .top) {
+            Rectangle()
+                .fill(AppColors.border)
+                .frame(height: 1)
+        }
+        .shadow(color: Color.black.opacity(0.06), radius: 10, x: 0, y: -4)
     }
 
     private func planCard(

@@ -81,6 +81,7 @@ struct FieldPrimaryButtonStyle: ButtonStyle {
     var backgroundColor: Color = AppColors.accent
 
     func makeBody(configuration: Configuration) -> some View {
+        let topColor = backgroundColor == AppColors.accent ? Color(hex: "#F97316") : backgroundColor.opacity(0.95)
         configuration.label
             .font(.system(size: 17, weight: .semibold))
             .foregroundColor(.white)
@@ -88,8 +89,23 @@ struct FieldPrimaryButtonStyle: ButtonStyle {
             .frame(minHeight: 54)
             .padding(.horizontal, 16)
             .background(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(configuration.isPressed ? backgroundColor.opacity(0.85) : backgroundColor)
+                RoundedRectangle(cornerRadius: 15, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [
+                                configuration.isPressed ? topColor.opacity(0.88) : topColor,
+                                configuration.isPressed ? backgroundColor.opacity(0.9) : backgroundColor
+                            ],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+            )
+            .shadow(
+                color: backgroundColor.opacity(configuration.isPressed ? 0.14 : 0.28),
+                radius: configuration.isPressed ? 4 : 10,
+                x: 0,
+                y: configuration.isPressed ? 2 : 5
             )
             .scaleEffect(configuration.isPressed ? 0.985 : 1.0)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
@@ -174,6 +190,80 @@ struct ProBadge: View {
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .background(Capsule().fill(AppColors.accent))
+    }
+}
+
+struct BrandMarkBadge: View {
+    var compact: Bool = false
+
+    private var iconSize: CGFloat { compact ? 24 : 30 }
+
+    var body: some View {
+        HStack(spacing: compact ? 7 : 9) {
+            ZStack {
+                RoundedRectangle(cornerRadius: compact ? 7 : 8.5, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [Color(hex: "#F97316"), AppColors.accent],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: iconSize, height: iconSize)
+                    .shadow(color: AppColors.accent.opacity(0.28), radius: 6, x: 0, y: 2)
+
+                HStack(spacing: 0) {
+                    Color(hex: "#0F172A")
+                    Color.white
+                }
+                .frame(width: iconSize * 0.56, height: iconSize * 0.46)
+                .clipShape(RoundedRectangle(cornerRadius: compact ? 3 : 4, style: .continuous))
+                .overlay {
+                    Rectangle()
+                        .fill(AppColors.accent)
+                        .frame(width: 1.5)
+                }
+                .overlay {
+                    Circle()
+                        .fill(AppColors.verified)
+                        .frame(width: iconSize * 0.30, height: iconSize * 0.30)
+                        .overlay(Circle().stroke(Color.white, lineWidth: 1))
+                }
+            }
+
+            Text(verbatim: "SnapAfter")
+                .font(.system(size: compact ? 15 : 18, weight: .heavy))
+                .foregroundColor(AppColors.ink)
+                .tracking(-0.3)
+        }
+        .padding(.horizontal, compact ? 10 : 12)
+        .padding(.vertical, compact ? 5 : 6)
+        .background(Capsule().fill(Color.white))
+        .overlay(Capsule().stroke(AppColors.border.opacity(0.9), lineWidth: 1))
+        .shadow(color: Color.black.opacity(0.04), radius: 6, x: 0, y: 2)
+    }
+}
+
+struct StickyBottomDock<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        VStack(spacing: 0) {
+            LinearGradient(
+                colors: [AppColors.canvas.opacity(0), AppColors.canvas],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .frame(height: 20)
+            .allowsHitTesting(false)
+
+            content()
+                .padding(.horizontal, 16)
+                .padding(.top, 2)
+                .padding(.bottom, 12)
+                .frame(maxWidth: .infinity)
+                .background(AppColors.canvas)
+        }
     }
 }
 

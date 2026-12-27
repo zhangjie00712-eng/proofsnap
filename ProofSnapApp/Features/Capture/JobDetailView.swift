@@ -416,14 +416,14 @@ struct JobDetailView: View {
             }
 
             // Sticky Export Button
-            Button {
-                showingExportHub = true
-            } label: {
-                Label(L10n.tr("capture.exportButton"), systemImage: "square.and.arrow.up.fill")
+            StickyBottomDock {
+                Button {
+                    showingExportHub = true
+                } label: {
+                    Label(L10n.tr("capture.exportButton"), systemImage: "square.and.arrow.up.fill")
+                }
+                .buttonStyle(FieldPrimaryButtonStyle())
             }
-            .buttonStyle(FieldPrimaryButtonStyle())
-            .padding(.horizontal, 16)
-            .padding(.bottom, 12)
         }
         .navigationTitle(currentJob.clientName)
     }

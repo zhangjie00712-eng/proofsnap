@@ -71,10 +71,16 @@ struct OnboardingFlowView: View {
                         }
                     }
                     .padding(.horizontal, 20)
-                    .padding(.bottom, 28)
+                    .padding(.bottom, step == 3 ? 16 : 28)
                 }
             }
         }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if step == 3 {
+                trialStickyFooter
+            }
+        }
+        .preferredColorScheme(.light)
         .onAppear {
             selectedTrade = env.brand.defaultTrade
             companyName = env.brand.companyName
@@ -84,32 +90,35 @@ struct OnboardingFlowView: View {
 
     // MARK: - Step 1: Trade Picker
     private var tradeStep: some View {
-        VStack(spacing: 22) {
-            VStack(spacing: 8) {
+        VStack(spacing: 18) {
+            VStack(spacing: 10) {
+                BrandMarkBadge()
+                    .padding(.bottom, 2)
                 Text(L10n.tr("onboarding.s1Title"))
-                    .font(.system(size: 28, weight: .heavy))
+                    .font(.system(size: 27, weight: .heavy))
                     .foregroundColor(AppColors.ink)
                     .multilineTextAlignment(.center)
                 Text(L10n.tr("onboarding.s1Sub"))
-                    .font(.system(size: 15))
+                    .font(.system(size: 14.5))
                     .foregroundColor(AppColors.inkSecondary)
                     .multilineTextAlignment(.center)
             }
-            .padding(.top, 10)
+            .padding(.top, 4)
 
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                 ForEach(selectableTrades) { trade in
                     let isSelected = selectedTrade == trade
                     Button {
+                        Haptics.selection()
                         selectedTrade = trade
                     } label: {
-                        VStack(spacing: 12) {
+                        VStack(spacing: 10) {
                             ZStack {
                                 Circle()
                                     .fill(isSelected ? AppColors.accent : AppColors.canvas)
-                                    .frame(width: 56, height: 56)
+                                    .frame(width: 54, height: 54)
                                 Image(systemName: trade.sfSymbolName)
-                                    .font(.system(size: 24, weight: .bold))
+                                    .font(.system(size: 23, weight: .bold))
                                     .foregroundColor(isSelected ? .white : AppColors.accent)
                             }
                             Text(L10n.tr(trade.localizationKey))
@@ -118,7 +127,7 @@ struct OnboardingFlowView: View {
                                 .multilineTextAlignment(.center)
                         }
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 20)
+                        .padding(.vertical, 17)
                         .background(
                             RoundedRectangle(cornerRadius: 18, style: .continuous)
                                 .fill(isSelected ? Color(hex: "#FFF7ED") : Color.white)
@@ -127,12 +136,14 @@ struct OnboardingFlowView: View {
                             RoundedRectangle(cornerRadius: 18, style: .continuous)
                                 .stroke(isSelected ? AppColors.accent : AppColors.border, lineWidth: isSelected ? 2.2 : 1)
                         )
+                        .shadow(color: isSelected ? AppColors.accent.opacity(0.14) : Color.black.opacity(0.025), radius: isSelected ? 10 : 4, x: 0, y: isSelected ? 4 : 2)
                     }
                     .buttonStyle(.plain)
                 }
             }
 
             Button {
+                Haptics.impact(.light)
                 env.selectDefaultTrade(selectedTrade)
                 withAnimation(.easeInOut(duration: 0.22)) {
                     step = 1
@@ -141,7 +152,7 @@ struct OnboardingFlowView: View {
                 Text(L10n.tr("onboarding.continue"))
             }
             .buttonStyle(FieldPrimaryButtonStyle())
-            .padding(.top, 8)
+            .padding(.top, 6)
         }
     }
 
@@ -384,15 +395,18 @@ struct OnboardingFlowView: View {
     }
 
     // MARK: - Step 4: Honest Trial Timeline Paywall
+    private var showOnboardingTrial: Bool {
+        selectedProductID == StoreKitManager.annualID && env.storeKit.isEligibleForAnnualTrial
+    }
+
     private var trialTimelineStep: some View {
         let annualPrice = env.storeKit.displayPrice(for: StoreKitManager.annualID, fallback: "$39.99")
         let annualMonthlyEquiv = env.storeKit.monthlyEquivalentPrice(for: StoreKitManager.annualID, fallback: "$3.33")
-        let showTrial = selectedProductID == StoreKitManager.annualID && env.storeKit.isEligibleForAnnualTrial
 
-        return VStack(spacing: 18) {
+        return VStack(spacing: 16) {
             VStack(spacing: 8) {
                 Text(L10n.tr("onboarding.s4Title"))
-                    .font(.system(size: 26, weight: .heavy))
+                    .font(.system(size: 24, weight: .heavy))
                     .foregroundColor(AppColors.ink)
                     .multilineTextAlignment(.center)
                 Text(L10n.tr("paywall.roiLine"))
@@ -400,14 +414,10 @@ struct OnboardingFlowView: View {
                     .foregroundColor(AppColors.verified)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
+                    .padding(.vertical, 5)
                     .background(Capsule().fill(AppColors.verified.opacity(0.12)))
             }
-            .padding(.top, 4)
-
-            if env.storeKit.isEligibleForAnnualTrial {
-                TrialTimelineCard(annualPrice: annualPrice)
-            }
+            .padding(.top, 2)
 
             VStack(spacing: 10) {
                 compactPlanButton(
@@ -438,6 +448,20 @@ struct OnboardingFlowView: View {
                 )
             }
 
+            if env.storeKit.isEligibleForAnnualTrial {
+                TrialTimelineCard(annualPrice: annualPrice)
+            }
+
+            Text(L10n.tr("paywall.legalDisclosure"))
+                .font(.system(size: 10))
+                .foregroundColor(AppColors.inkSecondary.opacity(0.8))
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 4)
+        }
+    }
+
+    private var trialStickyFooter: some View {
+        VStack(spacing: 6) {
             Button {
                 Task {
                     let success = await env.storeKit.purchase(productID: selectedProductID)
@@ -450,7 +474,7 @@ struct OnboardingFlowView: View {
                 if env.storeKit.isPurchasing {
                     ProgressView().tint(.white)
                 } else {
-                    Text(showTrial
+                    Text(showOnboardingTrial
                          ? L10n.tr("paywall.ctaTrial")
                          : L10n.tr("paywall.ctaContinue"))
                 }
@@ -462,9 +486,9 @@ struct OnboardingFlowView: View {
                 finishOnboarding(trySample: true)
             } label: {
                 Text(L10n.tr("onboarding.startFree"))
-                    .font(.system(size: 15, weight: .bold))
+                    .font(.system(size: 14.5, weight: .bold))
                     .foregroundColor(AppColors.inkSecondary)
-                    .padding(.vertical, 6)
+                    .padding(.vertical, 4)
             }
 
             HStack(spacing: 14) {
@@ -481,12 +505,17 @@ struct OnboardingFlowView: View {
             }
             .font(.system(size: 11.5, weight: .medium))
             .foregroundColor(AppColors.inkSecondary)
-
-            Text(L10n.tr("paywall.legalDisclosure"))
-                .font(.system(size: 10))
-                .foregroundColor(AppColors.inkSecondary.opacity(0.8))
-                .multilineTextAlignment(.center)
         }
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 10)
+        .background(Color.white)
+        .overlay(alignment: .top) {
+            Rectangle()
+                .fill(AppColors.border)
+                .frame(height: 1)
+        }
+        .shadow(color: Color.black.opacity(0.06), radius: 10, x: 0, y: -4)
     }
 
     private func compactPlanButton(
