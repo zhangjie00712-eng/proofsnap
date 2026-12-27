@@ -111,7 +111,10 @@ struct PaywallView: View {
                     Button {
                         Task {
                             let success = await env.storeKit.purchase(productID: selectedProductID)
-                            if success { dismiss() }
+                            if success {
+                                Haptics.success()
+                                dismiss()
+                            }
                         }
                     } label: {
                         if env.storeKit.isPurchasing {
@@ -129,7 +132,10 @@ struct PaywallView: View {
                         Button(L10n.tr("paywall.restore")) {
                             Task {
                                 await env.storeKit.restorePurchases()
-                                if env.isPro { dismiss() }
+                                if env.isPro {
+                                    Haptics.success()
+                                    dismiss()
+                                }
                             }
                         }
                         Text("•").foregroundColor(AppColors.border)
@@ -173,6 +179,7 @@ struct PaywallView: View {
     ) -> some View {
         let isSelected = selectedProductID == id
         return Button {
+            Haptics.selection()
             selectedProductID = id
         } label: {
             HStack(spacing: 12) {

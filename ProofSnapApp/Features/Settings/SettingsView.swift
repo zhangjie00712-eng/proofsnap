@@ -41,6 +41,15 @@ struct SettingsView: View {
                                 Text(env.isPro ? L10n.tr("settings.proActiveSub") : L10n.tr("settings.upgradeSubtitle"))
                                     .font(.system(size: 13))
                                     .foregroundColor(AppColors.inkSecondary)
+                                if env.isPro && env.dashboardSummary.totalRealJobsCount > 0 {
+                                    Text(L10n.format(
+                                        "settings.roiSummaryFormat",
+                                        env.dashboardSummary.totalRealJobsCount,
+                                        ExportFormatting.formatMoney(env.dashboardSummary.allTimeTrackedRevenue, currencyCode: env.brand.defaultCurrencyCode)
+                                    ))
+                                    .font(.system(size: 12, weight: .semibold).monospacedDigit())
+                                    .foregroundColor(AppColors.verified)
+                                }
                             }
                             Spacer()
                             if !env.isPro {

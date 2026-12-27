@@ -1,9 +1,13 @@
 import Foundation
+import ImageIO
 import UIKit
 
 final class ImageStorageService {
     let mediaDirectory: URL
     private let fileManager: FileManager
+    private let imageCache = NSCache<NSString, UIImage>()
+    private let cacheLock = NSLock()
+    private var cachedKeysByFilename: [String: Set<NSString>] = [:]
 
     init(fileManager: FileManager = .default) {
         self.fileManager = fileManager
@@ -12,6 +16,8 @@ final class ImageStorageService {
         self.mediaDirectory = appSupport
             .appendingPathComponent("ProofSnap", isDirectory: true)
             .appendingPathComponent("Media", isDirectory: true)
+        imageCache.countLimit = 80
+        imageCache.totalCostLimit = 64 * 1024 * 1024
         ensureDirectory()
     }
 
@@ -33,6 +39,7 @@ final class ImageStorageService {
         }
         let filename = "\(UUID().uuidString).jpg"
         try data.write(to: url(for: filename), options: [.atomic])
+        evictCache(for: filename)
         return filename
     }
 
@@ -44,20 +51,79 @@ final class ImageStorageService {
         }
         let filename = "\(UUID().uuidString).png"
         try data.write(to: url(for: filename), options: [.atomic])
+        evictCache(for: filename)
         return filename
     }
 
     func loadImage(filename: String?) -> UIImage? {
         guard let filename = filename, !filename.isEmpty else { return nil }
+        let key = "full:\(filename)" as NSString
+        if let cached = imageCache.object(forKey: key) {
+            return cached
+        }
         let fileURL = url(for: filename)
-        guard let data = try? Data(contentsOf: fileURL) else { return nil }
-        return UIImage(data: data)
+        guard let data = try? Data(contentsOf: fileURL),
+              let image = UIImage(data: data) else {
+            return nil
+        }
+        storeInCache(image, key: key, filename: filename)
+        return image
+    }
+
+    /// Downsamples directly from disk via ImageIO so scrolling lists never decode 1800px bitmaps into RAM.
+    func loadThumbnail(filename: String?, maxPixelSize: CGFloat) -> UIImage? {
+        guard let filename = filename, !filename.isEmpty else { return nil }
+        let bucket = max(64, Int(ceil(maxPixelSize)))
+        let key = "thumb:\(bucket):\(filename)" as NSString
+        if let cached = imageCache.object(forKey: key) {
+            return cached
+        }
+        let fileURL = url(for: filename)
+        let sourceOptions = [kCGImageSourceShouldCache: false] as CFDictionary
+        guard let source = CGImageSourceCreateWithURL(fileURL as CFURL, sourceOptions) else {
+            return loadImage(filename: filename)
+        }
+        let thumbOptions: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceShouldCacheImmediately: true,
+            kCGImageSourceThumbnailMaxPixelSize: bucket
+        ]
+        guard let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0, thumbOptions as CFDictionary) else {
+            return loadImage(filename: filename)
+        }
+        let image = UIImage(cgImage: cgImage)
+        storeInCache(image, key: key, filename: filename)
+        return image
     }
 
     func deleteMedia(filename: String?) {
         guard let filename = filename, !filename.isEmpty else { return }
+        evictCache(for: filename)
         let fileURL = url(for: filename)
         try? fileManager.removeItem(at: fileURL)
+    }
+
+    private func storeInCache(_ image: UIImage, key: NSString, filename: String) {
+        let pixelCost: Int
+        if let cg = image.cgImage {
+            pixelCost = cg.bytesPerRow * cg.height
+        } else {
+            pixelCost = Int(image.size.width * image.size.height * 4)
+        }
+        imageCache.setObject(image, forKey: key, cost: max(1, pixelCost))
+        cacheLock.lock()
+        cachedKeysByFilename[filename, default: []].insert(key)
+        cacheLock.unlock()
+    }
+
+    private func evictCache(for filename: String) {
+        cacheLock.lock()
+        let keys = cachedKeysByFilename.removeValue(forKey: filename) ?? []
+        cacheLock.unlock()
+        for key in keys {
+            imageCache.removeObject(forKey: key)
+        }
     }
 }
 

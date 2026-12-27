@@ -151,6 +151,7 @@ struct GhostCameraView: View {
                     Spacer()
 
                     Button {
+                        Haptics.impact(.medium)
                         if controller.hasCameraHardware {
                             controller.capturePhoto(flash: flashEnabled) { img in
                                 onCaptured(img)

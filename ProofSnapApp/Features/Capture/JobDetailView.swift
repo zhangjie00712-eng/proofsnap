@@ -19,7 +19,7 @@ struct JobDetailView: View {
 
     struct SliderTarget: Identifiable {
         let id = UUID()
-        let areaTitle: String
+        let pair: PhotoPair
         let before: UIImage
         let after: UIImage
     }
@@ -57,10 +57,13 @@ struct JobDetailView: View {
         }
         .fullScreenCover(item: $sliderTarget) { target in
             BeforeAfterSliderView(
-                areaTitle: target.areaTitle,
+                areaTitle: target.pair.areaTitle,
+                pair: target.pair,
                 beforeImage: target.before,
                 afterImage: target.after,
-                brand: env.brand
+                brand: env.brand,
+                imageStore: env.imageStore,
+                isPro: env.isPro
             )
         }
         .sheet(isPresented: $showingReviewShare) {
@@ -165,6 +168,11 @@ struct JobDetailView: View {
                         Picker(L10n.tr("capture.status"), selection: Binding(
                             get: { currentJob.status },
                             set: { newStatus in
+                                if newStatus == .paid && currentJob.status != .paid {
+                                    Haptics.success()
+                                } else {
+                                    Haptics.selection()
+                                }
                                 var copy = currentJob
                                 copy.status = newStatus
                                 save(copy)
@@ -269,7 +277,7 @@ struct JobDetailView: View {
                                 onTapCompare: {
                                     if let b = env.imageStore.loadImage(filename: pair.before?.filename),
                                        let a = env.imageStore.loadImage(filename: pair.after?.filename) {
-                                        sliderTarget = SliderTarget(areaTitle: pair.areaTitle, before: b, after: a)
+                                        sliderTarget = SliderTarget(pair: pair, before: b, after: a)
                                     }
                                 },
                                 onUpdateNote: { noteText in
@@ -285,6 +293,7 @@ struct JobDetailView: View {
                     // 1-Tap Payment Reminder Card (Invoiced w/ line items)
                     if currentJob.status == .invoiced && !currentJob.lineItems.isEmpty {
                         Button {
+                            Haptics.success()
                             let msg = ExportFormatting.buildPaymentReminderMessage(job: currentJob, brand: env.brand)
                             shareReminderItems = [msg]
                             showingReminderShare = true
@@ -313,6 +322,7 @@ struct JobDetailView: View {
                     // 1-Tap Google Review Growth Card
                     if currentJob.status != .inProgress {
                         Button {
+                            Haptics.success()
                             var copy = currentJob
                             copy.status = .paid
                             save(copy)
@@ -506,7 +516,7 @@ struct PhotoPairCard: View {
     }
 
     private func photoSlot(side: PhotoSide, meta: CapturedPhotoMeta?) -> some View {
-        let image = imageStore.loadImage(filename: meta?.filename)
+        let image = imageStore.loadThumbnail(filename: meta?.filename, maxPixelSize: 720)
         return VStack(spacing: 6) {
             Button {
                 onTapSlot(side)

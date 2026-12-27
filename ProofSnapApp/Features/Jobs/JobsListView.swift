@@ -20,7 +20,7 @@ struct JobsListView: View {
                     emptyState
                 } else {
                     ScrollView {
-                        VStack(spacing: 12) {
+                        LazyVStack(spacing: 12) {
                             let summary = env.dashboardSummary
                             if env.jobs.contains(where: { !$0.isSample }) {
                                 revenueStrip(summary: summary)
@@ -253,8 +253,8 @@ struct JobRowCard: View {
 
     private var thumbnailImage: UIImage? {
         for pair in job.photoPairs {
-            if let img = imageStore.loadImage(filename: pair.after?.filename) { return img }
-            if let img = imageStore.loadImage(filename: pair.before?.filename) { return img }
+            if let img = imageStore.loadThumbnail(filename: pair.after?.filename, maxPixelSize: 220) { return img }
+            if let img = imageStore.loadThumbnail(filename: pair.before?.filename, maxPixelSize: 220) { return img }
         }
         return nil
     }

@@ -6,14 +6,41 @@ struct PDFPreviewSheet: View {
     let pdfURL: URL
     let shareMessage: String
     let onShared: () -> Void
+    var upsellBannerText: String? = nil
+    var onTapUpgrade: (() -> Void)? = nil
 
     @State private var showingShare = false
 
     var body: some View {
         NavigationStack {
-            PDFKitRepresentable(url: pdfURL)
-                .ignoresSafeArea(edges: .bottom)
-                .navigationTitle(L10n.tr("export.previewTitle"))
+            VStack(spacing: 0) {
+                PDFKitRepresentable(url: pdfURL)
+                    .ignoresSafeArea(edges: upsellBannerText == nil ? .bottom : [])
+
+                if let banner = upsellBannerText, let onTapUpgrade = onTapUpgrade {
+                    Button {
+                        Haptics.selection()
+                        onTapUpgrade()
+                    } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "sparkles")
+                                .font(.system(size: 16, weight: .bold))
+                            Text(banner)
+                                .font(.system(size: 14, weight: .bold))
+                                .multilineTextAlignment(.leading)
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 13, weight: .bold))
+                        }
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 14)
+                        .background(AppColors.accent)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .navigationTitle(L10n.tr("export.previewTitle"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {

@@ -5,17 +5,23 @@ public struct RevenueDashboardSummary: Equatable, Sendable {
     public let pendingBalance: Decimal
     public let completedJobsCount: Int
     public let unpaidJobsCount: Int
+    public let allTimeTrackedRevenue: Decimal
+    public let totalRealJobsCount: Int
 
     public init(
         collectedThisMonth: Decimal,
         pendingBalance: Decimal,
         completedJobsCount: Int,
-        unpaidJobsCount: Int
+        unpaidJobsCount: Int,
+        allTimeTrackedRevenue: Decimal = 0,
+        totalRealJobsCount: Int = 0
     ) {
         self.collectedThisMonth = collectedThisMonth
         self.pendingBalance = pendingBalance
         self.completedJobsCount = completedJobsCount
         self.unpaidJobsCount = unpaidJobsCount
+        self.allTimeTrackedRevenue = allTimeTrackedRevenue
+        self.totalRealJobsCount = totalRealJobsCount
     }
 }
 
@@ -230,10 +236,13 @@ public final class LocalJobStore {
         let monthComponents = calendar.dateComponents([.year, .month], from: referenceDate)
         var collected: Decimal = 0
         var pending: Decimal = 0
+        var allTime: Decimal = 0
         var completedCount = 0
         var unpaidCount = 0
+        var realJobsCount = 0
 
         for job in jobs where !job.isSample {
+            realJobsCount += 1
             let isDone = job.status == .completed || job.status == .invoiced || job.status == .paid
             if isDone {
                 completedCount += 1
@@ -244,6 +253,7 @@ public final class LocalJobStore {
                 items: job.lineItems,
                 taxRatePercent: job.taxRatePercent
             ).total
+            allTime += total
 
             if job.status == .paid {
                 let jobComponents = calendar.dateComponents([.year, .month], from: job.updatedAt)
@@ -260,7 +270,9 @@ public final class LocalJobStore {
             collectedThisMonth: ExportFormatting.roundedCurrency(collected),
             pendingBalance: ExportFormatting.roundedCurrency(pending),
             completedJobsCount: completedCount,
-            unpaidJobsCount: unpaidCount
+            unpaidJobsCount: unpaidCount,
+            allTimeTrackedRevenue: ExportFormatting.roundedCurrency(allTime),
+            totalRealJobsCount: realJobsCount
         )
     }
 

@@ -158,7 +158,7 @@
 "settings.offlineGuarantee" = "100 % hors ligne. Vos chantiers, clients et photos restent uniquement sur votre iPhone.";
 
 "paywall.headline" = "Soyez pro. Encaissez vite. Évitez les litiges.";
-"paywall.comparison" = "10× moins cher que CompanyCam • 100 % hors ligne";
+"paywall.comparison" = "10× moins chère que les apps d'équipe • 100 % hors ligne";
 "paywall.feature.unlimitedJobs" = "Chantiers illimités et historique client";
 "paywall.feature.customBrandLogo" = "Votre logo sur les PDF et visuels";
 "paywall.feature.invoiceAndSignature" = "Factures intégrées et signature client";
@@ -219,7 +219,7 @@
 "paywall.tlDay5" = "Jour 5 — Rappel";
 "paywall.tlDay5Sub" = "Modifiez ou annulez librement avant le prélèvement.";
 "paywall.tlDay7" = "Jour 7 — Début de l'abonnement";
-"paywall.tlDay7Sub" = "39,99 $/an (10× moins cher que CompanyCam).";
+"paywall.tlDay7Sub" = "39,99 $/an (économisez 700 $+ vs apps d'équipe). Résiliable à tout moment.";
 
 "dashboard.collected" = "Encaissé (Mois)";
 "dashboard.pending" = "En attente";
@@ -261,10 +261,13 @@
 "paywall.headline.csvTaxExport" = "Exportez vos revenus en CSV en 1 geste";
 "paywall.planAnnualEquivFormat" = "Seulement %@/mois • 7 jours gratuits";
 "paywall.planAnnualEquivNoTrialFormat" = "Seulement %@/mois • Facturé à l'année";
-"paywall.tlDay7SubFormat" = "%@/an (10× moins cher que CompanyCam). Résiliable à tout moment.";
+"paywall.tlDay7SubFormat" = "%@/an (économisez 700 $+ vs apps d'équipe). Résiliable à tout moment.";
 "camera.permissionDenied" = "L'accès à la caméra est désactivé. Activez-le dans Réglages ou importez une photo.";
 "camera.openSettings" = "Ouvrir Réglages";
 "jobs.rebookVisit" = "Reprogrammer une visite";
 "capture.paymentReminderTitle" = "Envoyer un rappel de paiement";
 "capture.paymentReminderSub" = "Message rapide avec n° de rapport, total et IBAN";
 "settings.exportCSV" = "Exporter revenus CSV (Compta)";
+"export.sampleProPreviewCta" = "Ajoutez votre facture et logo — 7 jours gratuits";
+"export.sampleProPreviewHint" = "APERÇU EXEMPLE";
+"settings.roiSummaryFormat" = "%lld chantiers protégés • %@ suivis";

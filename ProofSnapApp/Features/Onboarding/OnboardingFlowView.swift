@@ -49,7 +49,7 @@ struct OnboardingFlowView: View {
 
                     if step < 3 {
                         Button(L10n.tr("onboarding.skip")) {
-                            finishOnboarding(trySample: false)
+                            finishOnboarding(trySample: true)
                         }
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundColor(AppColors.inkSecondary)
@@ -325,7 +325,7 @@ struct OnboardingFlowView: View {
                         .font(.system(size: 11, weight: .bold))
                         .foregroundColor(AppColors.verified)
                     Spacer()
-                    Text("$185.00")
+                    Text(ExportFormatting.formatMoney(Decimal(185), currencyCode: env.brand.defaultCurrencyCode))
                         .font(.system(size: 16, weight: .heavy).monospacedDigit())
                         .foregroundColor(AppColors.ink)
                 }
@@ -421,6 +421,14 @@ struct OnboardingFlowView: View {
                     badge: L10n.tr("paywall.bestValue")
                 )
                 compactPlanButton(
+                    id: StoreKitManager.monthlyID,
+                    title: L10n.tr("paywall.planMonthly"),
+                    sub: L10n.tr("paywall.planMonthlySub"),
+                    price: env.storeKit.displayPrice(for: StoreKitManager.monthlyID, fallback: "$6.99"),
+                    period: L10n.tr("paywall.perMonth"),
+                    badge: nil
+                )
+                compactPlanButton(
                     id: StoreKitManager.lifetimeID,
                     title: L10n.tr("paywall.planLifetime"),
                     sub: L10n.tr("paywall.planLifetimeSub"),
@@ -434,6 +442,7 @@ struct OnboardingFlowView: View {
                 Task {
                     let success = await env.storeKit.purchase(productID: selectedProductID)
                     if success {
+                        Haptics.success()
                         finishOnboarding(trySample: true)
                     }
                 }
@@ -486,10 +495,11 @@ struct OnboardingFlowView: View {
         sub: String,
         price: String,
         period: String,
-        badge: String
+        badge: String?
     ) -> some View {
         let selected = selectedProductID == id
         return Button {
+            Haptics.selection()
             selectedProductID = id
         } label: {
             HStack(spacing: 10) {
@@ -501,12 +511,14 @@ struct OnboardingFlowView: View {
                         Text(title)
                             .font(.system(size: 15, weight: .bold))
                             .foregroundColor(AppColors.ink)
-                        Text(badge)
-                            .font(.system(size: 9.5, weight: .heavy))
-                            .foregroundColor(.white)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Capsule().fill(AppColors.accent))
+                        if let badge = badge {
+                            Text(badge)
+                                .font(.system(size: 9.5, weight: .heavy))
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(Capsule().fill(AppColors.accent))
+                        }
                     }
                     Text(sub)
                         .font(.system(size: 12))

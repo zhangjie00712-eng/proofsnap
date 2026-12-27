@@ -158,7 +158,7 @@
 "settings.offlineGuarantee" = "100% sin conexión. Tus trabajos, clientes y fotos se quedan en tu iPhone.";
 
 "paywall.headline" = "Luce profesional. Cobra más rápido. Sin reclamos.";
-"paywall.comparison" = "10× más barato que CompanyCam • 100% offline";
+"paywall.comparison" = "10× más barata que apps de equipo • 100% sin internet";
 "paywall.feature.unlimitedJobs" = "Trabajos ilimitados e historial de clientes";
 "paywall.feature.customBrandLogo" = "Tu logotipo en PDFs y posts";
 "paywall.feature.invoiceAndSignature" = "Facturas integradas y firma del cliente";
@@ -219,7 +219,7 @@
 "paywall.tlDay5" = "Día 5 — Recordatorio";
 "paywall.tlDay5Sub" = "Revisa o cancela antes del primer cobro en App Store.";
 "paywall.tlDay7" = "Día 7 — Inicia plan anual";
-"paywall.tlDay7Sub" = "$39.99/año (10× más barato que CompanyCam).";
+"paywall.tlDay7Sub" = "$39.99/año (ahorra $700+/año vs apps de equipo). Cancela cuando quieras.";
 
 "dashboard.collected" = "Cobrado (Mes)";
 "dashboard.pending" = "Por cobrar";
@@ -261,10 +261,13 @@
 "paywall.headline.csvTaxExport" = "Exporta tus ingresos en CSV para impuestos";
 "paywall.planAnnualEquivFormat" = "Solo %@/mes • 7 días gratis";
 "paywall.planAnnualEquivNoTrialFormat" = "Solo %@/mes • Cobro anual";
-"paywall.tlDay7SubFormat" = "%@/año (10× más barato que CompanyCam). Cancela cuando quieras.";
+"paywall.tlDay7SubFormat" = "%@/año (ahorra $700+/año vs apps de equipo). Cancela cuando quieras.";
 "camera.permissionDenied" = "El acceso a la cámara está desactivado. Actívalo en Ajustes o importa fotos.";
 "camera.openSettings" = "Abrir Ajustes";
 "jobs.rebookVisit" = "Repetir visita";
 "capture.paymentReminderTitle" = "Enviar recordatorio de pago";
 "capture.paymentReminderSub" = "Mensaje rápido con # de reporte, total y datos de pago";
 "settings.exportCSV" = "Exportar ingresos CSV (Impuestos)";
+"export.sampleProPreviewCta" = "Usa tu propia factura y logo — 7 días gratis";
+"export.sampleProPreviewHint" = "VISTA DE MUESTRA";
+"settings.roiSummaryFormat" = "%lld trabajos protegidos • %@ registrados";

@@ -18,14 +18,13 @@ struct PhotoMarkupView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 12) {
-                GeometryReader { geo in
-                    let canvasSize = geo.size
-                    ZStack {
-                        Image(uiImage: image)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: canvasSize.width, height: canvasSize.height)
-                            .overlay(
+                ZStack {
+                    Image(uiImage: image)
+                        .resizable()
+                        .aspectRatio(image.size, contentMode: .fit)
+                        .overlay(
+                            GeometryReader { imgGeo in
+                                let imgSize = imgGeo.size
                                 Canvas { context, size in
                                     for item in annotations {
                                         draw(item, in: &context, size: size)
@@ -40,6 +39,7 @@ struct PhotoMarkupView: View {
                                         draw(temp, in: &context, size: size)
                                     }
                                 }
+                                .contentShape(Rectangle())
                                 .gesture(
                                     DragGesture(minimumDistance: 4)
                                         .onChanged { value in
@@ -51,18 +51,20 @@ struct PhotoMarkupView: View {
                                             let e = value.location
                                             let item = PhotoAnnotation(
                                                 shape: selectedShape,
-                                                start: NormalizedPoint(x: s.x / max(canvasSize.width, 1), y: s.y / max(canvasSize.height, 1)),
-                                                end: NormalizedPoint(x: e.x / max(canvasSize.width, 1), y: e.y / max(canvasSize.height, 1)),
+                                                start: NormalizedPoint(x: s.x / max(imgSize.width, 1), y: s.y / max(imgSize.height, 1)),
+                                                end: NormalizedPoint(x: e.x / max(imgSize.width, 1), y: e.y / max(imgSize.height, 1)),
                                                 colorHex: selectedColorHex
                                             )
                                             annotations.append(item)
                                             dragStart = nil
                                             dragCurrent = nil
+                                            Haptics.impact(.light)
                                         }
                                 )
-                            )
-                    }
+                            }
+                        )
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(Color.black)
 
                 // Tool Controls
@@ -73,6 +75,7 @@ struct PhotoMarkupView: View {
                     }
                     .pickerStyle(.segmented)
                     .frame(maxWidth: 180)
+                    .onChange(of: selectedShape) { _ in Haptics.selection() }
 
                     HStack(spacing: 10) {
                         ForEach(colorOptions, id: \.self) { hex in
@@ -83,7 +86,10 @@ struct PhotoMarkupView: View {
                                     Circle()
                                         .stroke(Color.white, lineWidth: selectedColorHex == hex ? 3 : 0)
                                 )
-                                .onTapGesture { selectedColorHex = hex }
+                                .onTapGesture {
+                                    Haptics.selection()
+                                    selectedColorHex = hex
+                                }
                         }
                     }
 

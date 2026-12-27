@@ -158,7 +158,7 @@
 "settings.offlineGuarantee" = "100% offline-first. Your jobs, client contacts, and photos stay on your iPhone — never uploaded to third-party servers.";
 
 "paywall.headline" = "Look Pro. Get Paid Faster. Stop Disputes.";
-"paywall.comparison" = "10× cheaper than CompanyCam • Works 100% offline";
+"paywall.comparison" = "10× cheaper than team photo apps • Works 100% offline";
 "paywall.feature.unlimitedJobs" = "Unlimited jobs & client history";
 "paywall.feature.customBrandLogo" = "Your business logo on PDFs & posts";
 "paywall.feature.invoiceAndSignature" = "Built-in invoices & client sign-off signature";
@@ -219,7 +219,7 @@
 "paywall.tlDay5" = "Day 5 — Reminder";
 "paywall.tlDay5Sub" = "Apple lets you review or cancel anytime before billing starts.";
 "paywall.tlDay7" = "Day 7 — Annual Plan Starts";
-"paywall.tlDay7Sub" = "$39.99/yr (10× cheaper than CompanyCam). Cancel anytime.";
+"paywall.tlDay7Sub" = "$39.99/yr (save $700+/yr vs team apps). Cancel anytime.";
 
 "dashboard.collected" = "Collected (Mo)";
 "dashboard.pending" = "Pending";
@@ -261,10 +261,13 @@
 "paywall.headline.csvTaxExport" = "Export Tax-Ready Revenue Reports in 1 Tap";
 "paywall.planAnnualEquivFormat" = "Just %@/mo • 7-day free trial";
 "paywall.planAnnualEquivNoTrialFormat" = "Just %@/mo • Billed annually";
-"paywall.tlDay7SubFormat" = "%@/yr (10× cheaper than CompanyCam). Cancel anytime.";
+"paywall.tlDay7SubFormat" = "%@/yr (save $700+/yr vs team apps). Cancel anytime.";
 "camera.permissionDenied" = "Camera access is turned off. Enable it in Settings or import from Photos.";
 "camera.openSettings" = "Open Settings";
 "jobs.rebookVisit" = "Re-book Repeat Visit";
 "capture.paymentReminderTitle" = "Send Friendly Payment Reminder";
 "capture.paymentReminderSub" = "1-tap text with report #, total due & payment info";
 "settings.exportCSV" = "Export Revenue CSV (Tax)";
+"export.sampleProPreviewCta" = "Use Your Own Invoice & Logo — Try 7 Days Free";
+"export.sampleProPreviewHint" = "SAMPLE PREVIEW";
+"settings.roiSummaryFormat" = "%lld jobs protected • %@ tracked";

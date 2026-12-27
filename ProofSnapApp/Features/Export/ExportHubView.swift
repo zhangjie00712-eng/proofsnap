@@ -29,6 +29,7 @@ struct ExportHubView: View {
     @State private var selectedLayout: SocialLayoutStyle = .sideBySide
     @State private var isRenderingVideo: Bool = false
     @State private var videoProgress: Double = 0
+    @State private var socialPreviewImage: UIImage? = nil
 
     // Share & Preview sheet state
     @State private var shareItems: [Any] = []
@@ -74,10 +75,26 @@ struct ExportHubView: View {
             .onAppear {
                 if let loaded = env.jobs.first(where: { $0.id == jobID }) {
                     job = loaded
-                    includeInvoice = env.isPro && !loaded.lineItems.isEmpty
+                    includeInvoice = (env.isPro || loaded.isSample) && !loaded.lineItems.isEmpty
                     taxRateText = "\(loaded.taxRatePercent)"
                     selectedPairID = loaded.photoPairs.first?.id
+                    refreshSocialPreview(for: loaded)
                 }
+            }
+            .onChange(of: selectedPairID) { _ in
+                if let current = job { refreshSocialPreview(for: current) }
+            }
+            .onChange(of: selectedAspect) { _ in
+                if let current = job { refreshSocialPreview(for: current) }
+            }
+            .onChange(of: selectedLayout) { _ in
+                if let current = job { refreshSocialPreview(for: current) }
+            }
+            .onChange(of: selectedTab) { _ in
+                if selectedTab == .social, let current = job { refreshSocialPreview(for: current) }
+            }
+            .onChange(of: env.isPro) { _ in
+                if let current = job { refreshSocialPreview(for: current) }
             }
             .sheet(isPresented: $showingSignaturePad) {
                 SignaturePadView { signatureImage, signerName in
@@ -92,10 +109,16 @@ struct ExportHubView: View {
                 set: { if !$0 { previewPDFURL = nil } }
             )) {
                 if let url = previewPDFURL {
+                    let isSamplePreview = !env.isPro && (job?.isSample ?? false)
                     PDFPreviewSheet(
                         pdfURL: url,
                         shareMessage: previewShareMessage,
-                        onShared: { env.recordExportAndMaybePromptReview() }
+                        onShared: { env.recordExportAndMaybePromptReview() },
+                        upsellBannerText: isSamplePreview ? L10n.tr("export.sampleProPreviewCta") : nil,
+                        onTapUpgrade: isSamplePreview ? {
+                            previewPDFURL = nil
+                            env.activePaywallTrigger = .invoiceAndSignature
+                        } : nil
                     )
                 }
             }
@@ -136,7 +159,7 @@ struct ExportHubView: View {
                 get: { includeInvoice },
                 set: { newValue in
                     if newValue {
-                        if env.requestProFeature(.invoiceAndSignature) {
+                        if currentJob.isSample || env.requestProFeature(.invoiceAndSignature) {
                             includeInvoice = true
                         }
                     } else {
@@ -148,7 +171,16 @@ struct ExportHubView: View {
                     Text(L10n.tr("export.includeInvoice"))
                         .font(.system(size: 15, weight: .bold))
                         .foregroundColor(AppColors.ink)
-                    if !env.isPro { ProBadge() }
+                    if !env.isPro && currentJob.isSample {
+                        Text(L10n.tr("export.sampleProPreviewHint"))
+                            .font(.system(size: 10, weight: .heavy))
+                            .foregroundColor(AppColors.verified)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 2)
+                            .background(Capsule().fill(AppColors.verified.opacity(0.14)))
+                    } else if !env.isPro {
+                        ProBadge()
+                    }
                 }
             }
             .tint(AppColors.accent)
@@ -362,21 +394,21 @@ struct ExportHubView: View {
             }
 
             if let pair = currentJob.photoPairs.first(where: { $0.id == selectedPairID }) ?? currentJob.photoPairs.first {
-                let preview = SocialExporter.renderCollage(
-                    pair: pair,
-                    brand: env.brand,
-                    aspect: selectedAspect,
-                    layout: selectedLayout,
-                    imageStore: env.imageStore,
-                    isPro: env.isPro
-                )
-
-                Image(uiImage: preview)
-                    .resizable()
-                    .scaledToFit()
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    .shadow(color: Color.black.opacity(0.12), radius: 12, y: 4)
-                    .frame(maxHeight: 380)
+                Group {
+                    if let preview = socialPreviewImage {
+                        Image(uiImage: preview)
+                            .resizable()
+                            .scaledToFit()
+                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .shadow(color: Color.black.opacity(0.12), radius: 12, y: 4)
+                            .frame(maxHeight: 380)
+                    } else {
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .fill(AppColors.border.opacity(0.35))
+                            .frame(height: 280)
+                            .overlay(ProgressView())
+                    }
+                }
 
                 VStack(spacing: 10) {
                     Picker(L10n.tr("social.aspectLabel"), selection: $selectedAspect) {
@@ -396,6 +428,8 @@ struct ExportHubView: View {
                 .fieldCard(padding: 12)
 
                 Button {
+                    guard let preview = socialPreviewImage ?? renderCurrentPreview(for: currentJob) else { return }
+                    Haptics.success()
                     shareItems = [preview]
                     showingShareSheet = true
                 } label: {
@@ -492,7 +526,7 @@ struct ExportHubView: View {
                 brand: env.brand,
                 watermarkConfig: env.watermarkConfig,
                 includeInvoice: includeInvoice,
-                isPro: env.isPro,
+                isPro: env.isPro || currentJob.isSample,
                 imageStore: env.imageStore
             )
             previewShareMessage = ExportFormatting.buildClientShareMessage(job: currentJob, brand: env.brand)
@@ -509,16 +543,36 @@ struct ExportHubView: View {
                 brand: env.brand,
                 watermarkConfig: env.watermarkConfig,
                 includeInvoice: includeInvoice,
-                isPro: env.isPro,
+                isPro: env.isPro || currentJob.isSample,
                 imageStore: env.imageStore
             )
             let message = ExportFormatting.buildClientShareMessage(job: currentJob, brand: env.brand)
+            Haptics.success()
             shareItems = [pdfURL, message]
             showingShareSheet = true
             env.recordExportAndMaybePromptReview()
         } catch {
             env.lastErrorMessage = error.localizedDescription
         }
+    }
+
+    private func renderCurrentPreview(for currentJob: Job) -> UIImage? {
+        guard let pair = currentJob.photoPairs.first(where: { $0.id == selectedPairID }) ?? currentJob.photoPairs.first else {
+            return nil
+        }
+        return SocialExporter.renderCollage(
+            pair: pair,
+            brand: env.brand,
+            aspect: selectedAspect,
+            layout: selectedLayout,
+            imageStore: env.imageStore,
+            isPro: env.isPro
+        )
+    }
+
+    private func refreshSocialPreview(for currentJob: Job) {
+        guard selectedTab == .social || socialPreviewImage == nil else { return }
+        socialPreviewImage = renderCurrentPreview(for: currentJob)
     }
 
     private func exportVideo(pair: PhotoPair) {
@@ -538,6 +592,7 @@ struct ExportHubView: View {
                     }
                 }
                 isRenderingVideo = false
+                Haptics.success()
                 shareItems = [url]
                 showingShareSheet = true
                 env.recordExportAndMaybePromptReview()

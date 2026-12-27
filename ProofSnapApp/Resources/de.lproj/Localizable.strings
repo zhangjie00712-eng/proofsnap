@@ -158,7 +158,7 @@
 "settings.offlineGuarantee" = "100 % offline. Alle Aufträge, Kundendaten und Fotos bleiben lokal auf Ihrem iPhone – keine Cloud-Pflicht.";
 
 "paywall.headline" = "Professionell auftreten. Schneller bezahlt werden.";
-"paywall.comparison" = "10× günstiger als CompanyCam • 100 % offline";
+"paywall.comparison" = "10× günstiger als Team-Foto-Apps • 100 % offline";
 "paywall.feature.unlimitedJobs" = "Unbegrenzte Aufträge & Kundenhistorie";
 "paywall.feature.customBrandLogo" = "Eigenes Firmenlogo auf PDFs & Posts";
 "paywall.feature.invoiceAndSignature" = "Rechnung & digitale Kundenunterschrift";
@@ -219,7 +219,7 @@
 "paywall.tlDay5" = "Tag 5 — Erinnerung";
 "paywall.tlDay5Sub" = "Jederzeit vor der ersten Abrechnung im App Store kündbar.";
 "paywall.tlDay7" = "Tag 7 — Jahresabo startet";
-"paywall.tlDay7Sub" = "39,99 $/Jahr (10× günstiger als Team-Tools). Jederzeit kündbar.";
+"paywall.tlDay7Sub" = "39,99 $/Jahr (spart 700 $+ vs. Team-Apps). Jederzeit kündbar.";
 
 "dashboard.collected" = "Kassiert (Monat)";
 "dashboard.pending" = "Offen";
@@ -261,10 +261,13 @@
 "paywall.headline.csvTaxExport" = "Umsatz-CSV für die Steuer in 1 Tipp exportieren";
 "paywall.planAnnualEquivFormat" = "Nur %@/Monat • 7 Tage gratis testen";
 "paywall.planAnnualEquivNoTrialFormat" = "Nur %@/Monat • Jährliche Abrechnung";
-"paywall.tlDay7SubFormat" = "%@/Jahr (10× günstiger als CompanyCam). Jederzeit kündbar.";
+"paywall.tlDay7SubFormat" = "%@/Jahr (spart 700 $+ vs. Team-Apps). Jederzeit kündbar.";
 "camera.permissionDenied" = "Kamerazugriff ist deaktiviert. In den Einstellungen erlauben oder Foto wählen.";
 "camera.openSettings" = "Einstellungen öffnen";
 "jobs.rebookVisit" = "Folgeauftrag anlegen";
 "capture.paymentReminderTitle" = "Freundliche Zahlungserinnerung senden";
 "capture.paymentReminderSub" = "1-Tipp-Nachricht mit Berichts-Nr., Betrag & IBAN";
 "settings.exportCSV" = "Umsatz-CSV exportieren (Steuer)";
+"export.sampleProPreviewCta" = "Eigene Rechnung & Logo nutzen — 7 Tage gratis";
+"export.sampleProPreviewHint" = "MUSTER-VORSCHAU";
+"settings.roiSummaryFormat" = "%lld Aufträge gesichert • %@ erfasst";

@@ -4,11 +4,15 @@ struct BeforeAfterSliderView: View {
     @Environment(\.dismiss) private var dismiss
 
     let areaTitle: String
+    let pair: PhotoPair
     let beforeImage: UIImage
     let afterImage: UIImage
     let brand: BrandProfile
+    let imageStore: ImageStorageService
+    let isPro: Bool
 
     @State private var sliderPosition: Double = 0.5
+    @State private var wasLeftOfMidpoint: Bool = false
     @State private var shareItems: [Any] = []
     @State private var showingShare = false
 
@@ -85,7 +89,13 @@ struct BeforeAfterSliderView: View {
                         .gesture(
                             DragGesture(minimumDistance: 0)
                                 .onChanged { value in
-                                    sliderPosition = min(max(value.location.x / max(w, 1), 0.04), 0.96)
+                                    let next = min(max(value.location.x / max(w, 1), 0.04), 0.96)
+                                    let isLeft = next < 0.5
+                                    if isLeft != wasLeftOfMidpoint {
+                                        wasLeftOfMidpoint = isLeft
+                                        Haptics.selection()
+                                    }
+                                    sliderPosition = next
                                 }
                         )
                     }
@@ -108,7 +118,16 @@ struct BeforeAfterSliderView: View {
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
-                        shareItems = [beforeImage, afterImage]
+                        Haptics.success()
+                        let collage = SocialExporter.renderCollage(
+                            pair: pair,
+                            brand: brand,
+                            aspect: .square4x5,
+                            layout: .sideBySide,
+                            imageStore: imageStore,
+                            isPro: isPro
+                        )
+                        shareItems = [collage]
                         showingShare = true
                     } label: {
                         Image(systemName: "square.and.arrow.up")
