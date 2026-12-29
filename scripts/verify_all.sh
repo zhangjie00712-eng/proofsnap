@@ -256,26 +256,25 @@ if grep -rn '\.\./' docs/*.html >/dev/null; then
   grep -rn '\.\./' docs/*.html
   exit 1
 fi
-CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-if [ -x "$CHROME" ]; then
-  for page in "docs/index.html" "docs/companycam-alternative.html" "docs/cleaning-photo-app.html" "docs/detailing-photo-app.html" "docs/vorher-nachher-app-handwerker.html" "docs/app-fotos-antes-despues-limpieza.html" "docs/demo.html?screen=onboarding&step=1" "docs/demo.html?screen=jobs" "docs/demo.html?screen=camera" "docs/demo.html?screen=export" "docs/demo.html?screen=social"; do
-    dom="$("$CHROME" --headless=new --disable-gpu --no-sandbox --virtual-time-budget=3000 --dump-dom "file://$ROOT/$page" 2>/dev/null)"
-    python3 - "$page" "$dom" "$ROOT/docs" << 'PY'
+for page in "docs/index.html" "docs/companycam-alternative.html" "docs/cleaning-photo-app.html" "docs/detailing-photo-app.html" "docs/vorher-nachher-app-handwerker.html" "docs/app-fotos-antes-despues-limpieza.html" "docs/demo.html"; do
+  python3 - "$page" "$ROOT/$page" "$ROOT/docs" << 'PY'
 import pathlib, re, sys
-page, dom, docs_root = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
+page, html_path, docs_root = sys.argv[1], pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
+dom = html_path.read_text(encoding="utf-8")
 dom_no_script = re.sub(r'<script\b[^>]*>.*?</script>', '', dom, flags=re.S | re.I)
 srcs = re.findall(r'<img[^>]+src="([^"]+)"', dom_no_script)
-assert srcs, f"No <img> tags found in rendered DOM of {page}"
-for s in srcs:
+if page.endswith("demo.html"):
+    srcs += re.findall(r'assets/[A-Za-z0-9_./-]+\.(?:png|jpg|jpeg)', dom)
+assert srcs, f"No image refs found in {page}"
+for s in sorted(set(srcs)):
     if s.startswith("data:") or s.startswith("http"):
         continue
     assert not s.startswith("../"), f"Forbidden ../ src in {page}: {s}"
     target = (docs_root / s).resolve()
     assert target.exists() and target.stat().st_size > 0, f"Broken image in {page}: {s} -> {target}"
-print(f"OK: {page} ({len(srcs)} images all exist & non-empty)")
+print(f"OK: {page} ({len(set(srcs))} images all exist & non-empty)")
 PY
-  done
-fi
+done
 
 if [ -d "/Applications/Xcode.app" ]; then
   echo "=== 9. Xcode detected — running swift test + xcodebuild simulator check ==="

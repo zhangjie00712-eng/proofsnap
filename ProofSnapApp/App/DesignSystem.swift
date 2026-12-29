@@ -75,6 +75,8 @@ enum AppLinks {
     static var termsOfUseURL: URL {
         URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
     }
+
+    static let leaseSnapURL = URL(string: "https://zhangjie00712-eng.github.io/leasesnap/")!
 }
 
 struct FieldPrimaryButtonStyle: ButtonStyle {

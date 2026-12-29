@@ -109,13 +109,16 @@ struct ExportHubView: View {
                 set: { if !$0 { previewPDFURL = nil } }
             )) {
                 if let url = previewPDFURL {
-                    let isSamplePreview = !env.isPro && (job?.isSample ?? false)
+                    let showUpsell = !env.isPro
+                    let isSamplePreview = job?.isSample ?? false
                     PDFPreviewSheet(
                         pdfURL: url,
                         shareMessage: previewShareMessage,
                         onShared: { env.recordExportAndMaybePromptReview() },
-                        upsellBannerText: isSamplePreview ? L10n.tr("export.sampleProPreviewCta") : nil,
-                        onTapUpgrade: isSamplePreview ? {
+                        upsellBannerText: showUpsell
+                            ? (isSamplePreview ? L10n.tr("export.sampleProPreviewCta") : L10n.tr("export.freeRealProCta"))
+                            : nil,
+                        onTapUpgrade: showUpsell ? {
                             previewPDFURL = nil
                             env.activePaywallTrigger = .invoiceAndSignature
                         } : nil

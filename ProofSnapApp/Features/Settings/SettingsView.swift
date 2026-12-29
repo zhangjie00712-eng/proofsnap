@@ -291,6 +291,9 @@ struct SettingsView: View {
                     } label: {
                         Label(L10n.tr("settings.replayOnboarding"), systemImage: "sparkles")
                     }
+                    Link(destination: AppLinks.leaseSnapURL) {
+                        Label(L10n.tr("settings.sisterApp"), systemImage: "house.and.flag")
+                    }
                     HStack {
                         Text(L10n.tr("settings.version"))
                             .foregroundColor(AppColors.inkSecondary)

@@ -482,6 +482,15 @@ struct OnboardingFlowView: View {
             .buttonStyle(FieldPrimaryButtonStyle())
             .disabled(env.storeKit.isPurchasing)
 
+            HStack(spacing: 5) {
+                Image(systemName: "checkmark.shield.fill")
+                    .font(.system(size: 11.5))
+                    .foregroundColor(AppColors.verified)
+                Text(L10n.tr("paywall.cancelAnytime"))
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundColor(AppColors.inkSecondary)
+            }
+
             Button {
                 finishOnboarding(trySample: true)
             } label: {
