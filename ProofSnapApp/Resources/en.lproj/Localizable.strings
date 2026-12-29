@@ -283,3 +283,8 @@
 "capture.remindIn30Days" = "In 30 days (Monthly)";
 "capture.reminderScheduledFormat" = "Follow-up reminder set for %lld days from now.";
 "settings.manageSubscription" = "Manage Subscription";
+"guide.sampleTitle" = "30-Second Quick Try";
+"guide.sampleStep1" = "Tap After on any area to test Ghost Overlay";
+"guide.sampleStep2" = "Tap photos to circle marks or drag Before/After slider";
+"guide.sampleStep3" = "Tap Export below for clean PDF invoice & 5s video";
+"camera.ghostFirstHint" = "Line up with the faint Before guide, or drag opacity below";

@@ -10,6 +10,7 @@ struct GhostCameraView: View {
     let ghostBeforeImage: UIImage?
     let onCaptured: (UIImage) -> Void
 
+    @AppStorage("snapafter.seenGhostHint") private var hasSeenGhostHint: Bool = false
     @StateObject private var controller = CameraSessionController()
     @State private var ghostEnabled: Bool = true
     @State private var ghostOpacity: Double = 0.35
@@ -106,6 +107,29 @@ struct GhostCameraView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
 
+                if side == .after && ghostBeforeImage != nil && ghostEnabled && !hasSeenGhostHint {
+                    Button {
+                        withAnimation(.easeOut(duration: 0.18)) {
+                            hasSeenGhostHint = true
+                        }
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "sparkles")
+                                .font(.system(size: 12, weight: .bold))
+                                .foregroundColor(Color(hex: "#FDBA74"))
+                            Text(L10n.tr("camera.ghostFirstHint"))
+                                .font(.system(size: 12.5, weight: .semibold))
+                                .foregroundColor(.white)
+                                .multilineTextAlignment(.center)
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(Capsule().fill(Color.black.opacity(0.68)))
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 10)
+                }
+
                 Spacer()
 
                 // Ghost Overlay Controls (only when capturing After with a Before image)
@@ -152,6 +176,9 @@ struct GhostCameraView: View {
 
                     Button {
                         Haptics.impact(.medium)
+                        if side == .after && ghostBeforeImage != nil {
+                            hasSeenGhostHint = true
+                        }
                         if controller.hasCameraHardware {
                             controller.capturePhoto(flash: flashEnabled) { img in
                                 onCaptured(img)

@@ -4,6 +4,7 @@ struct JobDetailView: View {
     @EnvironmentObject private var env: AppEnvironment
     let jobID: UUID
 
+    @AppStorage("snapafter.dismissedSampleGuide") private var dismissedSampleGuide: Bool = false
     @State private var job: Job? = nil
     @State private var showingAddAreaSheet = false
     @State private var cameraTarget: CameraTarget? = nil
@@ -193,6 +194,11 @@ struct JobDetailView: View {
                         .pickerStyle(.segmented)
                     }
                     .fieldCard()
+
+                    // Dismissible 30-second quick guide (shown only on the Sample Job)
+                    if currentJob.isSample && !dismissedSampleGuide {
+                        sampleQuickGuideCard
+                    }
 
                     // Notes + Voice-to-Invoice Card
                     VStack(alignment: .leading, spacing: 8) {
@@ -426,6 +432,59 @@ struct JobDetailView: View {
             }
         }
         .navigationTitle(currentJob.clientName)
+    }
+
+    private var sampleQuickGuideCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: "sparkles")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundColor(AppColors.accent)
+                Text(L10n.tr("guide.sampleTitle"))
+                    .font(.system(size: 13.5, weight: .heavy))
+                    .foregroundColor(AppColors.ink)
+                Spacer()
+                Button {
+                    withAnimation(.easeOut(duration: 0.18)) {
+                        dismissedSampleGuide = true
+                    }
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundColor(AppColors.inkSecondary)
+                        .frame(width: 24, height: 24)
+                        .background(Circle().fill(Color.white.opacity(0.8)))
+                }
+            }
+
+            guideStepRow(number: "1", text: L10n.tr("guide.sampleStep1"))
+            guideStepRow(number: "2", text: L10n.tr("guide.sampleStep2"))
+            guideStepRow(number: "3", text: L10n.tr("guide.sampleStep3"))
+        }
+        .padding(12)
+        .background(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(Color(hex: "#FFF7ED"))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(Color(hex: "#FDBA74"), lineWidth: 1)
+        )
+    }
+
+    private func guideStepRow(number: String, text: String) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Text(verbatim: number)
+                .font(.system(size: 11, weight: .heavy))
+                .foregroundColor(.white)
+                .frame(width: 18, height: 18)
+                .background(Circle().fill(AppColors.accent))
+            Text(text)
+                .font(.system(size: 12.5, weight: .medium))
+                .foregroundColor(AppColors.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
     }
 
     private func save(_ updated: Job) {

@@ -283,3 +283,8 @@
 "capture.remindIn30Days" = "Dans 30 jours (mensuel)";
 "capture.reminderScheduledFormat" = "Rappel programmé dans %lld jours.";
 "settings.manageSubscription" = "Gérer l'abonnement";
+"guide.sampleTitle" = "Essai rapide en 30 s";
+"guide.sampleStep1" = "Touchez Après pour tester le calque";
+"guide.sampleStep2" = "Touchez les photos pour annoter ou comparer";
+"guide.sampleStep3" = "Touchez Exporter pour PDF facture et vidéo 5s";
+"camera.ghostFirstHint" = "Alignez sur l'image Avant ou réglez l'opacité en bas";

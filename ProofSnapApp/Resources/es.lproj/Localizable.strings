@@ -283,3 +283,8 @@
 "capture.remindIn30Days" = "En 30 días (mensual)";
 "capture.reminderScheduledFormat" = "Recordatorio programado para dentro de %lld días.";
 "settings.manageSubscription" = "Gestionar suscripción";
+"guide.sampleTitle" = "Prueba rápida de 30s";
+"guide.sampleStep1" = "Toca Después para probar la cámara guía";
+"guide.sampleStep2" = "Toca fotos para marcar o deslizar Antes/Después";
+"guide.sampleStep3" = "Toca Exportar abajo para PDF y video de 5s";
+"camera.ghostFirstHint" = "Alinea con la guía Antes o ajusta la opacidad abajo";
