@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6853952832" />
+  <title>Free Before &amp; After Photo Proof Invoice Generator (PDF, No Login) — SnapAfter</title>
+  <meta name="description" content="Create a clean Before & After photo job proof + itemized PDF invoice directly in your browser. 100% private (photos never leave your device), zero signup, instant print-to-PDF." />
+  <link rel="canonical" href="https://zhangjie00712-eng.github.io/proofsnap/before-after-invoice-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zhangjie00712-eng.github.io/proofsnap/before-after-invoice-generator.html" />
+  <meta property="og:title" content="Free Before & After Photo Invoice Generator (No Signup)" />
+  <meta property="og:description" content="Build a clean PDF job proof report with Before/After photos and itemized invoice lines in 30 seconds — 100% local in your browser." />
+  <meta property="og:image" content="https://zhangjie00712-eng.github.io/proofsnap/assets/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Before & After Photo Invoice Generator",
+    "url": "https://zhangjie00712-eng.github.io/proofsnap/before-after-invoice-generator.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free client-side invoice and Before/After photo proof PDF generator for cleaners, mobile detailers, handymen, and landscapers."
+  }
+  </script>
+  <style>
+    :root { --bg:#F6F7F9; --ink:#0F172A; --muted:#475569; --border:#E2E8F0; --accent:#EA580C; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); margin:0; line-height:1.5; }
+    .wrap { max-width:980px; margin:0 auto; padding:28px 18px 64px; }
+    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:22px; }
+    .brand { font-weight:900; font-size:20px; color:var(--ink); text-decoration:none; }
+    .btn { display:inline-block; background:var(--accent); color:#fff; padding:12px 20px; border-radius:11px; font-weight:800; text-decoration:none; border:0; cursor:pointer; font-size:14.5px; }
+    .btn-dark { background:#0F172A; }
+    .card { background:#fff; border:1px solid var(--border); border-radius:16px; padding:22px; margin-bottom:18px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    label { display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:4px; }
+    input, textarea { width:100%; padding:10px 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:14px; font-family:inherit; }
+    .items-row { display:grid; grid-template-columns:2.4fr 0.7fr 1fr auto; gap:8px; margin-bottom:8px; align-items:center; }
+    .preview-box { background:#fff; border:1px solid #CBD5E1; border-radius:14px; padding:28px; box-shadow:0 8px 28px rgba(15,23,42,.06); }
+    .pv-photos { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+    .pv-photo { border:1px dashed #CBD5E1; border-radius:10px; aspect-ratio:4/3; overflow:hidden; display:grid; place-items:center; color:#94A3B8; font-size:13px; background:#F8FAFC; }
+    .pv-photo img { width:100%; height:100%; object-fit:cover; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; }
+    th, td { padding:9px 8px; border-bottom:1px solid #E2E8F0; text-align:left; }
+    .right { text-align:right; }
+    .cta-strip { background:#0F172A; color:#fff; border-radius:16px; padding:22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-top:18px; }
+    @media(max-width:680px){ .grid2,.pv-photos{grid-template-columns:1fr;} .items-row{grid-template-columns:1.8fr .7fr .9fr auto;} }
+    @media print { .no-print { display:none !important; } body { background:#fff; } .wrap { padding:0; max-width:none; } .preview-box { border:0; box-shadow:none; padding:0; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top no-print">
+      <a class="brand" href="index.html">← SnapAfter</a>
+      <a class="btn" href="https://apps.apple.com/app/id6853952832" rel="noopener">Get SnapAfter iOS App</a>
+    </div>
+
+    <div class="no-print">
+      <h1 style="font-size:clamp(26px,3.8vw,38px);margin:0 0 8px;font-weight:900;">Free Before &amp; After Proof Invoice Generator</h1>
+      <p style="color:var(--muted);margin:0 0 18px;">100% local in your browser — your photos and invoice amounts <strong>never upload to any server</strong>. Fill the fields below and click <strong>Print / Save PDF</strong>.</p>
+
+      <div class="card">
+        <div class="grid2">
+          <div><label>Your Business Name</label><input id="biz" value="Sparkle Solo Cleaning" oninput="render()" /></div>
+          <div><label>Payment Info (Zelle / Venmo / IBAN)</label><input id="pay" value="Zelle: pay@mybusiness.com" oninput="render()" /></div>
+          <div><label>Client Name / Job Address</label><input id="client" value="Alex Rivera — 142 Oak St" oninput="render()" /></div>
+          <div><label>Invoice # &amp; Date</label><input id="invNo" value="INV-2026-104" oninput="render()" /></div>
+        </div>
+        <div class="grid2" style="margin-top:14px;">
+          <div><label>Before Photo (local only)</label><input type="file" accept="image/*" onchange="loadImg(event,'before')" /></div>
+          <div><label>After Photo (local only)</label><input type="file" accept="image/*" onchange="loadImg(event,'after')" /></div>
+        </div>
+        <div style="margin-top:16px;">
+          <label>Invoice Line Items</label>
+          <div id="items"></div>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px;">
+            <button class="btn btn-dark" type="button" onclick="addRow()">+ Add Line Item</button>
+            <label style="display:inline-flex;align-items:center;gap:6px;margin:0;">Tax % <input id="tax" type="number" value="0" min="0" step="0.5" style="width:80px;" oninput="render()" /></label>
+            <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-box" id="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h2 id="pBiz" style="margin:0;font-size:24px;">Sparkle Solo Cleaning</h2>
+          <p id="pPay" style="margin:4px 0 0;color:#475569;font-size:13.5px;"></p>
+        </div>
+        <div class="right">
+          <div style="font-weight:900;font-size:18px;color:#EA580C;">JOB PROOF &amp; INVOICE</div>
+          <div id="pInv" style="font-size:13.5px;color:#475569;"></div>
+          <div id="pDate" style="font-size:12.5px;color:#64748B;"></div>
+        </div>
+      </div>
+      <p style="margin:14px 0 6px;font-size:14px;"><strong>Billed To:</strong> <span id="pClient"></span></p>
+      <div class="pv-photos">
+        <div>
+          <div style="font-size:11.5px;font-weight:800;color:#475569;margin-bottom:4px;">BEFORE</div>
+          <div class="pv-photo" id="pBefore">No Before photo selected</div>
+        </div>
+        <div>
+          <div style="font-size:11.5px;font-weight:800;color:#16A34A;margin-bottom:4px;">AFTER</div>
+          <div class="pv-photo" id="pAfter">No After photo selected</div>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>Description</th><th class="right">Qty</th><th class="right">Rate ($)</th><th class="right">Amount</th></tr></thead>
+        <tbody id="pBody"></tbody>
+        <tfoot>
+          <tr><td colspan="3" class="right">Subtotal</td><td class="right" id="pSub">$0.00</td></tr>
+          <tr><td colspan="3" class="right">Tax (<span id="pTaxPct">0</span>%)</td><td class="right" id="pTax">$0.00</td></tr>
+          <tr style="font-weight:900;font-size:16px;"><td colspan="3" class="right">Total Due</td><td class="right" id="pTotal">$0.00</td></tr>
+        </tfoot>
+      </table>
+      <p style="margin-top:26px;font-size:12px;color:#94A3B8;border-top:1px solid #E2E8F0;padding-top:10px;">Client Sign-off: ______________________________ &nbsp;&nbsp; Date: _______________</p>
+    </div>
+
+    <div class="cta-strip no-print">
+      <div>
+        <div style="font-weight:900;font-size:18px;">Want Ghost Overlay alignment, GPS stamps &amp; 5s slider videos?</div>
+        <div style="color:#CBD5E1;font-size:14px;">SnapAfter runs 100% offline on iPhone — 3 real jobs free, zero login, $39.99/yr or $69.99 once.</div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6853952832" rel="noopener">Download SnapAfter →</a>
+    </div>
+  </div>
+
+  <script>
+    let rows = [
+      { desc: "Kitchen Deep Clean (Stove & Counters)", qty: 1, rate: 165 },
+      { desc: "Bathroom Descaling & Floor Polish", qty: 1, rate: 95 }
+    ];
+    let urls = { before: "", after: "" };
+
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function drawInputs() {
+      const box = document.getElementById('items');
+      box.innerHTML = rows.map((r, i) => `
+        <div class="items-row">
+          <input value="${esc(r.desc)}" placeholder="Service description" oninput="rows[${i}].desc=this.value;render()" />
+          <input type="number" min="0" step="1" value="${r.qty}" oninput="rows[${i}].qty=parseFloat(this.value)||0;render()" />
+          <input type="number" min="0" step="1" value="${r.rate}" oninput="rows[${i}].rate=parseFloat(this.value)||0;render()" />
+          <button type="button" onclick="rows.splice(${i},1);drawInputs();render()" style="border:1px solid #CBD5E1;background:#fff;border-radius:8px;padding:8px 10px;cursor:pointer;">✕</button>
+        </div>
+      `).join('');
+    }
+    function addRow() { rows.push({ desc: "Additional Service", qty: 1, rate: 50 }); drawInputs(); render(); }
+    function loadImg(e, key) {
+      const f = e.target.files[0];
+      if (!f) return;
+      if (urls[key]) URL.revokeObjectURL(urls[key]);
+      urls[key] = URL.createObjectURL(f);
+      const el = document.getElementById(key === 'before' ? 'pBefore' : 'pAfter');
+      el.innerHTML = `<img src="${urls[key]}" alt="${key}" />`;
+    }
+    function render() {
+      document.getElementById('pBiz').textContent = document.getElementById('biz').value || 'Your Business';
+      document.getElementById('pPay').textContent = document.getElementById('pay').value;
+      document.getElementById('pClient').textContent = document.getElementById('client').value;
+      document.getElementById('pInv').textContent = document.getElementById('invNo').value;
+      document.getElementById('pDate').textContent = new Date().toLocaleDateString();
+      let sub = 0;
+      document.getElementById('pBody').innerHTML = rows.map(r => {
+        const amt = (r.qty || 0) * (r.rate || 0);
+        sub += amt;
+        return `<tr><td>${esc(r.desc)}</td><td class="right">${r.qty}</td><td class="right">$${r.rate.toFixed(2)}</td><td class="right">$${amt.toFixed(2)}</td></tr>`;
+      }).join('');
+      const tp = parseFloat(document.getElementById('tax').value) || 0;
+      const tax = sub * (tp / 100);
+      document.getElementById('pTaxPct').textContent = tp;
+      document.getElementById('pSub').textContent = `$${sub.toFixed(2)}`;
+      document.getElementById('pTax').textContent = `$${tax.toFixed(2)}`;
+      document.getElementById('pTotal').textContent = `$${(sub + tax).toFixed(2)}`;
+    }
+    drawInputs(); render();
+  </script>
+</body>
+</html>
