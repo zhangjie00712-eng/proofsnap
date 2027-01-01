@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="OIrKi-jnoF3dMacrgTbxcBTo_yoTCXXT7XcFK1S3cec" />
+  <meta name="apple-itunes-app" content="app-id=6853952832" />
+  <title>Free Cleaning &amp; Auto Detailing Quote Calculator &amp; PDF Estimator — SnapAfter</title>
+  <meta name="description" content="Free 100% browser-local quote calculator for solo house cleaners and mobile auto detailers. Estimate jobs fast, customize rates & tax, and print a clean PDF quote with zero signup." />
+  <link rel="canonical" href="https://zhangjie00712-eng.github.io/proofsnap/cleaning-quote-calculator.html" />
+  <meta property="og:title" content="Free Cleaning & Auto Detailing Quote Calculator" />
+  <meta property="og:description" content="Fast flat-rate & add-on job estimator with printable PDF quotes for solo pros." />
+  <meta property="og:image" content="https://zhangjie00712-eng.github.io/proofsnap/assets/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Cleaning & Auto Detailing Quote Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "url": "https://zhangjie00712-eng.github.io/proofsnap/cleaning-quote-calculator.html",
+    "downloadUrl": "https://apps.apple.com/app/id6853952832",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#F6F7F9; --card:#fff; --ink:#0F172A; --muted:#475569; --border:#CBD5E1; --accent:#EA580C; --soft:#FFF7ED; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    .container { max-width:980px; margin:0 auto; padding:0 18px; }
+    header { background:#fff; border-bottom:1px solid #E2E8F0; padding:14px 0; }
+    .nav { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .brand { font-weight:900; font-size:18px; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:8px; }
+    .logo { width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg,#F97316,#EA580C); color:#fff; display:grid; place-items:center; font-size:14px; font-weight:900; }
+    .nav-links a { color:var(--muted); text-decoration:none; margin-left:14px; font-size:13.5px; font-weight:600; }
+    .hero { padding:28px 0 14px; }
+    h1 { font-size:clamp(26px,3.5vw,36px); font-weight:900; margin-bottom:6px; }
+    .sub { color:var(--muted); font-size:15px; }
+    .tabs { display:flex; gap:10px; margin:14px 0; }
+    .tab { border:1.5px solid #CBD5E1; background:#fff; color:var(--ink); padding:10px 18px; border-radius:11px; font-weight:800; cursor:pointer; }
+    .tab.active { background:#0F172A; color:#fff; border-color:#0F172A; }
+    .layout { display:grid; grid-template-columns:1.2fr 0.8fr; gap:18px; margin:16px 0; }
+    .panel { background:var(--card); border:1px solid #E2E8F0; border-radius:16px; padding:18px; box-shadow:0 2px 10px rgba(15,23,42,.04); }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+    label { display:block; font-size:12px; font-weight:800; color:var(--muted); text-transform:uppercase; margin-bottom:4px; }
+    input, select { width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:9px; font-size:14px; font-family:inherit; background:#fff; }
+    .addons { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+    .addon { display:flex; align-items:center; justify-content:space-between; border:1px solid #E2E8F0; border-radius:10px; padding:9px 12px; font-size:13.5px; cursor:pointer; }
+    .addon input { width:auto; margin-right:8px; }
+    .summary-row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #E2E8F0; font-size:14px; }
+    .total-box { background:var(--soft); border:1.5px solid #FDBA74; border-radius:12px; padding:16px; text-align:center; margin:14px 0; }
+    .total-num { font-size:38px; font-weight:900; color:var(--accent); }
+    .btn { width:100%; border:0; border-radius:11px; padding:12px 16px; font-weight:800; font-size:14.5px; cursor:pointer; margin-top:8px; display:block; text-align:center; text-decoration:none; }
+    .btn-dark { background:#0F172A; color:#fff; }
+    .btn-orange { background:var(--accent); color:#fff; }
+    .cta-box { background:#0F172A; color:#fff; border-radius:16px; padding:22px; margin:24px 0 36px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+    .cta-box a { background:var(--accent); color:#fff; text-decoration:none; padding:12px 18px; border-radius:10px; font-weight:900; font-size:14px; }
+    .print-only { display:none; }
+    @media(max-width:800px){ .layout,.grid2,.addons{grid-template-columns:1fr;} }
+    @media print {
+      body { background:#fff; }
+      header, .no-print, .cta-box, .tabs { display:none !important; }
+      .layout { grid-template-columns:1fr; }
+      .print-only { display:block !important; }
+    }
+  </style>
+</head>
+<body>
+<header><div class="container nav">
+  <a class="brand" href="index.html"><span class="logo">S</span><span>SnapAfter</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="before-after-invoice-generator.html">Free Invoice Tool</a>
+    <a href="cleaning-photo-app.html">Cleaners</a>
+    <a href="detailing-photo-app.html">Detailers</a>
+  </div>
+</div></header>
+
+<main class="container">
+  <section class="hero no-print">
+    <h1>Free Cleaning &amp; Auto Detailing Quote Calculator</h1>
+    <p class="sub">100% browser-local — estimate flat-rate jobs with add-ons, adjust tax, and print a clean client quote PDF in 20 seconds.</p>
+  </section>
+
+  <div class="print-only" style="border-bottom:3px solid #EA580C;padding-bottom:8px;margin-bottom:14px;">
+    <div style="font-size:22px;font-weight:900;">SERVICE ESTIMATE / QUOTE</div>
+    <div id="printHdr" style="font-size:12.5px;color:#475569;"></div>
+  </div>
+
+  <div class="tabs no-print">
+    <button class="tab active" id="tabClean" onclick="setMode('clean')">House Cleaning</button>
+    <button class="tab" id="tabDetail" onclick="setMode('detail')">Auto Detailing</button>
+  </div>
+
+  <div class="layout">
+    <section class="panel no-print">
+      <div class="grid2">
+        <div><label for="bizName">Your Business</label><input id="bizName" value="Sparkle Pros LLC" oninput="calc()" /></div>
+        <div><label for="clientName">Client Name</label><input id="clientName" value="Jamie Smith" oninput="calc()" /></div>
+      </div>
+
+      <div id="cleanForm">
+        <div class="grid2">
+          <div><label for="cBeds">Bedrooms</label><input id="cBeds" type="number" min="0" value="3" oninput="calc()" /></div>
+          <div><label for="cBaths">Bathrooms</label><input id="cBaths" type="number" min="1" value="2" oninput="calc()" /></div>
+          <div><label for="cType">Service Level</label>
+            <select id="cType" onchange="calc()">
+              <option value="1">Standard Clean (1.0x)</option>
+              <option value="1.45">Deep Clean (1.45x)</option>
+              <option value="1.75">Move-In / Move-Out (1.75x)</option>
+            </select>
+          </div>
+          <div><label for="cBase">Base Rate ($)</label><input id="cBase" type="number" value="85" oninput="calc()" /></div>
+        </div>
+        <label>Optional Add-Ons</label>
+        <div class="addons">
+          <label class="addon"><span><input type="checkbox" data-name="Inside Oven" data-price="45" onchange="calc()" />Inside Oven</span><strong>+$45</strong></label>
+          <label class="addon"><span><input type="checkbox" data-name="Inside Fridge" data-price="40" onchange="calc()" />Inside Fridge</span><strong>+$40</strong></label>
+          <label class="addon"><span><input type="checkbox" data-name="Interior Windows" data-price="65" onchange="calc()" />Interior Windows</span><strong>+$65</strong></label>
+          <label class="addon"><span><input type="checkbox" data-name="Baseboards Detail" data-price="35" onchange="calc()" />Baseboards</span><strong>+$35</strong></label>
+        </div>
+      </div>
+
+      <div id="detailForm" style="display:none;">
+        <div class="grid2">
+          <div><label for="dSize">Vehicle Size</label>
+            <select id="dSize" onchange="calc()">
+              <option value="0">Coupe / Sedan (+$0)</option>
+              <option value="35">Crossover / Small SUV (+$35)</option>
+              <option value="65">Large SUV / Truck (+$65)</option>
+            </select>
+          </div>
+          <div><label for="dPkg">Package</label>
+            <select id="dPkg" onchange="calc()">
+              <option value="130">Interior Refresh ($130)</option>
+              <option value="110">Exterior Wash &amp; Seal ($110)</option>
+              <option value="220">Full Inside + Outside ($220)</option>
+            </select>
+          </div>
+        </div>
+        <label>Optional Add-Ons</label>
+        <div class="addons">
+          <label class="addon"><span><input type="checkbox" data-name="Pet Hair Removal" data-price="55" onchange="calc()" />Pet Hair Removal</span><strong>+$55</strong></label>
+          <label class="addon"><span><input type="checkbox" data-name="Headlight Restore" data-price="65" onchange="calc()" />Headlights</span><strong>+$65</strong></label>
+          <label class="addon"><span><input type="checkbox" data-name="Engine Bay Clean" data-price="50" onchange="calc()" />Engine Bay</span><strong>+$50</strong></label>
+          <label class="addon"><span><input type="checkbox" data-name="Ceramic Spray Seal" data-price="75" onchange="calc()" />Ceramic Seal</span><strong>+$75</strong></label>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:12px;">
+        <div><label for="taxPct">Tax Rate (%)</label><input id="taxPct" type="number" min="0" step="0.1" value="0" oninput="calc()" /></div>
+        <div><label for="estDate">Quote Date</label><input id="estDate" type="date" oninput="calc()" /></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div style="font-weight:900;font-size:17px;margin-bottom:8px;">Quote Breakdown</div>
+      <div id="breakdown"></div>
+      <div class="total-box">
+        <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;">Estimated Total</div>
+        <div class="total-num" id="totalOut">$0.00</div>
+      </div>
+      <button class="btn btn-dark no-print" onclick="window.print()">Print / Save Quote PDF</button>
+      <a class="btn btn-orange no-print" href="https://apps.apple.com/app/id6853952832" rel="noopener">Turn Quote Into Proof PDF + Invoice (iOS) →</a>
+    </section>
+  </div>
+
+  <section class="cta-box no-print">
+    <div>
+      <div style="font-weight:900;font-size:18px;margin-bottom:4px;">Stop Clients Saying “You Missed a Spot”</div>
+      <div style="color:#CBD5E1;font-size:14px;">Get <strong>SnapAfter on iPhone</strong>: aligned Before &amp; After photos, PDF invoices, signatures &amp; 5s slider videos. 3 jobs free.</div>
+    </div>
+    <a href="https://apps.apple.com/app/id6853952832" rel="noopener">Download SnapAfter Free →</a>
+  </section>
+</main>
+
+<script>
+let mode = 'clean';
+function setMode(m){
+  mode = m;
+  document.getElementById('tabClean').classList.toggle('active', m==='clean');
+  document.getElementById('tabDetail').classList.toggle('active', m==='detail');
+  document.getElementById('cleanForm').style.display = m==='clean' ? 'block' : 'none';
+  document.getElementById('detailForm').style.display = m==='detail' ? 'block' : 'none';
+  calc();
+}
+function fmt(n){ return '$' + n.toFixed(2); }
+function calc(){
+  const biz = document.getElementById('bizName').value.trim();
+  const cli = document.getElementById('clientName').value.trim();
+  const dt = document.getElementById('estDate').value || new Date().toISOString().slice(0,10);
+  if(!document.getElementById('estDate').value) document.getElementById('estDate').value = dt;
+  document.getElementById('printHdr').textContent = `From: ${biz}  |  For: ${cli}  |  Date: ${dt}`;
+
+  const lines = [];
+  if(mode === 'clean'){
+    const beds = Math.max(0, Number(document.getElementById('cBeds').value)||0);
+    const baths = Math.max(0, Number(document.getElementById('cBaths').value)||0);
+    const mult = Number(document.getElementById('cType').value)||1;
+    const base = Number(document.getElementById('cBase').value)||0;
+    const raw = base + beds * 22 + baths * 28;
+    const svcLabel = document.getElementById('cType').selectedOptions[0].text.split(' (')[0];
+    lines.push([`${svcLabel} (${beds}bd / ${baths}ba)`, raw * mult]);
+    document.querySelectorAll('#cleanForm input[type="checkbox"]:checked').forEach(cb=>{
+      lines.push([cb.dataset.name, Number(cb.dataset.price)]);
+    });
+  } else {
+    const sizeAdd = Number(document.getElementById('dSize').value)||0;
+    const pkg = Number(document.getElementById('dPkg').value)||0;
+    const pkgLabel = document.getElementById('dPkg').selectedOptions[0].text.split(' (')[0];
+    const sizeLabel = document.getElementById('dSize').selectedOptions[0].text.split(' (')[0];
+    lines.push([`${pkgLabel} — ${sizeLabel}`, pkg + sizeAdd]);
+    document.querySelectorAll('#detailForm input[type="checkbox"]:checked').forEach(cb=>{
+      lines.push([cb.dataset.name, Number(cb.dataset.price)]);
+    });
+  }
+  const sub = lines.reduce((s,x)=>s+x[1], 0);
+  const taxPct = Math.max(0, Number(document.getElementById('taxPct').value)||0);
+  const tax = sub * taxPct / 100;
+  const total = sub + tax;
+  let html = lines.map(([n,p])=>`<div class="summary-row"><span>${n}</span><strong>${fmt(p)}</strong></div>`).join('');
+  if(tax > 0) html += `<div class="summary-row"><span>Tax (${taxPct}%)</span><strong>${fmt(tax)}</strong></div>`;
+  document.getElementById('breakdown').innerHTML = html;
+  document.getElementById('totalOut').textContent = fmt(total);
+}
+calc();
+</script>
+</body>
+</html>
