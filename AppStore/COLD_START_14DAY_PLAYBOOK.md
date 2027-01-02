@@ -10,7 +10,7 @@ Use this playbook starting the day Apple approves **SnapAfter** `1.0.0`. Every p
 1. **Generate 20 Promo Codes** in App Store Connect → **App → Features → Promo Codes** (for `SnapAfter Pro Annual` or `Lifetime`, plus save codes for Reddit/FB testers).
 2. **Submit SEO Sitemap** to Google Search Console (`https://search.google.com/search-console`): add URL prefix `https://zhangjie00712-eng.github.io/proofsnap/` and submit `sitemap.xml` (10 pages ready, incl. EN/DE/ES niche landing pages).
 3. **Bookmark Apple Search Ads Credit**: claim the new-developer **\$100 promo credit** inside `searchads.apple.com` (wait until you have **5+ real ratings** before turning spend on).
-4. **Update Website CTA**: swap the interactive demo link in `docs/` with your live App Store URL (`https://apps.apple.com/app/idXXXXXXXXXX`) once approved.
+4. **Update Website CTA**: verify live App Store URL (`https://apps.apple.com/app/id6853952832`) and WorldFirst binding once approved.
 
 ---
 
@@ -117,15 +117,22 @@ Record directly on your real iPhone using **iOS Screen Recording** (zero face, z
 
 ---
 
-## Days 11–14 — \$100 Apple Search Ads Starter Recipe (Only AFTER 5+ Ratings!)
-- **Campaign Type:** Search Results — **Exact Match only** (turn OFF Search Match to protect budget).
-- **Daily Budget:** \$8/day (~12 days of data from your \$100 free credit).
-- **Max CPT Bid:** \$1.20–\$1.80 (US), \$0.80–\$1.30 (DE/UK/CA).
-- **Target Exact-Match Keywords:**
-  - US/UK/CA: `[before after job photo]`, `[cleaning photo app]`, `[detailing photo app]`, `[companycam alternative]`, `[job photo pdf report]`, `[before after camera proof]`
-  - DE: `[vorher nachher foto app]`, `[fotodoku handwerker]`, `[baustellendoku app]`
-- **Negative Keywords:** `weight loss`, `fitness`, `face`, `filter`, `skin`, `hair`, `free collage maker`, `android`
-- **Decision Rule at \$100 Spent:** Keep any keyword with **CPT < \$1.50 and Cost-Per-Trial < \$12**; pause everything else immediately.
+## Days 11–14 — Apple Ads Advanced Exact-Match Starter (`Account ID 27133940`, Only AFTER 5+ Ratings!)
+
+> **2027 Verified Guardrail (per `AGENTS.md`):** Total test budget **`¥300`** (`¥45/day` cap), **Advanced Mode + Strict Exact Match ONLY (`Search Match` OFF, Broad Match OFF)**, **separate US campaign from UK/CA/AU** to isolate US high CPT. **Wait for `LAUNCH_ADS_NOW=TRUE` AND 5+ real ratings first.**
+
+| Campaign (Geo-Isolated) | Exact-Match Target Keywords | Verified Top 3 Signal / Intent |
+| --- | --- | --- |
+| **SnapAfter-US-Exact** | `[job photo report]`<br>`[before after job photo]`<br>`[companycam alternative]`<br>`[detailing photo app]`<br>`[job photo pdf report]` | **`job photo report`: `0 / 0 / 1` ratings pure contractor blue ocean!**<br>`before after job photo`: #3 RelayCam `48` ratings |
+| **SnapAfter-UK-CA-AU-Exact** | `[job photo report]`<br>`[before after job photo]`<br>`[detailing photo app]`<br>`[companycam alternative]` | Lower CPT English Tier-1 markets isolated from US auctions |
+| **SnapAfter-DE-Exact (Optional)** | `[vorher nachher foto app]`<br>`[fotodoku handwerker]`<br>`[baustellendoku app]` | High-intent German trade documentation |
+
+- **PERMANENTLY BLACKLISTED / NEGATIVE KEYWORDS (Must Add as Negative Exact):**
+  - `cleaning photo app` (**TRAP VERIFIED:** US Top 3 are 87k-rating iPhone storage/photo cleaner apps, NOT house cleaning business software!)
+  - `before after photo` (49k-rating collage/beauty red ocean)
+  - `airbnb inspection` (Airbnb/Vrbo dominance)
+  - `phone cleaner`, `storage cleaner`, `clean up photos`, `weight loss`, `fitness`, `face`, `filter`, `skin`, `hair`, `free collage maker`, `android`
+- **Decision Rule:** Pause any exact-match keyword with zero trials after 15–20 taps; scale positive-ROAS keywords only +10–15% every few days per $\text{Max CPT} = \text{LTV} \times \text{Tap-to-Install} \times \text{Install-to-Paid}$.
 
 ---
 
